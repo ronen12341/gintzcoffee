@@ -158,5 +158,21 @@
   "machine-ena8": {
     "supplier": "jura",
     "id": 3664
+  },
+  "jura-e8-g4-piano-white": {
+    "supplier": "jura",
+    "id": 14479
+  },
+  "jura-e8-g4-piano-black": {
+    "supplier": "jura",
+    "id": 14370
+  },
+  "jura-e8-g4-cosmic-black": {
+    "supplier": "jura",
+    "id": 14286
+  },
+  "jura-e8-g3-display-black": {
+    "supplier": "jura",
+    "id": 10339
   }
 }
