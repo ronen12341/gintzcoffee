@@ -198,3 +198,17 @@ npm run dev
 - [x] Embed real Google Maps iframe on `/contact`
 - [x] Add Open Graph metadata — set in `src/app/layout.tsx`
 - [ ] Add more used machines to `/bargains`
+
+---
+
+## Supplier sync rules (standing, set by the owner)
+
+Weekly GitHub Action (`.github/workflows/supplier-sync.yml`, Sundays ~09:00 Israel) runs `scripts/supplier-sync.py` over every product in `scripts/supplier-map.json`:
+
+| Supplier | Products | Site price | Out of stock |
+|----------|----------|------------|--------------|
+| JURA Israel (jura.co.il) | all JURA machines | supplier price − 200 ₪ | `hidden: true` |
+| Kedma Coffee (espresso-center.co.il) | Gaggia, La Pavoni, Philips, Melitta, La Marzocco… (no De'Longhi) | supplier price − 50 ₪ | `hidden: true` |
+| Coffeeman (coffeeman.co.il) | **all De'Longhi machines** | sale price − 50 ₪ | `hidden: true` |
+
+New De'Longhi machines are copied from https://www.coffeeman.co.il/category/דלונגי---delonghi-1 (not from Kedma). A new machine must be added to `supplier-map.json` to be synced. Machines shown from the JURA importer carry the importer warranty text.

@@ -1,4 +1,4 @@
-name: Weekly Supplier Sync (JURA + Kedma)
+name: Weekly Supplier Sync (JURA + Kedma + Coffeeman)
 
 on:
   schedule:
@@ -33,7 +33,7 @@ jobs:
           git config user.name "Gintz Supplier Sync"
           git config user.email "ronen12341@gmail.com"
           git add src/data/products-data.json
-          git commit -m "Weekly supplier sync: prices/stock from JURA + Kedma"
+          git commit -m "Weekly supplier sync: prices/stock from JURA + Kedma + Coffeeman"
           git pull --rebase
           git push
       - name: Report to the owner (GitHub issue → email notification)
