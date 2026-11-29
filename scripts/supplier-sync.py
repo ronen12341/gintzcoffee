@@ -123,7 +123,7 @@ def main():
         mapped = {s["id"] for s in MAP.values() if s["supplier"] == "jura"}
         for jid, (jp, jin, jname) in jura.items():
             if jid not in mapped and jin and jp >= 1500 and re.search(r"מכונת|JURA|יורה", jname) and not re.search(r"פולי|קפה\s*\d|ק.ג|טבליות|פילטר|מסנן", jname):
-                problems.append(f"דגם חדש אצל JURA שלא באתר: {re.sub(r'&#?\\w+;', '', jname)} ({int(jp):,} ₪, מזהה {jid})")
+                problems.append(f"דגם חדש אצל JURA שלא באתר: {re.sub(r'&#?\w+;', '', jname)} ({int(jp):,} ₪, מזהה {jid})")
 
     lines = ["## בדיקת מחירים ומלאי מול JURA וקדמה", "", f"נבדקו {reads_ok} מתוך {reads} מוצרים.", ""]
     lines += ["### שינויים שעודכנו באתר"] + ([f"- {c}" for c in changes] or ["- אין שינויים"])
