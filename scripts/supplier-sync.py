@@ -5,6 +5,7 @@ with the two suppliers.
 Rules (set by the owner):
   * JURA (jura.co.il, Y. Pepper)      -> site price = supplier price - 200
   * Kedma Coffee (espresso-center)    -> site price = supplier price - 50
+  * Coffeeman (coffeeman.co.il, De'Longhi) -> site price = supplier price - 50
   * Out of stock at the supplier      -> hidden: true  (back in stock -> hidden: false)
 
 Only products listed in scripts/supplier-map.json are touched. Anything that
@@ -58,6 +59,33 @@ def kedma_item(item_id):
     return float(price.group(1)), avail.group(1) in ("InStock", "PreOrder", "BackOrder")
 
 
+def coffeeman_item(path):
+    """De'Longhi page on coffeeman.co.il: itemprop price (sale price) + schema.org availability."""
+    from urllib.parse import quote
+    url = "https://www.coffeeman.co.il" + quote(path, safe="/-_.~")
+    raw = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "he-IL,he;q=0.9"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                raw = r.read()
+            t = raw.decode("utf-8", "replace")
+            if "יותר מדי בקשות" in t:  # site rate limit -> wait and retry
+                raise RuntimeError("rate limited")
+            break
+        except Exception as e:  # noqa: BLE001
+            err = e
+            raw = None
+            time.sleep(8 * (attempt + 1))
+    if raw is None:
+        raise err
+    price = re.search(r'itemprop="price"[^>]*?content="([\d.,]+)"', t)
+    avail = re.search(r'itemprop="availability"[^>]*?href="[^"]*?(InStock|OutOfStock|PreOrder|SoldOut|Discontinued)', t)
+    if not price or not avail:
+        raise ValueError("price/availability not found")
+    return float(price.group(1).replace(",", "")), avail.group(1) in ("InStock", "PreOrder")
+
+
 def fmt(n):
     return f'{n:,} ש"ח'
 
@@ -89,6 +117,10 @@ def main():
                     continue
                 sup_price, in_stock, _ = jura[src["id"]]
                 margin = 200
+            elif src["supplier"] == "coffeeman":
+                sup_price, in_stock = coffeeman_item(src["id"])
+                margin = 50
+                time.sleep(4)
             else:
                 sup_price, in_stock = kedma_item(src["id"])
                 margin = 50
@@ -125,7 +157,7 @@ def main():
             if jid not in mapped and jin and jp >= 1500 and re.search(r"מכונת|JURA|יורה", jname) and not re.search(r"פולי|קפה\s*\d|ק.ג|טבליות|פילטר|מסנן", jname):
                 problems.append(f"דגם חדש אצל JURA שלא באתר: {re.sub(r'&#?\w+;', '', jname)} ({int(jp):,} ₪, מזהה {jid})")
 
-    lines = ["## בדיקת מחירים ומלאי מול JURA וקדמה", "", f"נבדקו {reads_ok} מתוך {reads} מוצרים.", ""]
+    lines = ["## בדיקת מחירים ומלאי מול JURA, קדמה ו-coffeeman", "", f"נבדקו {reads_ok} מתוך {reads} מוצרים.", ""]
     lines += ["### שינויים שעודכנו באתר"] + ([f"- {c}" for c in changes] or ["- אין שינויים"])
     if problems:
         lines += ["", "### לבדיקה ידנית"] + [f"- {p}" for p in problems]

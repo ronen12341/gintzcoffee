@@ -79,26 +79,6 @@
     "supplier": "kedma",
     "id": "6772264"
   },
-  "kedma-delonghi-dedica-arte": {
-    "supplier": "kedma",
-    "id": "7634485"
-  },
-  "kedma-delonghi-specialista-arte-yellow": {
-    "supplier": "kedma",
-    "id": "7406333"
-  },
-  "kedma-delonghi-specialista-arte-white": {
-    "supplier": "kedma",
-    "id": "9565853"
-  },
-  "kedma-delonghi-specialista-arte-green": {
-    "supplier": "kedma",
-    "id": "9565874"
-  },
-  "kedma-delonghi-specialista-arte-evo": {
-    "supplier": "kedma",
-    "id": "9565922"
-  },
   "kedma-lapavoni-domus-bar": {
     "supplier": "kedma",
     "id": "6752715"
@@ -174,5 +154,53 @@
   "jura-e8-g3-display-black": {
     "supplier": "jura",
     "id": 10339
+  },
+  "coffeeman-delonghi-la-specialista-touch": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-קפה-ידנית-דלונגי-delonghi-la-specialista-touch-ec9455m"
+  },
+  "coffeeman-delonghi-dedica-maestro-plus": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-אספרסו-וקפוצינו-דלונגי-דדיקה-delonghi-dedica-maestro-plus-ec-950-m-עם-מוט-הקצפה-אוטומטי-ו-pid"
+  },
+  "coffeeman-delonghi-la-specialista-opera": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-אספרסו-ידנית-חכמה-delonghi-la-specialista-opera-ec9555m-espresso-cold-brew-0"
+  },
+  "coffeeman-delonghi-la-specialista-ec9155-black-silver": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-אספרסו-delonghi-la-specialista-ec-9155mb-דלונגי---בצבע-שחור-וכסף"
+  },
+  "coffeeman-delonghi-la-specialista-arte-evo": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-אספרסו-delonghi-dinamica-plus-ecam-37070b-דה-לונגי"
+  },
+  "coffeeman-delonghi-la-specialista-arte-white": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-קפה-ידנית-la-specialista-arte-ec9155w"
+  },
+  "coffeeman-delonghi-la-specialista-arte-yellow": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-קפה-ידנית-la-specialista-arte-ec9155ye"
+  },
+  "coffeeman-delonghi-la-specialista-arte-green": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-קפה-ידנית-la-specialista-arte-ec9155gr"
+  },
+  "coffeeman-delonghi-la-specialista-maestro": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-אספרסו-delonghi-magnifica-s-ecam-22110-b-דה-לונגי-0"
+  },
+  "coffeeman-delonghi-dedica-duo-white": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-קפה-דלונגי-dedica-duo-דגם-ec890-צבע-לבן"
+  },
+  "coffeeman-delonghi-dedica-duo-green": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-אספרסו-ידנית-delonghi-dedica-duo-ec890gr-ירוק-פיסטוק"
+  },
+  "coffeeman-delonghi-dedica-duo-pink": {
+    "supplier": "coffeeman",
+    "id": "/product/מכונת-אספרסו-ידנית-delonghi-dedica-duo-ec890gr-ירוק-פיסטוק-0"
   }
 }
