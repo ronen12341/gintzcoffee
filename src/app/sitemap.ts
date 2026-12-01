@@ -130,8 +130,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/blog`,
-      lastModified: new Date("2026-09-28"),
+      lastModified: new Date("2026-12-01"),
       changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${base}/blog/coffee-beans-for-business`,
+      lastModified: new Date("2026-12-01"),
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {

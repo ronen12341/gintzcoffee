@@ -17,6 +17,15 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "coffee-beans-for-business",
+    icon: Coffee,
+    category: "פולי קפה",
+    title: "פולי קפה לעסקים: איך מזמינים, כמה צריך וכמה זה עולה",
+    excerpt:
+      "כמה קילו בחודש לפי מספר עובדים, איזה פולים לבחור, מחירים, משלוח וטריות.",
+    readTime: "6 דקות קריאה",
+  },
+  {
     slug: "where-to-buy-fresh-coffee-beans",
     icon: Leaf,
     category: "פולי קפה",
