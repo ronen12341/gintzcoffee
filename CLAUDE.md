@@ -209,6 +209,7 @@ Weekly GitHub Action (`.github/workflows/supplier-sync.yml`, Sundays ~09:00 Isra
 |----------|----------|------------|--------------|
 | JURA Israel (jura.co.il) | all JURA machines | supplier price − 200 ₪ | `hidden: true` |
 | Kedma Coffee (espresso-center.co.il) | Gaggia, La Pavoni, Philips, Melitta, La Marzocco… (no De'Longhi) | supplier price − 50 ₪ | `hidden: true` |
-| Coffeeman (coffeeman.co.il) | **all De'Longhi machines** | sale price − 50 ₪ | `hidden: true` |
+| ~~Coffeeman~~ | (no longer used) | | |
+| **De'Longhi — PDF price list** ("מחירון מכונות קפה חנויות מתמחות 2026") | **all De'Longhi machines + grinders** | consumer price (מחיר) from the PDF − 49 ₪; dealer price (מחיר סוחר) is never shown | manual — NOT synced |
 
-New De'Longhi machines are copied from https://www.coffeeman.co.il/category/דלונגי---delonghi-1 (not from Kedma). A new machine must be added to `supplier-map.json` to be synced. Machines shown from the JURA importer carry the importer warranty text.
+**De'Longhi (set Dec 1 2026, supersedes the Coffeeman rule):** all De'Longhi products on the site come from the PDF price list the owner supplies — description and image taken from the PDF, site price = consumer price − 49 ₪. They are NOT in `supplier-map.json`, so the weekly sync never touches them. To update De'Longhi, the owner sends a new PDF. Images live in `public/images/products/delonghi-*.webp`. A new machine must be added to `supplier-map.json` to be synced. Machines shown from the JURA importer carry the importer warranty text.
