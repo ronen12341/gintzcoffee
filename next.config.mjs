@@ -147,7 +147,6 @@ const nextConfig = {
       { source: "/bargains/used-mrkgrcrp", destination: "/bargains/used-jura-e8", permanent: true },
       { source: "/bargains/used-mrkgx716", destination: "/bargains/used-milk-fridge", permanent: true },
       // דלונגי: דגמים שאינם במחירון ה-PDF הוסרו מהאתר
-      { source: "/machines/coffeeman-delonghi-la-specialista-touch", destination: "/machines", permanent: true },
       { source: "/machines/coffeeman-delonghi-dedica-maestro-plus", destination: "/machines", permanent: true },
       { source: "/machines/coffeeman-delonghi-la-specialista-arte-evo", destination: "/machines", permanent: true },
       // The 3 "slug uniformity" rules that used to live here (uppercase ->
