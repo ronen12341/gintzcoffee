@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Phone, Menu, X, Mail, MapPin } from "lucide-react";
+import { Phone, Menu, X, Mail, MapPin, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import CartIcon from "@/components/layout/CartIcon";
 
@@ -172,6 +172,13 @@ export default function Navbar() {
                   03-9600550
                 </span>
               </a>
+              <Link
+                href="/search"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brown/10 bg-cream text-brown transition-all hover:border-gold/50 hover:bg-cream-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                aria-label="חיפוש באתר"
+              >
+                <Search className="h-5 w-5" aria-hidden="true" />
+              </Link>
               <CartIcon />
             </div>
           </div>
