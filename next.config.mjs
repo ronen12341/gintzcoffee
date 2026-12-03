@@ -172,6 +172,10 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "www.costco.co.uk",
+      },
+      {
+        protocol: "https",
         hostname: "us.jura.com",
       },
       {
