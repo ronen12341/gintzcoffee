@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/utils";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -216,7 +217,7 @@ export default async function MachineDetailPage({ params }: PageProps) {
 
               {machine.price && (
                 <div className="mb-5 flex items-baseline gap-2 flex-wrap">
-                  <span className="text-gold font-bold text-3xl">{machine.price}</span>
+                  <span className="text-gold font-bold text-3xl">{formatPrice(machine.price)}</span>
                   <span className="text-brown/50 text-sm">מחיר לקנייה</span>
                 </div>
               )}

@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/utils";
 import Link from "next/link";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import SmartImage from "@/components/SmartImage";
@@ -94,10 +95,10 @@ export default function ProductCard({
 
         {priceRange && (
           <div className="mb-3 mt-auto flex flex-wrap items-baseline gap-x-2 border-t border-brown/[0.06] pt-3 sm:mb-5 sm:mt-0 sm:pt-4">
-            <span className="text-gold font-bold text-lg sm:text-xl">{priceRange}</span>
+            <span className="text-gold font-bold text-lg sm:text-xl">{formatPrice(priceRange)}</span>
             {originalPrice && (
               <span className="text-brown/50 text-sm line-through decoration-red-500 decoration-2">
-                {originalPrice}
+                {formatPrice(originalPrice)}
               </span>
             )}
             <span className="hidden text-brown/50 text-xs sm:inline">מחיר לקנייה</span>

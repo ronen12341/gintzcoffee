@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
@@ -100,7 +101,7 @@ export default function SearchResults({ items }: { items: SearchItem[] }) {
               <div className="min-w-0">
                 <span className="text-xs font-semibold text-gold-dark">{r.kind}</span>
                 <p className="font-bold leading-snug text-brown">{r.name}</p>
-                {r.price && <p className="text-sm text-brown/70">{r.price}</p>}
+                {r.price && <p className="text-sm text-brown/70">{formatPrice(r.price)}</p>}
               </div>
             </Link>
           </li>

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import Link from "next/link";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
@@ -62,7 +63,7 @@ export default function CartPage() {
                     <p className="text-xs text-brown/55 mb-2">{item.note}</p>
                   )}
                   <p className="text-gold font-semibold text-sm sm:text-base">
-                    {item.price ?? "מחיר לפי הצעה"}
+                    {formatPrice(item.price) ?? "מחיר לפי הצעה"}
                   </p>
 
                   <div className="flex items-center justify-between mt-3 flex-wrap gap-2">
