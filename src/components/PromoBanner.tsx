@@ -35,11 +35,11 @@ export default function PromoBanner({ src, alt }: PromoBannerProps) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="הגדלת תמונת המבצע"
-        className="group relative mb-5 block w-full max-w-sm overflow-hidden rounded-xl border-2 border-gold shadow-md"
+        className="group relative mb-5 block w-full max-w-[12rem] overflow-hidden rounded-xl border-2 border-gold shadow-md"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} loading="lazy" className="block w-full h-auto" />
-        <span className="absolute bottom-2 start-2 flex items-center gap-1 rounded-full bg-brown/85 px-3 py-1 text-xs font-bold text-white">
+        <span className="absolute bottom-2 start-2 flex items-center gap-1 rounded-full bg-brown/85 px-2 py-0.5 text-[10px] font-bold text-white">
           <ZoomIn className="h-4 w-4" aria-hidden="true" />
           לחצו להגדלה
         </span>
