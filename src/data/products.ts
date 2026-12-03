@@ -24,6 +24,8 @@ export interface Machine {
    *  (listings, featured, detail page). Useful for out-of-stock or unreleased
    *  items the owner wants to bring back later without re-typing them. */
   hidden?: boolean;
+  /** Promo banner image shown on the detail page; click opens it enlarged. */
+  promoImage?: string;
 }
 
 export interface Bean {

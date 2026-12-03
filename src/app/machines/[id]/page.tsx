@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ChevronLeft, Check } from "lucide-react";
 import AddToCartButton from "@/components/AddToCartButton";
 import MachineGallery from "@/components/MachineGallery";
+import PromoBanner from "@/components/PromoBanner";
 import { coffeeMachines, allCoffeeMachines } from "@/data/products";
 
 interface PageProps {
@@ -233,6 +234,10 @@ export default async function MachineDetailPage({ params }: PageProps) {
                   }}
                 />
               </div>
+
+              {machine.promoImage && (
+                <PromoBanner src={machine.promoImage} alt={`מבצע סוף שנה – ${machine.name}`} />
+              )}
 
               {/* Short description */}
               <p className="text-brown/75 text-base leading-relaxed mb-5">
