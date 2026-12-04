@@ -59,7 +59,7 @@ const itemListSchema = {
               priceCurrency: "ILS",
               availability: "https://schema.org/InStock",
               url: `https://www.gintz.co.il/beans/${p.id}`,
-              // Same policy as beans/[id]/page.tsx: 60 flat, up to 7 days, 14-day returns.
+              // Same policy as beans/[id]/page.tsx: 60 flat, up to 7 days. No return policy declared (opened coffee).
               shippingDetails: {
                 "@type": "OfferShippingDetails",
                 shippingRate: { "@type": "MonetaryAmount", value: 60, currency: "ILS" },
@@ -68,12 +68,6 @@ const itemListSchema = {
                   "@type": "ShippingDeliveryTime",
                   transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 7, unitCode: "d" },
                 },
-              },
-              hasMerchantReturnPolicy: {
-                "@type": "MerchantReturnPolicy",
-                applicableCountry: "IL",
-                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-                merchantReturnDays: 14,
               },
             },
           }
