@@ -43,8 +43,40 @@ const itemListSchema = {
       url: `https://www.gintz.co.il/beans/${p.id}`,
       description: [p.roast, p.origin, p.features?.[0]].filter(Boolean).join(" · "),
       brand: { "@type": "Brand", name: "קפה גינץ" },
+      sku: p.id,
+      category: "Food, Beverages & Tobacco > Beverages > Coffee",
+      // Absolute image URL is required by Google (merchant listings).
+      image: p.image
+        ? p.image.startsWith("http")
+          ? p.image
+          : `https://www.gintz.co.il${p.image}`
+        : "https://www.gintz.co.il/coffee-bag.jpg",
       ...(p.priceNumeric
-        ? { offers: { "@type": "Offer", price: p.priceNumeric, priceCurrency: "ILS", availability: "https://schema.org/InStock" } }
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: p.priceNumeric,
+              priceCurrency: "ILS",
+              availability: "https://schema.org/InStock",
+              url: `https://www.gintz.co.il/beans/${p.id}`,
+              // Same policy as beans/[id]/page.tsx: 60 flat, up to 7 days, 14-day returns.
+              shippingDetails: {
+                "@type": "OfferShippingDetails",
+                shippingRate: { "@type": "MonetaryAmount", value: 60, currency: "ILS" },
+                shippingDestination: { "@type": "DefinedRegion", addressCountry: "IL" },
+                deliveryTime: {
+                  "@type": "ShippingDeliveryTime",
+                  transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 7, unitCode: "d" },
+                },
+              },
+              hasMerchantReturnPolicy: {
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: "IL",
+                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                merchantReturnDays: 14,
+              },
+            },
+          }
         : {}),
     },
   })),
