@@ -160,6 +160,15 @@ export default async function MachineDetailPage({ params }: PageProps) {
                 transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 7, unitCode: "d" },
               },
             },
+            // Minimum legal baseline (Israeli Consumer Protection Law, distance
+            // sales): 14-day cancellation; conditions/fees are in the terms page.
+            hasMerchantReturnPolicy: {
+              "@type": "MerchantReturnPolicy",
+              applicableCountry: "IL",
+              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+              merchantReturnDays: 14,
+              merchantReturnLink: "https://www.gintz.co.il/terms",
+            },
           },
         }
       : {}),
