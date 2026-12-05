@@ -129,6 +129,8 @@ export default async function MachineDetailPage({ params }: PageProps) {
     [/pascale|פסקל/i, "Pascale"],
     [/bezzera|בזרה/i, "Bezzera"],
     [/nivona|ניבונה/i, "Nivona"],
+    [/marzocco|מרזוקו/i, "La Marzocco"],
+    [/expobar|אקספובר/i, "Expobar"],
   ];
   const brandName = BRANDS.find(([re]) => re.test(machine.name))?.[1];
   const productLd = {
