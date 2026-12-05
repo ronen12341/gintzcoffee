@@ -111,6 +111,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${base}/beans/single-origin`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${base}/beans/blends`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${base}/beans/dark-roast`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${base}/beans`,
       lastModified: now,
       changeFrequency: "weekly",

@@ -127,6 +127,14 @@ export default function BeansPage() {
         </div>
       </section>
 
+      <nav aria-label="קטגוריות קפה" className="py-4 bg-cream">
+        <div className="max-w-5xl mx-auto px-4 flex flex-wrap justify-center gap-4 text-brown">
+          <Link href="/beans/single-origin" className="underline font-medium">קפה חד-זני</Link>
+          <Link href="/beans/blends" className="underline font-medium">תערובות קפה</Link>
+          <Link href="/beans/dark-roast" className="underline font-medium">קלייה כהה</Link>
+        </div>
+      </nav>
+
       {/* Shop grid with filters */}
       <section className="pt-8 pb-16 bg-cream" aria-labelledby="beans-grid-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
