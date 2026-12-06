@@ -94,6 +94,8 @@ export default async function UsedMachineDetailPage({ params }: PageProps) {
     [/de'?\s?longhi|דלונגי/i, "De'Longhi"],
   ];
   const brandName = BRANDS.find(([re]) => re.test(machine.name))?.[1];
+  // Used JURA machines are sold with a 1-month warranty.
+  const hasWarranty = /jura|יורה/i.test(machine.name);
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -112,6 +114,15 @@ export default async function UsedMachineDetailPage({ params }: PageProps) {
             price: machine.priceNumeric,
             availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/UsedCondition",
+            ...(hasWarranty
+              ? {
+                  warranty: {
+                    "@type": "WarrantyPromise",
+                    durationOfWarranty: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+                    warrantyScope: "https://schema.org/PartsAndLabor-PartsAndLabor",
+                  },
+                }
+              : {}),
             url: `${site}/bargains/${machine.id}`,
             shippingDetails: {
               "@type": "OfferShippingDetails",
@@ -193,6 +204,12 @@ export default async function UsedMachineDetailPage({ params }: PageProps) {
                   <span className="text-brown/60 text-sm">מצב:</span>
                   <span className="text-brown font-semibold text-sm">{machine.condition}</span>
                 </div>
+                {hasWarranty && (
+                  <div className="inline-flex items-center gap-2 bg-white rounded-lg px-4 py-2 shadow-sm">
+                    <Check className="w-4 h-4 text-gold" aria-hidden="true" />
+                    <span className="text-brown font-semibold text-sm">חודש אחריות</span>
+                  </div>
+                )}
               </div>
 
               {/* CTAs — rendered unconditionally, same as the /bargains
@@ -240,6 +257,7 @@ export default async function UsedMachineDetailPage({ params }: PageProps) {
               {/* Inspection note */}
               <div className="bg-gold/10 border border-gold/20 rounded-xl p-4 mb-6 text-sm text-brown/75">
                 כל המכונות המשומשות עוברות בדיקה טכנית מלאה לפני המכירה.
+                {hasWarranty && " מכונות JURA משומשות נמכרות עם חודש אחריות."}
               </div>
 
               {/* Specs table */}

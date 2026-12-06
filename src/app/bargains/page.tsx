@@ -101,7 +101,11 @@ export default function BargainsPage() {
                 image={m.image}
                 badge="מכונות משומשות"
                 detailHref={`/bargains/${m.id}`}
-                features={[`מצב: ${m.condition}`, "עברה בדיקה טכנית"]}
+                features={[
+                  `מצב: ${m.condition}`,
+                  "עברה בדיקה טכנית",
+                  ...(/jura|יורה/i.test(m.name) ? ["חודש אחריות"] : []),
+                ]}
                 priceRange={m.price}
                 originalPrice={m.originalPrice}
                 cartItem={{
