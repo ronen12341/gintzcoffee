@@ -31,6 +31,7 @@ const BRANDS: [RegExp, string][] = [
 const clean = (s: string, max: number) =>
   s.replace(/[\t\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim().slice(0, max);
 const abs = (u?: string) => (u ? (u.startsWith("http") ? u : `${SITE}${u}`) : "");
+const fid = (s: string) => s.slice(0, 50); // Merchant Center id limit
 const money = (n: number) => `${n.toFixed(2)} ILS`;
 
 const COLS = [
@@ -46,7 +47,7 @@ export function GET() {
     if (!m.priceNumeric) continue;
     const brand = BRANDS.find(([re]) => re.test(m.name))?.[1] ?? "קפה גינץ";
     rows.push([
-      m.id, clean(m.name, 150), clean(m.longDescription ?? m.description, 4900),
+      fid(m.id), clean(m.name, 150), clean(m.longDescription ?? m.description, 4900),
       `${SITE}/machines/${m.id}`, abs(m.image), "in_stock", money(m.priceNumeric),
       brand, "new", "no", MACHINE_CAT, "", "",
     ]);
@@ -56,7 +57,7 @@ export function GET() {
     if (!m.priceNumeric) continue;
     const brand = BRANDS.find(([re]) => re.test(m.name))?.[1] ?? "קפה גינץ";
     rows.push([
-      m.id, clean(`${m.name} - יד 2`, 150), clean(m.longDescription ?? m.description, 4900),
+      fid(m.id), clean(`${m.name} - יד 2`, 150), clean(m.longDescription ?? m.description, 4900),
       `${SITE}/bargains/${m.id}`, abs(m.image), "in_stock", money(m.priceNumeric),
       brand, "used", "no", MACHINE_CAT, "", "",
     ]);
