@@ -3,7 +3,7 @@
 with the two suppliers.
 
 Rules (set by the owner):
-  * JURA (jura.co.il, Y. Pepper)      -> site price = supplier price - 200
+  * JURA (jura.co.il, Y. Pepper)      -> site price = supplier price - 49
   * Kedma Coffee (espresso-center)    -> site price = supplier price - 50
   * Coffeeman (coffeeman.co.il, De'Longhi) -> site price = supplier price - 50
   * Out of stock at the supplier      -> hidden: true  (back in stock -> hidden: false)
@@ -116,7 +116,7 @@ def main():
                     problems.append(f"{m['name']}: לא נמצא אצל JURA (אולי ירד מהקטלוג)")
                     continue
                 sup_price, in_stock, _ = jura[src["id"]]
-                margin = 200
+                margin = 49
             elif src["supplier"] == "coffeeman":
                 sup_price, in_stock = coffeeman_item(src["id"])
                 margin = 50
