@@ -58,28 +58,40 @@ export default function OrderSuccessPage({
         />
         <h1 className="text-4xl font-bold text-brown mb-3">תודה רבה!</h1>
         <p className="text-xl text-brown/75 mb-8">
-          {paid ? "התשלום התקבל וההזמנה שלך אושרה" : bank ? "ההזמנה התקבלה — נותר לבצע את ההעברה הבנקאית" : "ההזמנה שלך התקבלה בהצלחה"}
+          {paid ? "התשלום התקבל וההזמנה שלך אושרה" : bank ? "ההזמנה התקבלה. לא נתחיל בייצור או במשלוח לפני קבלת התשלום." : "ההזמנה שלך התקבלה בהצלחה"}
         </p>
 
         {bank && hasAmount && (
-          <div className="bg-cyan-50 border-2 border-cyan-700 rounded-2xl p-6 text-start mb-8">
-            <h2 className="text-xl font-bold text-cyan-800 mb-2">🏦 פרטי חשבון להעברה בנקאית</h2>
-            <p className="mb-3 text-brown">
-              סכום להעברה: <strong>{amount.toLocaleString("he-IL")} ש&quot;ח</strong>
+          <div className="bg-cyan-50 border-2 border-cyan-700 rounded-2xl p-5 text-start mb-6">
+            <p className="text-sm text-brown/70">סכום להעברה</p>
+            <p className="text-3xl font-extrabold text-cyan-800 mb-3">
+              {amount.toLocaleString("he-IL")} ש&quot;ח
             </p>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-brown">
-              <dt className="text-brown/60">בנק</dt><dd className="font-semibold">הפועלים (12)</dd>
-              <dt className="text-brown/60">סניף</dt><dd className="font-semibold">532</dd>
-              <dt className="text-brown/60">מספר חשבון</dt><dd className="font-semibold">556666</dd>
-              <dt className="text-brown/60">על שם</dt><dd className="font-semibold">אספגיל בע&quot;מ</dd>
-              {searchParams.oid && (<><dt className="text-brown/60">מספר הזמנה</dt><dd className="font-semibold">{searchParams.oid}</dd></>)}
+            <dl className="text-brown">
+              {[
+                ["בנק", "הפועלים (12)"],
+                ["סניף", "532"],
+                ["חשבון", "556666"],
+                ["על שם", "אספגיל בע\"מ"],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-3 py-2 border-b border-cyan-200">
+                  <dt className="text-brown/60">{k}</dt>
+                  <dd className="font-semibold whitespace-nowrap">{v}</dd>
+                </div>
+              ))}
             </dl>
-            <p className="mt-3 text-sm text-brown/75">
-              נא לכתוב בהערות ההעברה את מספר ההזמנה. ההזמנה תטופל לאחר קליטת ההעברה בחשבון. הפרטים נשלחו גם למייל שלכם.
-            </p>
+            {searchParams.oid && (
+              <div className="pt-3">
+                <p className="text-sm text-brown/60">מספר הזמנה — לכתוב בהערות ההעברה</p>
+                <p className="font-extrabold text-lg" dir="ltr" style={{ textAlign: "right" }}>
+                  {searchParams.oid}
+                </p>
+              </div>
+            )}
           </div>
         )}
 
+        {!bank && (
         <div className="bg-white rounded-2xl shadow-md p-6 sm:p-8 text-start space-y-4 mb-8">
           <h2 className="text-xl font-bold text-brown mb-2">מה הלאה?</h2>
           {paid ? (
@@ -167,6 +179,7 @@ export default function OrderSuccessPage({
             </ol>
           )}
         </div>
+        )}
 
         <div className="bg-gradient-to-b from-cream to-cream-dark text-brown rounded-3xl p-6 shadow-sm ring-1 ring-brown/[0.06] mb-6">
           <p className="text-sm text-brown/70 mb-2">צריך לדבר איתנו עכשיו?</p>
