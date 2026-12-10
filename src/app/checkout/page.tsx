@@ -494,6 +494,23 @@ export default function CheckoutPage() {
               />
             </div>
 
+            {canPayOnline && (
+              <div
+                role="alert"
+                className="flex items-start gap-3 rounded-xl border-2 border-gold bg-amber-50 p-4 border-s-8 text-brown leading-relaxed"
+              >
+                <span className="shrink-0 w-7 h-7 rounded-full bg-gold text-white text-lg font-bold flex items-center justify-center" aria-hidden="true">!</span>
+                <div>
+                  <p className="font-bold text-brown-light mb-1">שימו לב – כרטיסים שלא מתקבלים</p>
+                  <p className="text-sm text-brown/85">
+                    לא ניתן לשלם בכרטיס <b className="text-brown">אמריקן אקספרס (American Express)</b> ובכרטיס <b className="text-brown">דיינרס (Diners)</b> – <b className="text-brown">גם לא דרך Google Pay או Apple Pay.</b>
+                    <br />
+                    ניתן לשלם בכרטיסי ויזה, מאסטרקארד וישראכרט.
+                  </p>
+                </div>
+              </div>
+            )}
+
             <div className="bg-cream rounded-lg p-4 text-sm text-brown/75">
               <p className="font-semibold text-brown mb-1">איך זה עובד?</p>
               {canPayOnline ? (
@@ -517,14 +534,6 @@ export default function CheckoutPage() {
                       : "לאחר אישור נשלח את ההזמנה לכתובת שלכם"}
                   </li>
                 </ol>
-              )}
-              {canPayOnline && (
-                <div className="mt-3 flex items-start gap-2 rounded-lg bg-white border border-cream-dark p-3 text-brown/80 leading-relaxed">
-                  <span className="shrink-0 w-5 h-5 mt-0.5 rounded-full bg-brown text-cream text-xs font-bold italic font-serif flex items-center justify-center">i</span>
-                  <span>
-                    שימו לב: <b className="text-brown">לא ניתן לשלם בכרטיס דיינרס (Diners).</b> ניתן לשלם בכל כרטיס אשראי אחר.
-                  </span>
-                </div>
               )}
             </div>
 
