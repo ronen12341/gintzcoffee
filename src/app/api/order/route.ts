@@ -260,13 +260,13 @@ function buildCustomerEmailHtml(orderId: string, p: OrderPayload): string {
     p.paymentMethod === "bank"
       ? `<div style="border: 2px solid #0e7490; border-radius: 10px; padding: 14px 16px; margin: 12px 0; background: #ecfeff;">
         <p style="margin: 0 0 6px; font-weight: bold; color: #3B1F0A;">סכום להעברה: ${grandTotal.toLocaleString("he-IL")} ש"ח</p>
-        <p style="margin: 0; line-height: 1.8; color: #3B1F0A;">בנק הפועלים (12) · סניף 532 · חשבון 556666<br>על שם: <strong>אספגיל בע"מ</strong><br>בהערות ההעברה יש לציין את מספר ההזמנה <strong>${orderId}</strong>.</p>
+        <p style="margin: 0; line-height: 1.8; color: #3B1F0A;">בנק הפועלים (12) · סניף 532 · חשבון 556666<br>על שם: <strong>אספגיל בע"מ</strong><br>בהערות ההעברה יש לציין את מספר ההזמנה <strong>${orderId}</strong>.<br><strong>לא נתחיל בייצור או במשלוח לפני קבלת התשלום.</strong></p>
       </div>`
       : "";
 
   const nextStepText =
     p.paymentMethod === "bank"
-      ? "לתשלום בהעברה בנקאית — פרטי החשבון מופיעים למטה. ההזמנה תטופל לאחר קליטת ההעברה."
+      ? "לתשלום בהעברה בנקאית — פרטי החשבון מופיעים למטה. לא נתחיל בייצור או במשלוח לפני קבלת התשלום."
       : p.paymentMethod === "online"
       ? "בעוד רגע תועבר/י לעמוד תשלום מאובטח כדי להשלים את הרכישה."
       : "ניצור איתך קשר בהקדם לאישור פרטי ההזמנה והתשלום.";
