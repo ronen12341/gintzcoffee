@@ -28,10 +28,14 @@ const BRANDS: { label: string; re: RegExp }[] = [
   { label: "Lelit", re: /lelit/i },
   { label: "Profitec", re: /profitec|פרופיטק/i },
   { label: "WMF", re: /wmf/i },
+  { label: "Expobar", re: /expobar|אקספובר/i },
 ];
 
 function brandOf(m: Machine): string | undefined {
-  return BRANDS.find((b) => b.re.test(m.name))?.label;
+  const known = BRANDS.find((b) => b.re.test(m.name))?.label;
+  if (known) return known;
+  // Fallback so a brand never goes missing: first Latin word in the name.
+  return m.name.match(/[A-Za-z][A-Za-z'’]{2,}/)?.[0];
 }
 
 export default function MachinesShop({ machines }: { machines: Machine[] }) {
@@ -44,9 +48,11 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
     const inType = machines.filter(
       (m) => typeFilter === "all" || (m.machineType ?? "automatic") === typeFilter
     );
-    return BRANDS.map((b) => b.label).filter((label) =>
-      inType.some((m) => brandOf(m) === label)
-    );
+    const present = new Set(inType.map(brandOf).filter(Boolean) as string[]);
+    const known = BRANDS.map((b) => b.label).filter((l) => present.has(l));
+    // Brands not in BRANDS (new catalog entries) are appended automatically.
+    const extra = Array.from(present).filter((l) => !known.includes(l));
+    return [...known, ...extra];
   }, [machines, typeFilter]);
 
   const visible = useMemo(() => {
