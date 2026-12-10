@@ -32,7 +32,7 @@ interface OrderPayload {
   totalPrice: number;
   hasUnpricedItems: boolean;
   /** "online" = customer is about to pay via Sumit; "phone" = will be charged by phone */
-  paymentMethod?: "online" | "phone";
+  paymentMethod?: "online" | "phone" | "bank";
   /** "delivery" = ship to address; "pickup" = self-pickup by prior arrangement */
   deliveryMethod?: "delivery" | "pickup";
   /** Shipping fee in NIS (0 when free or self-pickup) */
@@ -124,7 +124,9 @@ function buildEmailHtml(orderId: string, p: OrderPayload): string {
 
   const waLink = `https://wa.me/${toIsraeliE164(p.customer.phone)}`;
   const paymentBadge =
-    p.paymentMethod === "online"
+    p.paymentMethod === "bank"
+      ? `<span style="display:inline-block;background:#0e7490;color:#fff;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:bold;">🏦 העברה בנקאית (פועלים) — ממתין להעברה, לא לשלוח לפני שהכסף נכנס</span>`
+      : p.paymentMethod === "online"
       ? `<span style="display:inline-block;background:#16a34a;color:#fff;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:bold;">💳 תשלום אונליין — הלקוח מועבר ל-Sumit</span>`
       : `<span style="display:inline-block;background:#C8922A;color:#fff;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:bold;">📞 הצעת מחיר — יש ליצור קשר עם הלקוח</span>`;
 
@@ -254,8 +256,18 @@ function buildCustomerEmailHtml(orderId: string, p: OrderPayload): string {
   const shippingFee = p.shippingFee ?? 0;
   const grandTotal = p.grandTotal ?? p.totalPrice + shippingFee;
 
+  const bankBlock =
+    p.paymentMethod === "bank"
+      ? `<div style="border: 2px solid #0e7490; border-radius: 10px; padding: 14px 16px; margin: 12px 0; background: #ecfeff;">
+        <p style="margin: 0 0 6px; font-weight: bold; color: #3B1F0A;">סכום להעברה: ${grandTotal.toLocaleString("he-IL")} ש"ח</p>
+        <p style="margin: 0; line-height: 1.8; color: #3B1F0A;">בנק הפועלים (12) · סניף 532 · חשבון 556666<br>על שם: <strong>אספגיל בע"מ</strong><br>בהערות ההעברה יש לציין את מספר ההזמנה <strong>${orderId}</strong>.</p>
+      </div>`
+      : "";
+
   const nextStepText =
-    p.paymentMethod === "online"
+    p.paymentMethod === "bank"
+      ? "לתשלום בהעברה בנקאית — פרטי החשבון מופיעים למטה. ההזמנה תטופל לאחר קליטת ההעברה."
+      : p.paymentMethod === "online"
       ? "בעוד רגע תועבר/י לעמוד תשלום מאובטח כדי להשלים את הרכישה."
       : "ניצור איתך קשר בהקדם לאישור פרטי ההזמנה והתשלום.";
 
@@ -271,6 +283,7 @@ function buildCustomerEmailHtml(orderId: string, p: OrderPayload): string {
         ${new Date().toLocaleString("he-IL", { timeZone: "Asia/Jerusalem" })}
       </p>
       <p style="margin: 16px 0; color: #3B1F0A;">${nextStepText}</p>
+      ${bankBlock}
 
       <h3 style="color: #5C3015; margin-top: 24px;">פריטי ההזמנה</h3>
       <table style="width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden;">
@@ -343,6 +356,7 @@ function buildWhatsAppText(orderId: string, p: OrderPayload): string {
   if (p.customer.address || p.customer.city) {
     lines.push(`📍 ${[p.customer.address, p.customer.city].filter(Boolean).join(", ")}`);
   }
+  if (p.paymentMethod === "bank") lines.push(`🏦 *העברה בנקאית — ממתין להעברה*`);
   lines.push(``, `*פריטים:*`);
   for (const i of p.items) {
     const lineTotal = i.priceNumeric !== undefined
@@ -480,6 +494,10 @@ export async function POST(req: NextRequest) {
   // value on a sub-threshold order).
   body.shippingFee = computeShippingFee(body.deliveryMethod, body.totalPrice);
   body.grandTotal = body.totalPrice + body.shippingFee;
+  // Bank transfer only applies to a fully priced order.
+  if (body.paymentMethod === "bank" && (body.hasUnpricedItems || body.totalPrice <= 0)) {
+    body.paymentMethod = "phone";
+  }
 
   const orderId = generateOrderId();
   const html = buildEmailHtml(orderId, body);

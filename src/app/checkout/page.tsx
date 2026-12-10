@@ -49,6 +49,8 @@ export default function CheckoutPage() {
 
   // Delivery vs. self-pickup (by prior arrangement). Default to delivery.
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("delivery");
+  // "card" = Sumit hosted card payment; "bank" = manual bank transfer (Hapoalim)
+  const [payChoice, setPayChoice] = useState<"card" | "bank">("card");
 
   // Shipping fee: only for delivery, only when there is a priced subtotal,
   // and only below the free-shipping threshold. Pickup is always free.
@@ -161,7 +163,7 @@ export default function CheckoutPage() {
           items,
           totalPrice,
           hasUnpricedItems,
-          paymentMethod: canPayOnline ? "online" : "phone",
+          paymentMethod: canPayOnline ? (payChoice === "bank" ? "bank" : "online") : "phone",
           deliveryMethod,
           shippingFee,
           grandTotal,
@@ -197,7 +199,7 @@ export default function CheckoutPage() {
       trackOrderPlaced(orderId, grandTotal, items, form);
       await new Promise((r) => setTimeout(r, 600));
 
-      if (canPayOnline) {
+      if (canPayOnline && payChoice === "card") {
 
         // On any failure here (network error, or the server rejecting the
         // request — e.g. a price it couldn't verify against the catalog) we
@@ -263,7 +265,9 @@ export default function CheckoutPage() {
       }
 
       clear();
-      router.push(`/order/success?amount=${grandTotal}`);
+      router.push(
+        `/order/success?${canPayOnline && payChoice === "bank" ? "bank=1&" : ""}amount=${grandTotal}&oid=${encodeURIComponent(orderId)}`
+      );
     } catch {
       setError(
         "אירעה שגיאה בשליחת ההזמנה. אנא נסו שוב או התקשרו אלינו ב-03-9600550."
@@ -495,6 +499,26 @@ export default function CheckoutPage() {
             </div>
 
             {canPayOnline && (
+              <fieldset className="space-y-2">
+                <legend className="font-semibold text-brown mb-2">בחרו אופן תשלום</legend>
+                <label className={`flex items-start gap-3 rounded-xl border-2 p-4 cursor-pointer ${payChoice === "card" ? "border-gold bg-cream" : "border-cream-dark bg-white"}`}>
+                  <input type="radio" name="payChoice" className="mt-1" checked={payChoice === "card"} onChange={() => setPayChoice("card")} />
+                  <span>
+                    <span className="block font-semibold text-brown">💳 תשלום מאובטח בכרטיס אשראי עכשיו</span>
+                    <span className="block text-sm text-brown/65">חיוב מיידי בדף מאובטח. תקבלו חשבונית מס במייל.</span>
+                  </span>
+                </label>
+                <label className={`flex items-start gap-3 rounded-xl border-2 p-4 cursor-pointer ${payChoice === "bank" ? "border-gold bg-cream" : "border-cream-dark bg-white"}`}>
+                  <input type="radio" name="payChoice" className="mt-1" checked={payChoice === "bank"} onChange={() => setPayChoice("bank")} />
+                  <span>
+                    <span className="block font-semibold text-brown">🏦 העברה בנקאית</span>
+                    <span className="block text-sm text-brown/65">לאחר שליחת ההזמנה תקבלו את פרטי החשבון. ההזמנה תטופל לאחר קליטת ההעברה.</span>
+                  </span>
+                </label>
+              </fieldset>
+            )}
+
+            {canPayOnline && payChoice === "card" && (
               <div
                 role="alert"
                 className="flex items-start gap-3 rounded-xl border-2 border-gold bg-amber-50 p-4 border-s-8 text-brown leading-relaxed"
@@ -513,7 +537,18 @@ export default function CheckoutPage() {
 
             <div className="bg-cream rounded-lg p-4 text-sm text-brown/75">
               <p className="font-semibold text-brown mb-1">איך זה עובד?</p>
-              {canPayOnline ? (
+              {canPayOnline && payChoice === "bank" ? (
+                <ol className="list-decimal list-inside space-y-1">
+                  <li>תלחצו על &quot;שלחו הזמנה&quot; ותקבלו את פרטי חשבון הבנק (בנק הפועלים, אספגיל בע&quot;מ) במסך ובמייל</li>
+                  <li>תבצעו העברה בנקאית על הסכום המלא ותכתבו בהערות את מספר ההזמנה</li>
+                  <li>לאחר קליטת ההעברה תקבלו חשבונית מס/קבלה במייל</li>
+                  <li>
+                    {deliveryMethod === "pickup"
+                      ? "נתאם איתכם טלפונית מועד לאיסוף עצמי"
+                      : "נשלח את ההזמנה לכתובת שלכם עד 7 ימי עסקים מרגע קליטת ההעברה"}
+                  </li>
+                </ol>
+              ) : canPayOnline ? (
                 <ol className="list-decimal list-inside space-y-1">
                   <li>תלחצו על &quot;שלם עכשיו&quot; ותועברו לדף תשלום מאובטח</li>
                   <li>תמלאו את פרטי כרטיס האשראי</li>
@@ -547,7 +582,9 @@ export default function CheckoutPage() {
             <button type="submit" disabled={submitting} className="btn btn-primary btn-block btn-lg">
               {submitting
                 ? "שולח..."
-                : canPayOnline
+                : canPayOnline && payChoice === "bank"
+                  ? `שלחו הזמנה והעברה בנקאית ${grandTotal.toLocaleString("he-IL")} ש"ח ←`
+                  : canPayOnline
                   ? `שלם עכשיו ${grandTotal.toLocaleString("he-IL")} ש"ח ←`
                   : "שלח בקשה"}
             </button>
