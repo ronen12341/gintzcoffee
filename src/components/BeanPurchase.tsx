@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ShoppingCart, Check } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { BEAN_250G_PRICE } from "@/lib/server-pricing";
+import { bean250gPrice } from "@/lib/server-pricing";
 
 interface BeanPurchaseProps {
   bean: {
@@ -36,8 +36,9 @@ export default function BeanPurchase({ bean, compact = false }: BeanPurchaseProp
   const kgPrice = bean.price ?? (kgNumeric != null ? `${kgNumeric} ש"ח` : undefined);
 
   const is250 = size === "250g";
-  const priceNumeric = is250 ? BEAN_250G_PRICE : kgNumeric;
-  const priceStr = is250 ? `${BEAN_250G_PRICE} ש"ח` : kgPrice;
+  const price250 = bean250gPrice(bean.id);
+  const priceNumeric = is250 ? price250 : kgNumeric;
+  const priceStr = is250 ? `${price250} ש"ח` : kgPrice;
 
   const grindLabel = grind === "whole" ? "פולים שלמים" : "טחון";
   const note = is250 ? `250 גרם · ${grindLabel}` : '1 ק"ג';
@@ -87,7 +88,7 @@ export default function BeanPurchase({ bean, compact = false }: BeanPurchaseProp
             aria-pressed={size === "250g"}
             className={optionBtn(size === "250g")}
           >
-            250 גרם · {BEAN_250G_PRICE} ש&quot;ח
+            250 גרם · {price250} ש&quot;ח
           </button>
         </div>
       </div>
