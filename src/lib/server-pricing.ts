@@ -4,19 +4,6 @@ import { coffeeMachines, coffeeBeans, usedMachines } from "@/data/products";
  *  Single source of truth — imported by BeanPurchase.tsx for display too. */
 export const BEAN_250G_PRICE = 45;
 
-/** Per-bean exceptions to the flat 250g price (bean id -> ש"ח).
- *  TEMPORARY (Dec 11 2026, owner's request): Gold 250g at 1 ש"ח for a live
- *  payment test. Remove the entry to return Gold to the flat price. */
-const BEAN_250G_OVERRIDES: Record<string, number> = {
-  "espresso-blend": 1,
-};
-
-/** 250g price for a specific bean — used by BeanPurchase.tsx (display + cart)
- *  and by getCatalogPrice() below (the actual charge). */
-export function bean250gPrice(beanId: string): number {
-  return BEAN_250G_OVERRIDES[beanId] ?? BEAN_250G_PRICE;
-}
-
 /**
  * Authoritative server-side price lookup. The cart's `priceNumeric` is only a
  * snapshot cached in the customer's browser (localStorage, no expiry) — if a
@@ -59,7 +46,7 @@ export function getCatalogPrice(category: string, id: string): number | undefine
       const bean = coffeeBeans.find((b) => b.id === beanId);
       if (!bean) return undefined;
       if (variant === "1kg") return bean.priceNumeric;
-      if (variant?.startsWith("250g-")) return bean250gPrice(beanId);
+      if (variant?.startsWith("250g-")) return BEAN_250G_PRICE;
       return undefined;
     }
     case "machine":
