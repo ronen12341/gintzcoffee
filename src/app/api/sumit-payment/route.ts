@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCatalogPrice, computeShippingFee } from "@/lib/server-pricing";
+import { notifyToken } from "@/lib/payment-details";
 
 /**
  * Sumit credentials. The API key is sensitive and must never be exposed to the
@@ -175,6 +176,21 @@ export async function POST(req: NextRequest) {
     });
   }
 
+  // "Payment received" notification (/api/payment-notify): Sumit calls the
+  // IPN URL server-to-server once the charge completes, and the success page
+  // calls the same endpoint as a fallback. The token ties the call to this
+  // order id; the site origin is fixed (never taken from the client-supplied
+  // successUrl).
+  const payToken = notifyToken(body.orderId, SUMIT_API_KEY);
+  let redirectUrl = body.successUrl;
+  try {
+    const u = new URL(body.successUrl);
+    u.searchParams.set("pt", payToken);
+    redirectUrl = u.toString();
+  } catch {
+    /* keep successUrl as sent */
+  }
+
   const sumitBody = {
     Credentials: {
       CompanyID: SUMIT_COMPANY_ID,
@@ -194,7 +210,8 @@ export async function POST(req: NextRequest) {
     },
     Items: items,
     VATIncluded: true,
-    RedirectURL: body.successUrl,
+    RedirectURL: redirectUrl,
+    IPNURL: `https://www.gintz.co.il/api/payment-notify?oid=${encodeURIComponent(body.orderId)}&t=${payToken}`,
     CancelRedirectURL: body.failureUrl,
     ExternalIdentifier: body.orderId,
     // Finalized (not draft) so the transaction is included in Sumit's
