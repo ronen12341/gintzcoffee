@@ -109,12 +109,52 @@ const faqSchema = {
   })),
 };
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "פתרונות קפה לעסקים",
+  serviceType: "הצבת מכונת קפה למשרד ואספקת פולי קפה טריים",
+  description:
+    "מכונת קפה מקצועית בהשאלה ללא עלות למשרדים, לחברות ולארגונים. משלמים רק על פולי הקפה הטריים מבית הקלייה. כולל התקנה, הדרכה, שירות ותחזוקה.",
+  url: "https://www.gintz.co.il/business-solutions",
+  provider: {
+    "@type": "LocalBusiness",
+    name: "קפה גינץ",
+    url: "https://www.gintz.co.il",
+    telephone: "+972-3-9600550",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "הירקון 39",
+      addressLocality: "בני ברק",
+      addressCountry: "IL",
+    },
+  },
+  audience: { "@type": "BusinessAudience", name: "משרדים, חברות וארגונים" },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "קפה גינץ", item: "https://www.gintz.co.il" },
+    { "@type": "ListItem", position: 2, name: "פתרונות קפה לעסקים", item: "https://www.gintz.co.il/business-solutions" },
+  ],
+};
+
 export default function BusinessSolutionsPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* Hero */}

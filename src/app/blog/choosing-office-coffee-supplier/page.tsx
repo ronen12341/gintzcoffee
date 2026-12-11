@@ -134,6 +134,7 @@ export default function Post() {
 
           <h2 className="text-xl font-bold text-brown mt-10 mb-3">פוסטים קשורים</h2>
           <ul className="list-disc list-inside space-y-2">
+            <li><Link href="/business-solutions" className="text-gold-dark font-bold underline">פתרונות קפה לעסקים — מכונה, פולים ושירות למשרד</Link></li>
             <li>
               <Link href="/blog/rent-or-buy-office-coffee-machine" className="text-gold-dark font-bold underline">
                 קנייה, שכירות או הצבה

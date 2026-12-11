@@ -152,6 +152,7 @@ export default function FreeOfficeCoffeeMachinePost() {
 
           <h2 className="text-xl font-bold text-brown mt-10 mb-3">פוסטים קשורים</h2>
           <ul className="list-disc list-inside space-y-2">
+            <li><Link href="/business-solutions" className="text-gold-dark font-bold underline">פתרונות קפה לעסקים — מכונה, פולים ושירות למשרד</Link></li>
             <li><Link href="/business-solutions/rental" className="text-gold-dark font-bold underline">השכרת מכונת קפה לעסק</Link></li>
             <li><Link href="/blog/office-coffee-budget-guide" className="text-gold-dark font-bold underline">כמה עולה קפה למשרד? מדריך תקציב</Link></li>
             <li><Link href="/blog/choosing-office-coffee-machine" className="text-gold-dark font-bold underline">איך לבחור מכונת קפה למשרד</Link></li>
