@@ -39,16 +39,6 @@ export default function OrderSuccessPage({
 
   return (
     <section className="py-20 bg-cream min-h-[60vh]">
-      {/* Fallback trigger for the business "payment received" email (the
-          main trigger is Sumit's server-to-server IPN). Safe to fire more
-          than once: one email per charge, none if no charge exists. */}
-      {paid && searchParams.oid && searchParams.pt && (
-        <Script id="payment-notify" strategy="afterInteractive">
-          {`fetch(${JSON.stringify(
-            `/api/payment-notify?oid=${encodeURIComponent(searchParams.oid)}&t=${encodeURIComponent(searchParams.pt)}`
-          )}, { keepalive: true }).catch(function(){});`}
-        </Script>
-      )}
       {shouldTrackPurchase && (
         <>
           {/* Meta Pixel — Purchase event (order completed) */}
