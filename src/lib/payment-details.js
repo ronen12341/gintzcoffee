@@ -93,6 +93,46 @@ export async function findChargesByOrderId(orderId, creds) {
   return (data?.Payments || []).filter((p) => p.ExternalIdentifier === orderId && p.ValidPayment && p.Amount > 0);
 }
 
+/** One charge by its Sumit id (used by the Sumit trigger webhook). */
+export async function getChargeById(id, creds) {
+  const data = await sumitPost("/billing/payments/get/", { PaymentID: Number(id) }, creds);
+  const p = data?.Payment;
+  return p && p.ValidPayment && p.Amount > 0 ? p : null;
+}
+
+/** Valid charges from the last few hours (webhook fallback when no id was sent). */
+export async function findRecentCharges(creds, hours = 3) {
+  const now = Date.now();
+  const data = await sumitPost("/billing/payments/list/", {
+    Date_From: israelDate(new Date(now - 86400000)),
+    Date_To: israelDate(new Date(now + 86400000)),
+    Valid: true,
+    StartIndex: 0,
+  }, creds);
+  const cutoff = now - hours * 3600000;
+  return (data?.Payments || []).filter((p) => p.ValidPayment && p.Amount > 0 && new Date(p.Date).getTime() >= cutoff);
+}
+
+/** Secret for the Sumit trigger webhook URL (derived, never stored in the repo). */
+export function hookToken(apiKey) {
+  return notifyToken("sumit-trigger-webhook", apiKey);
+}
+
+/**
+ * Pull the charge entity id out of a Sumit trigger payload. The payload
+ * shape isn't documented, so look in the usual places and fall back to any
+ * top-level/nested "ID"/"EntityID" that looks like a Sumit entity id.
+ */
+export function chargeIdFromHook(body) {
+  const ok = (v) => /^\d{6,12}$/.test(String(v ?? ""));
+  if (!body || typeof body !== "object") return null;
+  const candidates = [body.EntityID, body.entityId, body.ID, body.Id, body.id,
+    body.Entity?.ID, body.Entity?.EntityID, body.Data?.Entity?.ID, body.Data?.EntityID, body.Data?.ID,
+    body.Card?.ID, body.Properties?.ID];
+  for (const c of candidates) if (ok(c)) return Number(c);
+  return null;
+}
+
 function ddmmyyyyHHMM(iso) {
   if (!iso) return "";
   try {
@@ -243,7 +283,16 @@ export function buildPaymentEmail(d, siteLabel) {
     ["סטטוס", d.status],
   ];
 
-  const body = rows.map(([label, value]) => {
+  // Drop a section header when none of its rows has a value.
+  const shown = rows.filter(([, value], i) => {
+    if (value !== null) return true;
+    for (let j = i + 1; j < rows.length && rows[j][1] !== null; j++) {
+      if (rows[j][1] !== "" && rows[j][1] !== undefined) return true;
+    }
+    return false;
+  });
+
+  const body = shown.map(([label, value]) => {
     if (value === null) {
       return `<tr><td colspan="2" style="padding:12px 8px 4px;font-weight:bold;color:#0e7490;border-bottom:2px solid #e5e7eb;">${esc(label.replace(/—/g, "").trim())}</td></tr>`;
     }
