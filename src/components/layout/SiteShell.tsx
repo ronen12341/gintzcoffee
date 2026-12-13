@@ -7,7 +7,7 @@ import WhatsAppButton from "@/components/ui/WhatsAppButton";
 
 // Routes that render "bare" — no site navbar / footer / WhatsApp button.
 // Used for standalone landing pages like /lp.
-const BARE_ROUTES = ["/lp"];
+const BARE_ROUTES = ["/lp", "/start"];
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
