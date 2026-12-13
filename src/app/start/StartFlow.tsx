@@ -93,7 +93,7 @@ export default function StartFlow() {
         )}
       </div>
 
-      <div className="gs-foot">בית קלייה בוטיק · מאז 1997</div>
+      <div className="gs-foot">בית קלייה בוטיק · בני ברק</div>
     </div>
   );
 }
