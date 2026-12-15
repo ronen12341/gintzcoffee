@@ -191,6 +191,11 @@ export async function POST(req: NextRequest) {
     /* keep successUrl as sent */
   }
 
+  // Instalments offered on Sumit's payment page, by order total (incl. shipping):
+  // under 1,500 ILS: single payment; 1,500-5,000: up to 3; over 5,000: up to 6.
+  const grandTotal = itemsTotal + shippingFee;
+  const maxPayments = grandTotal > 5000 ? 6 : grandTotal >= 1500 ? 3 : 1;
+
   const sumitBody = {
     Credentials: {
       CompanyID: SUMIT_COMPANY_ID,
@@ -210,6 +215,7 @@ export async function POST(req: NextRequest) {
     },
     Items: items,
     VATIncluded: true,
+    MaximumPayments: maxPayments,
     RedirectURL: redirectUrl,
     IPNURL: `https://www.gintz.co.il/api/payment-notify?oid=${encodeURIComponent(body.orderId)}&t=${payToken}`,
     CancelRedirectURL: body.failureUrl,
