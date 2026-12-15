@@ -6,6 +6,7 @@ import { ChevronLeft, Check } from "lucide-react";
 import AddToCartButton from "@/components/AddToCartButton";
 import MachineGallery from "@/components/MachineGallery";
 import PromoBanner from "@/components/PromoBanner";
+import { MachineColorProvider, ColorGallery, ColorBuy } from "@/components/MachineColors";
 import { coffeeMachines, allCoffeeMachines } from "@/data/products";
 
 interface PageProps {
@@ -99,6 +100,10 @@ export default async function MachineDetailPage({ params }: PageProps) {
     ...(machine.image ? [machine.image] : []),
     ...(machine.images ?? []),
   ];
+
+  const hasColors = !!machine.colors?.some((c) => !c.hidden);
+  const ColorWrap = ({ colors, children }: { colors?: typeof machine.colors; children: React.ReactNode }) =>
+    hasColors && colors ? <MachineColorProvider colors={colors}>{children}</MachineColorProvider> : <>{children}</>;
 
   const blocks = toBlocks(machine.longDescription ?? machine.description);
 
@@ -210,9 +215,14 @@ export default async function MachineDetailPage({ params }: PageProps) {
 
       <section className="py-10 sm:py-14 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ColorWrap colors={machine.colors}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             {/* Gallery */}
-            <MachineGallery images={galleryImages} alt={machine.name} />
+            {hasColors ? (
+              <ColorGallery extraImages={machine.images} alt={machine.name} />
+            ) : (
+              <MachineGallery images={galleryImages} alt={machine.name} />
+            )}
 
             {/* Product info */}
             <div className="flex flex-col">
@@ -220,26 +230,32 @@ export default async function MachineDetailPage({ params }: PageProps) {
                 {machine.name}
               </h1>
 
+              {hasColors ? (
+                <ColorBuy machineId={machine.id} name={machine.name} />
+              ) : (
+                <>
               {machine.price && (
-                <div className="mb-5 flex items-baseline gap-2 flex-wrap">
-                  <span className="text-gold font-bold text-3xl">{formatPrice(machine.price)}</span>
-                  <span className="text-brown/50 text-sm">מחיר לקנייה</span>
-                </div>
-              )}
+                  <div className="mb-5 flex items-baseline gap-2 flex-wrap">
+                    <span className="text-gold font-bold text-3xl">{formatPrice(machine.price)}</span>
+                    <span className="text-brown/50 text-sm">מחיר לקנייה</span>
+                  </div>
+                )}
 
-              {/* CTAs */}
-              <div className="flex flex-col gap-2 mb-6">
-                <AddToCartButton
-                  item={{
-                    id: machine.id,
-                    name: machine.name,
-                    price: machine.price,
-                    priceNumeric: machine.priceNumeric,
-                    category: "machine",
-                    image: machine.image,
-                  }}
-                />
-              </div>
+                {/* CTAs */}
+                <div className="flex flex-col gap-2 mb-6">
+                  <AddToCartButton
+                    item={{
+                      id: machine.id,
+                      name: machine.name,
+                      price: machine.price,
+                      priceNumeric: machine.priceNumeric,
+                      category: "machine",
+                      image: machine.image,
+                    }}
+                  />
+                </div>
+                </>
+              )}
 
               {machine.promoImage && (
                 <PromoBanner src={machine.promoImage} alt={`מבצע סוף שנה – ${machine.name}`} />
@@ -296,6 +312,7 @@ export default async function MachineDetailPage({ params }: PageProps) {
               )}
             </div>
           </div>
+          </ColorWrap>
 
           {/* Extended description */}
           {blocks.length > 0 && (

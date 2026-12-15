@@ -191,6 +191,11 @@ const nextConfig = {
         hostname: "www.coffeeman.co.il",
       },
       {
+        // Kedma Coffee (espresso-center.co.il) product photos — Melitta Solo colours
+        protocol: "https",
+        hostname: "d3m9l0v76dty0.cloudfront.net",
+      },
+      {
         protocol: "https",
         hostname: "www.gilcups.com",
       },

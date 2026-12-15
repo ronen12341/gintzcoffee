@@ -1,5 +1,22 @@
 import data from "./products-data.json";
 
+/** One selectable colour of a machine (e.g. Melitta Solo). Each colour maps to
+ *  its own supplier item; the weekly supplier sync keeps price/stock current. */
+export interface MachineColor {
+  id: string;
+  label: string;
+  hex: string;
+  /** Supplier (Kedma) item id for this colour. */
+  kedmaId?: string;
+  image: string;
+  price?: string;
+  priceNumeric?: number;
+  /** Textured finish: swatch is drawn with a checker pattern. */
+  pattern?: boolean;
+  /** True when out of stock at the supplier — hidden from the picker. */
+  hidden?: boolean;
+}
+
 export interface Machine {
   id: string;
   name: string;
@@ -26,6 +43,8 @@ export interface Machine {
   hidden?: boolean;
   /** Promo banner image shown on the detail page; click opens it enlarged. */
   promoImage?: string;
+  /** When set, the detail page shows a colour picker; cart id = `<id>::<colorId>`. */
+  colors?: MachineColor[];
 }
 
 export interface Bean {

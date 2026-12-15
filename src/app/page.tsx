@@ -176,14 +176,18 @@ export default function HomePage() {
                 image={m.image}
                 priceRange={m.price}
                 detailHref={`/machines/${m.id}`}
-                cartItem={{
-                  id: m.id,
-                  name: m.name,
-                  price: m.price,
-                  priceNumeric: m.priceNumeric,
-                  category: "machine",
-                  image: m.image,
-                }}
+                {...(m.colors?.length
+                  ? { ctaHref: `/machines/${m.id}`, ctaLabel: "בחירת צבע ←" }
+                  : {
+                      cartItem: {
+                        id: m.id,
+                        name: m.name,
+                        price: m.price,
+                        priceNumeric: m.priceNumeric,
+                        category: "machine" as const,
+                        image: m.image,
+                      },
+                    })}
               />
             ))}
           </div>

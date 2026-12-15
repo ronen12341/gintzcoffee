@@ -90,6 +90,46 @@ def fmt(n):
     return f'{n:,} ש"ח'
 
 
+def sync_colors(m, changes, problems):
+    """Update price/stock of each colour from its own Kedma item; the product's
+    headline price/image follow the cheapest visible colour, and the product is
+    hidden only when every colour is out of stock."""
+    ok = 0
+    for c in m["colors"]:
+        try:
+            sup_price, in_stock = kedma_item(c["kedmaId"])
+            time.sleep(1)
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"{m['name']} / {c['label']}: קריאה נכשלה ({e})")
+            continue
+        ok += 1
+        target = int(round(sup_price)) - 50
+        old = c.get("priceNumeric")
+        if target > 0 and old != target:
+            if old and abs(target - old) / old > MAX_JUMP:
+                problems.append(f"{m['name']} / {c['label']}: קפיצת מחיר חשודה {old:,} → {target:,} — לא עודכן")
+            else:
+                c["priceNumeric"], c["price"] = target, fmt(target)
+                changes.append(f"{m['name']} ({c['label']}): מחיר {old:,} → {target:,} ₪ (ספק {int(sup_price):,})")
+        if bool(c.get("hidden")) != (not in_stock):
+            c["hidden"] = not in_stock
+            changes.append(f"{m['name']} ({c['label']}): {'הוסתר — אזל אצל הספק' if not in_stock else 'חזר — חזר למלאי'}")
+    if ok < len(m["colors"]) / 2:
+        problems.append(f"{m['name']}: רוב הצבעים לא נקראו — לא עודכן מחיר ראשי")
+        return
+    visible = [c for c in m["colors"] if not c.get("hidden")]
+    if visible:
+        best = min(visible, key=lambda c: c.get("priceNumeric") or 10**9)
+        if m.get("priceNumeric") != best.get("priceNumeric"):
+            m["priceNumeric"], m["price"] = best["priceNumeric"], best["price"]
+        if m.get("image") != visible[0]["image"]:
+            m["image"] = visible[0]["image"]
+    want_hidden = not visible
+    if bool(m.get("hidden")) != want_hidden:
+        m["hidden"] = want_hidden
+        changes.append(f"{m['name']}: {'הוסתר — כל הצבעים אזלו' if want_hidden else 'חזר לאתר'}")
+
+
 def main():
     raw = DATA.read_text(encoding="utf-8")
     data = json.loads(raw)
@@ -106,6 +146,10 @@ def main():
         m = machines.get(pid)
         if not m:
             problems.append(f"{pid}: לא קיים יותר ב-products-data.json")
+            continue
+        if m.get("colors") and src["supplier"] == "kedma":
+            # Colour-picker product: every colour has its own Kedma item (colour["kedmaId"]).
+            sync_colors(m, changes, problems)
             continue
         reads += 1
         try:

@@ -49,8 +49,17 @@ export function getCatalogPrice(category: string, id: string): number | undefine
       if (variant?.startsWith("250g-")) return BEAN_250G_PRICE;
       return undefined;
     }
-    case "machine":
-      return coffeeMachines.find((m) => m.id === id)?.priceNumeric;
+    case "machine": {
+      // Machines with a colour picker use cart id "<machineId>::<colorId>".
+      const [machineId, colorId] = id.split("::");
+      const machine = coffeeMachines.find((m) => m.id === machineId);
+      if (!machine) return undefined;
+      if (colorId) {
+        const color = machine.colors?.find((c) => c.id === colorId && !c.hidden);
+        return color ? color.priceNumeric ?? machine.priceNumeric : undefined;
+      }
+      return machine.priceNumeric;
+    }
     case "used":
       return usedMachines.find((m) => m.id === id)?.priceNumeric;
     default:

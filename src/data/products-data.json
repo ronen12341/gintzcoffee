@@ -127,7 +127,7 @@
     },
     {
       "id": "melitta-solo-silver",
-      "name": "Melitta Caffeo Solo Pure Silver",
+      "name": "Melitta Caffeo Solo",
       "description": "מכונת קפה אוטומטית טוחנת של מליטה — הכנה ישירה מפולים בלחיצת כפתור. לחץ 15 בר, עוצמת ארומה ב-3 רמות, כמות קפה מתכווננת 30–220 מ\"ל, שפיכה מתכווננת לגובה עד 135 מ\"מ. מיכל מים 1.2 ליטר, מיכל פולים 125 גרם, הספק 1400W. מתאימה למשרדים ועסקים המחפשים מכונה מהירה, שקטה ואמינה.",
       "features": [
         "15 בר לחץ",
@@ -137,10 +137,81 @@
         "שפיכה מתכווננת עד 135 מ\"מ"
       ],
       "featured": false,
-      "image": "https://www.coffeeman.co.il/images/itempics/900602_05042025131742.jpg",
+      "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/12068287/large/47b0a085b69dceee8269ef7d8a84e24c.png",
       "price": "1,989 ש\"ח",
       "priceNumeric": 1989,
-      "machineType": "automatic"
+      "machineType": "automatic",
+      "colors": [
+        {
+          "id": "silver",
+          "label": "כסף",
+          "hex": "#C4C7CA",
+          "kedmaId": "2853376",
+          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/12068287/large/47b0a085b69dceee8269ef7d8a84e24c.png",
+          "priceNumeric": 1989,
+          "price": "1,989 ש\"ח"
+        },
+        {
+          "id": "black",
+          "label": "שחור",
+          "hex": "#1B1B1B",
+          "kedmaId": "2853148",
+          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/11189831/large/fef62c62f31f735949b654e76f1daac2.jpg",
+          "priceNumeric": 1989,
+          "price": "1,989 ש\"ח"
+        },
+        {
+          "id": "red",
+          "label": "אדום",
+          "hex": "#B3202A",
+          "kedmaId": "2853149",
+          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/12106551/large/b18b75406bd62c79395314955010fc24.png",
+          "priceNumeric": 1989,
+          "price": "1,989 ש\"ח"
+        },
+        {
+          "id": "pure-silver",
+          "label": "כסף פיור",
+          "hex": "#E3E5E7",
+          "kedmaId": "6875163",
+          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/14418319/large/b3051d9a2b9a8ea4233b0a3cf72bdadc.jpg",
+          "priceNumeric": 1989,
+          "price": "1,989 ש\"ח"
+        },
+        {
+          "id": "pure-black",
+          "label": "שחור פיור",
+          "hex": "#000000",
+          "kedmaId": "2948963",
+          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/14417559/large/a9a44866e5f63f920f5d3acc2a524a36.jpeg",
+          "priceNumeric": 1989,
+          "price": "1,989 ש\"ח"
+        },
+        {
+          "id": "frosted-black",
+          "label": "Frosted Black",
+          "hex": "#3A3D40",
+          "kedmaId": "6874988",
+          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/14417779/large/9fc9b8f53f878e257f906007e21a32a7.png",
+          "priceNumeric": 1989,
+          "price": "1,989 ש\"ח"
+        },
+        {
+          "id": "texture",
+          "label": "טקסטורה ריבועים",
+          "hex": "#6B6E72",
+          "kedmaId": "2948969",
+          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/14417465/large/8b2ce50a219433860ee20ec569238677.jpg",
+          "priceNumeric": 1989,
+          "price": "1,989 ש\"ח",
+          "pattern": true
+        }
+      ],
+      "images": [
+        "https://d3m9l0v76dty0.cloudfront.net/system/photos/4926742/large/fb9b79c1624fceeee403fdb117b0e0e9.jpg",
+        "https://d3m9l0v76dty0.cloudfront.net/system/photos/4926743/large/ec9281d30b1df859e81c0d7cb41cee0c.jpg",
+        "https://d3m9l0v76dty0.cloudfront.net/system/photos/4926745/large/a32491500d9f38b6342b20f688899f96.jpg"
+      ]
     },
     {
       "id": "machine-ena8",

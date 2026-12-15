@@ -153,17 +153,21 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
               badge={m.promoImage ? "מבצע סוף שנה" : undefined}
               priceRange={m.price}
               ctaHref={`/machines/${m.id}`}
-              ctaLabel="פרטים מלאים ←"
+              ctaLabel={m.colors?.length ? "בחירת צבע ←" : "פרטים מלאים ←"}
               detailHref={`/machines/${m.id}`}
               imageContain={m.id === "melitta-solo-silver"}
-              cartItem={{
-                id: m.id,
-                name: m.name,
-                price: m.price,
-                priceNumeric: m.priceNumeric,
-                category: "machine",
-                image: m.image,
-              }}
+              cartItem={
+                m.colors?.length
+                  ? undefined
+                  : {
+                      id: m.id,
+                      name: m.name,
+                      price: m.price,
+                      priceNumeric: m.priceNumeric,
+                      category: "machine",
+                      image: m.image,
+                    }
+              }
             />
           ))}
         </div>
