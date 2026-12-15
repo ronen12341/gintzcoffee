@@ -186,25 +186,6 @@
           "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/14417559/large/a9a44866e5f63f920f5d3acc2a524a36.jpeg",
           "priceNumeric": 1989,
           "price": "1,989 ש\"ח"
-        },
-        {
-          "id": "frosted-black",
-          "label": "Frosted Black",
-          "hex": "#3A3D40",
-          "kedmaId": "6874988",
-          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/14417779/large/9fc9b8f53f878e257f906007e21a32a7.png",
-          "priceNumeric": 1989,
-          "price": "1,989 ש\"ח"
-        },
-        {
-          "id": "texture",
-          "label": "טקסטורה ריבועים",
-          "hex": "#6B6E72",
-          "kedmaId": "2948969",
-          "image": "https://d3m9l0v76dty0.cloudfront.net/system/photos/14417465/large/8b2ce50a219433860ee20ec569238677.jpg",
-          "priceNumeric": 1989,
-          "price": "1,989 ש\"ח",
-          "pattern": true
         }
       ],
       "images": [
