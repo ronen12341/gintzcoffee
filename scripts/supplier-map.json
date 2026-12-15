@@ -154,5 +154,9 @@
   "jura-e8-g3-display-black": {
     "supplier": "jura",
     "id": 10339
+  },
+  "melitta-solo-silver": {
+    "supplier": "kedma",
+    "id": "2853376"
   }
 }
