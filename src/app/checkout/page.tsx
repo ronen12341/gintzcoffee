@@ -33,6 +33,7 @@ export default function CheckoutPage() {
   const { items, totalPrice, hasUnpricedItems, clear } = useCart();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [termsAgreed, setTermsAgreed] = useState(false);
 
   // Tax-ID / invoice-name fields are collapsed below the legal threshold —
   // most orders don't need them, and every visible field costs conversions.
@@ -124,6 +125,11 @@ export default function CheckoutPage() {
       if (typeof window !== "undefined" && typeof window.gtag === "function") {
         window.gtag("event", "checkout_honeypot_blocked");
       }
+      return;
+    }
+
+    if (!termsAgreed) {
+      setError("יש לאשר את התקנון כדי להמשיך.");
       return;
     }
 
@@ -572,6 +578,23 @@ export default function CheckoutPage() {
               )}
             </div>
 
+
+            <label className="flex items-start gap-3 text-sm text-brown cursor-pointer">
+              <input
+                type="checkbox"
+                checked={termsAgreed}
+                onChange={(e) => setTermsAgreed(e.target.checked)}
+                required
+                className="mt-1 h-4 w-4 flex-none"
+              />
+              <span>
+                קראתי ואני מאשר/ת את{" "}
+                <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline font-bold text-gold">
+                  התקנון
+                </a>{" "}
+                (כולל מדיניות משלוח, ביטול עסקה ופרטיות) *
+              </span>
+            </label>
 
             {error && (
               <div className="bg-red-50 border border-red-200 text-red-800 rounded-lg p-3 text-sm">
