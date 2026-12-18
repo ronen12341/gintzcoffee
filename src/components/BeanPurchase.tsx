@@ -123,7 +123,7 @@ export default function BeanPurchase({ bean, compact = false }: BeanPurchaseProp
       <div className={compact ? "" : "flex items-center justify-between gap-4 pt-1"}>
         {!compact && (
           <div className="flex items-baseline gap-2">
-            <span className="text-gold font-bold text-2xl">{priceStr}</span>
+            <span className="text-gold font-bold text-2xl">{priceStr}</span>{!is250 && priceStr && <span className="text-brown/60 text-sm font-semibold mr-1"> לק"ג</span>}{is250 && <span className="text-brown/60 text-sm font-semibold mr-1"> ל־250 גרם</span>}
             <span className="text-brown/50 text-sm">{is250 ? "ל-250 גרם" : 'ל-1 ק"ג'}</span>
           </div>
         )}

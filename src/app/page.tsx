@@ -163,7 +163,7 @@ export default function HomePage() {
                 name={b.name}
                 description={b.description}
                 image={b.image}
-                priceRange={b.price}
+                priceRange={b.price ? `${b.price} לק"ג` : b.price}
                 ctaHref={`/beans/${b.id}`}
                 ctaLabel="לקנייה ←"
               />
