@@ -1,12 +1,15 @@
 "use client";
 
 const WHATSAPP_NUMBER = "97239600550";
-const WHATSAPP_MESSAGE =
-  "שלום, אני מעוניין/ת לקבל מידע נוסף על מוצרי קפה גינץ";
+const WHATSAPP_MESSAGE = "היי, אני מתעניין בקפה גינץ";
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({
+  message = WHATSAPP_MESSAGE,
+}: {
+  message?: string;
+}) {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    WHATSAPP_MESSAGE
+    message
   )}`;
 
   return (

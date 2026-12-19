@@ -78,7 +78,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://wa.me/97239600550"
+                href={"https://wa.me/97239600550?text=" + encodeURIComponent("היי, אני מתעניין בקפה גינץ")}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="קפה גינץ בוואטסאפ"

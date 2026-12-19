@@ -108,7 +108,7 @@ export default function LandingPage() {
         </div>
       </section>
       <footer>© GINTZ COFFEE ROASTERS. כל הזכויות שמורות.</footer>
-      <WhatsAppButton />
+      <WhatsAppButton message="היי, אני מתעניין במכונת קפה למשרד" />
     </div>
   );
 }

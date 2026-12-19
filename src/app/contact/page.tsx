@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const WHATSAPP_URL =
   "https://wa.me/97239600550?text=" +
-  encodeURIComponent("שלום, אני מעוניין/ת בשירותי קפה גינץ");
+  encodeURIComponent("היי, אני מתעניין בקפה גינץ");
 
 export default function ContactPage() {
   return (
