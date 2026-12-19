@@ -45,8 +45,8 @@ export default function AccessibilityPage() {
               03-9600550
             </a>{" "}
             או בדוא&quot;ל{" "}
-            <a href="mailto:sales@aspagil.com" className="text-gold font-bold">
-              sales@aspagil.com
+            <a href="mailto:sales@gintz.co.il" className="text-gold font-bold">
+              sales@gintz.co.il
             </a>
             . אנחנו מתחייבים לטפל בכל פנייה תוך 5 ימי עסקים.
           </p>

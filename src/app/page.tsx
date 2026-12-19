@@ -53,7 +53,7 @@ export default function HomePage() {
     logo: `${site}/logo.png`,
     image: `${site}/logo.png`,
     telephone: "+97239600550",
-    email: "sales@aspagil.com",
+    email: "sales@gintz.co.il",
     description:
       "בית קלייה בוטיק מאז 2005 בבני ברק. פתרונות קפה למשרדים ולארגונים: מכונות קפה, פולי קפה טריים קלויים אצלנו, מכונות קפה חדשות ומשומשות, והשכרת מכונות לאירועים.",
     foundingDate: "2005",

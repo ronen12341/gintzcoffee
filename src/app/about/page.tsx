@@ -28,7 +28,7 @@ const aboutLd = {
     alternateName: "Gintz Coffee",
     url: site,
     telephone: "+97239600550",
-    email: "sales@aspagil.com",
+    email: "sales@gintz.co.il",
     foundingDate: "2005",
     address: {
       "@type": "PostalAddress",
@@ -120,7 +120,7 @@ export default function AboutPage() {
           <p className="text-brown/75 leading-relaxed">
             הירקון 39, קומה 3, בני ברק · א׳–ה׳ 09:00–16:00, בתיאום מראש בלבד · טלפון ו-WhatsApp:{" "}
             <a href="tel:039600550" className="text-gold-dark hover:underline">03-9600550</a> ·{" "}
-            <a href="mailto:sales@aspagil.com" className="text-gold-dark hover:underline">sales@aspagil.com</a>
+            <a href="mailto:sales@gintz.co.il" className="text-gold-dark hover:underline">sales@gintz.co.il</a>
           </p>
           <Link href="/contact" className="inline-block mt-6 rounded-full bg-gold px-6 py-3 font-bold text-white hover:bg-gold-dark">
             לקבלת הצעת מחיר
