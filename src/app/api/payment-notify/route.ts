@@ -24,7 +24,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const BUSINESS_EMAIL = "ronen@aspagil.com";
+const BUSINESS_EMAIL = "salesaspagil@gmail.com";
 const RESEND_FROM = "קפה גינץ <noreply@aspagil.com>";
 const SITE_LABEL = "קפה גינץ";
 

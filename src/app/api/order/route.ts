@@ -512,7 +512,7 @@ export async function POST(req: NextRequest) {
     resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: "קפה גינץ <noreply@aspagil.com>",
-      to: "ronen@aspagil.com",
+      to: "salesaspagil@gmail.com",
       replyTo: body.customer.email || undefined,
       subject,
       html,
