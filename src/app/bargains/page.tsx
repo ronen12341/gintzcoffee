@@ -153,7 +153,7 @@ export default function BargainsPage() {
             האוטומטיות העמידות לעבודה בהיקף גבוה. למי שמחפש פתרון מלא עם שירות
             ותחזוקה, יש גם{" "}
             <Link href="/business-solutions" className="text-gold-dark font-bold underline">
-              פתרונות קפה לעסקים עם מכונה בהשאלה ללא עלות
+              פתרונות קפה לעסקים עם מכונה בהשאלה בדמי אחזקה חודשיים
             </Link>
             , ולמי שמעדיף מכונה חדשה, כל הדגמים נמצאים ב
             <Link href="/machines" className="text-gold-dark font-bold underline">

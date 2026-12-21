@@ -93,7 +93,7 @@ export default function AboutPage() {
           </p>
           <h2 className="text-2xl font-bold text-brown pt-4">מה אנחנו עושים</h2>
           <ul className="list-disc ps-6 space-y-2">
-            <li><Link href="/business-solutions" className="text-gold-dark hover:underline">מכונת קפה למשרד</Link> — בהשאלה, משלמים רק על הקפה</li>
+            <li><Link href="/business-solutions" className="text-gold-dark hover:underline">מכונת קפה למשרד</Link> — בהשאלה, בדמי אחזקה חודשיים ותשלום על הקפה</li>
             <li><Link href="/beans" className="text-gold-dark hover:underline">פולי קפה טריים</Link> — קלויים אצלנו, במשלוח עד הבית ולעסקים</li>
             <li><Link href="/machines" className="text-gold-dark hover:underline">מכונות קפה חדשות</Link> — JURA, Lelit ועוד</li>
             <li><Link href="/bargains" className="text-gold-dark hover:underline">מכונות קפה משומשות</Link> — אחרי בדיקה טכנית מלאה</li>

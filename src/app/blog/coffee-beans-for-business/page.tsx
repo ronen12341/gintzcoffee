@@ -126,7 +126,7 @@ export default function Post() {
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">פולים ומכונה במקום אחד</h2>
           <p>
-            משרדים שעוד אין להם מכונה יכולים לקבל מאיתנו מכונת קפה למשרד, ולשלם רק על הפולים. כך יש כתובת אחת לקפה, לטריות ולשירות. כל הפרטים בעמוד <Link href="/business-solutions" className="text-gold-dark font-bold underline">פתרונות קפה לעסקים</Link>, ואפשר להכיר גם את <Link href="/roastery" className="text-gold-dark font-bold underline">בית הקלייה שלנו</Link>.
+            משרדים שעוד אין להם מכונה יכולים לקבל מאיתנו מכונת קפה למשרד בהשאלה, בדמי טיפול ואחזקה חודשיים ותשלום על הפולים. כך יש כתובת אחת לקפה, לטריות ולשירות. כל הפרטים בעמוד <Link href="/business-solutions" className="text-gold-dark font-bold underline">פתרונות קפה לעסקים</Link>, ואפשר להכיר גם את <Link href="/roastery" className="text-gold-dark font-bold underline">בית הקלייה שלנו</Link>.
           </p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">שאלות נפוצות</h2>

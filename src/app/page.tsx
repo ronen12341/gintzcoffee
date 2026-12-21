@@ -19,6 +19,26 @@ const CATEGORIES = [
   { href: "/bargains", title: "מכונות משומשות", sub: "בדיקה טכנית מלאה", image: "/images/products/used-jura-x8.jpg", badge: "מציאון", cta: "לקנייה" },
 ];
 
+
+const HOME_FAQ = [
+  {
+    q: "איך עובד פתרון קפה למשרד של קפה גינץ?",
+    a: "אנחנו מציבים במשרד מכונת קפה בהשאלה, בלי לקנות אותה. משלמים דמי טיפול ואחזקה חודשיים לפי דגם המכונה, ועל פולי הקפה לפי צריכה. ההתקנה, ההדרכה, השירות והתחזוקה כלולים.",
+  },
+  {
+    q: "באילו אזורים אתם נותנים שירות למשרדים?",
+    a: "הצבת מכונה במשרד עם שירות שוטף ניתנת מחיפה ועד יבנה ומתל אביב ועד ירושלים. פולי קפה ומכונות שנקנות באתר נשלחים לכל הארץ.",
+  },
+  {
+    q: "כמה עולים פולי קפה באתר?",
+    a: "תערובות הבית 120 ש\"ח לק\"ג, ופולים חד-זניים ופרימיום 140 ש\"ח לק\"ג. משלוח חינם בהזמנה מעל 400 ש\"ח, אחרת 60 ש\"ח. אספקה עד 7 ימי עסקים.",
+  },
+  {
+    q: "למי מתאים פתרון הקפה למשרד?",
+    a: "למשרדים ולמקומות עבודה בכל גודל, מעסקים קטנים ועד ארגונים של אלפי עובדים. אנחנו לא מציבים מכונות בבתי קפה ובמסעדות.",
+  },
+];
+
 export default function HomePage() {
   const site = "https://www.gintz.co.il";
   const organizationLd = {
@@ -68,6 +88,15 @@ export default function HomePage() {
       "https://www.instagram.com/gintzcoffee",
     ],
   };
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOME_FAQ.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
   const websiteLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -90,6 +119,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       {/* ── Hero — category tiles ── */}
       <section className="bg-white pb-10 pt-8 sm:pb-14 sm:pt-12" aria-labelledby="home-heading">
@@ -250,6 +283,27 @@ export default function HomePage() {
             <div className="bg-white rounded-2xl shadow-lg p-8">
               <LeadForm title="" />
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* ── FAQ ── */}
+      <section className="py-14 bg-cream" aria-labelledby="home-faq-heading">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="home-faq-heading" className="text-2xl font-bold text-brown mb-6 text-center">
+            שאלות נפוצות
+          </h2>
+          <div className="space-y-3">
+            {HOME_FAQ.map(({ q, a }) => (
+              <details key={q} className="group bg-white rounded-xl border border-cream overflow-hidden">
+                <summary className="cursor-pointer list-none p-5 font-bold text-brown flex items-center justify-between gap-4">
+                  <span>{q}</span>
+                  <span className="text-gold text-xl shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                </summary>
+                <div className="px-5 pb-5 text-brown/70 text-sm leading-relaxed">{a}</div>
+              </details>
+            ))}
           </div>
         </div>
       </section>

@@ -152,7 +152,7 @@ export default function HowMuchCoffeePost() {
           <ul className="list-disc list-inside space-y-2">
             <li>
               <Link href="/business-solutions" className="text-gold-dark font-bold underline">
-                פתרונות קפה לעסקים — מכונה בהשאלה ללא עלות, משלמים רק על הקפה
+                פתרונות קפה לעסקים — מכונה בהשאלה, דמי אחזקה חודשיים ותשלום על הקפה
               </Link>
             </li>
             <li>
