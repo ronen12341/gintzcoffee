@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cities } from "@/data/cities";
 import Image from "next/image";
 import { Truck, Flame, ClipboardCheck, PhoneCall } from "lucide-react";
 import BusinessSolutionCard from "@/components/BusinessSolutionCard";
@@ -353,6 +354,21 @@ export default function BusinessSolutionsPage() {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Service area cities */}
+      <section className="py-10 bg-cream" aria-labelledby="cities-heading">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <h2 id="cities-heading" className="text-2xl font-bold text-brown mb-3">מכונת קפה למשרד לפי עיר</h2>
+          <p className="text-brown/70">
+            {cities.map((x, i) => (
+              <span key={x.slug}>
+                <Link href={`/office-coffee/${x.slug}`} className="text-gold-dark font-bold underline">קפה למשרד {x.inName}</Link>
+                {i < cities.length - 1 ? " · " : ""}
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 

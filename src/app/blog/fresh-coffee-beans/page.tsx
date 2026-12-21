@@ -93,7 +93,7 @@ export default function FreshCoffeeBeansPost() {
 
           <p>הטריות היא התנאי הראשון — אחריה מגיע הטעם. תערובות לאספרסו עם גוף מלא (כמו Gold או Silver) מתאימות למשקאות חלב, וקפה ממוצא יחיד (ברזיל, קולומביה, קוסטה ריקה, אתיופיה) מתאים למי שאוהב לטעום את ההבדלים בין אזורי הגידול. <Link href="/blog/matching-coffee-to-taste" className="text-gold-dark font-bold underline">איך מתאימים קפה לטעם</Link>.</p>
 
-          <p>כל הפולים שלנו נקלים אצלנו ונשלחים טריים — <Link href="/beans" className="text-gold-dark font-bold underline">לחנות פולי הקפה</Link>.</p>
+          <p>כל הפולים שלנו נקלים אצלנו ונשלחים טריים — <Link href="/beans" className="text-gold-dark font-bold underline">לקנות פולי קפה טריים</Link>.</p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">שאלות נפוצות</h2>
 

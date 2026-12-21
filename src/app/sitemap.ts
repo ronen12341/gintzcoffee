@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { coffeeMachines, coffeeBeans, usedMachines } from "@/data/products";
+import { cities } from "@/data/cities";
 
 // Real modification dates instead of `new Date()` on every build. Stamping
 // "today" on every URL each deploy trains Google to ignore <lastmod> entirely.
@@ -14,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = lastContentUpdate;
 
   return [
+    ...cities.map((c) => ({
+      url: `${base}/office-coffee/${c.slug}`,
+      lastModified: new Date("2026-12-21"),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: base,
       lastModified: now,

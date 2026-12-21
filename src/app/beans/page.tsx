@@ -76,6 +76,26 @@ const itemListSchema = {
   })),
 };
 
+
+const BEANS_FAQ = [
+  {
+    q: "איפה קונים פולי קפה טריים?",
+    a: "בבית קלייה שקולה בעצמו ושולח מיד אחרי הקלייה. בקפה גינץ הפולים נקלים בבית הקלייה בבני ברק ונשלחים עד 10 ימים מהקלייה, במשלוח עד הבית או לעסק בכל הארץ.",
+  },
+  {
+    q: "כמה עולים פולי קפה טריים?",
+    a: "תערובות הבית 120 ש\"ח לק\"ג, ופולים חד-זניים ופרימיום 140 ש\"ח לק\"ג. משלוח 60 ש\"ח, וחינם בהזמנה מעל 400 ש\"ח. אספקה עד 7 ימי עסקים.",
+  },
+  {
+    q: "איך יודעים שהפולים באמת טריים?",
+    a: "בודקים את תאריך הקלייה על השקית, לא רק את תאריך התפוגה. פולים טריים הם פולים שנקלו בשבועות האחרונים, ושקית עם שסתום חד-כיווני שומרת עליהם.",
+  },
+  {
+    q: "אפשר לקבל פולים טחונים?",
+    a: "כן. בכל מוצר בוחרים פולים שלמים או טחינה לפי סוג המכונה. לטריות מקסימלית מומלץ לטחון רגע לפני ההכנה.",
+  },
+];
+
 export default function BeansPage() {
   return (
     <>
@@ -191,6 +211,33 @@ export default function BeansPage() {
             </Link>{" "}
             שלנו.
           </p>
+        </div>
+      </section>
+      {/* FAQ */}
+      <section className="py-14 bg-cream" aria-labelledby="beans-faq-heading">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: BEANS_FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+            }),
+          }}
+        />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="beans-faq-heading" className="text-2xl font-bold text-brown mb-6 text-center">שאלות נפוצות על פולי קפה טריים</h2>
+          <div className="space-y-3">
+            {BEANS_FAQ.map(({ q, a }) => (
+              <details key={q} className="group bg-white rounded-xl border border-cream overflow-hidden">
+                <summary className="cursor-pointer list-none p-5 font-bold text-brown flex items-center justify-between gap-4">
+                  <span>{q}</span>
+                  <span className="text-gold text-xl shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                </summary>
+                <div className="px-5 pb-5 text-brown/70 text-sm leading-relaxed">{a}</div>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </>
