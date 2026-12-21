@@ -5,7 +5,7 @@ import { coffeeBeans } from "@/data/products";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/beans" },
-  title: "פולי קפה טריים עם משלוח עד הבית | בית קלייה גינץ",
+  title: "פולי קפה טריים עם משלוח עד הבית — מבית הקלייה",
   description:
     "פולי קפה טריים מבית הקלייה גינץ במשלוח עד הבית ולעסק. החל מ-120 ש\"ח לק\"ג, תערובות וחד-זני בקלייה עצמית. משלוח חינם מעל 400 ש\"ח, אספקה עד 7 ימי עסקים.",
   keywords: [
