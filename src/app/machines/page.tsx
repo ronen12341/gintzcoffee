@@ -5,21 +5,19 @@ import { coffeeMachines } from "@/data/products";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/machines" },
-  title: "מכונות קפה לעסקים ולמשרד — JURA, לליט ומכונות מקצועיות",
+  title: "מכונות קפה למכירה — JURA, לליט, מליטה ועוד, עם מחירים ואחריות יבואן",
   description:
-    "מכונות קפה לעסקים, למשרדים ולבית — אוטומטיות ומקצועיות מבית JURA, לליט ועוד, עם מחירים באתר. רוצים מכונה למשרד בלי לקנות? גם בהשאלה, בדמי אחזקה חודשיים ותשלום על הקפה.",
+    "מכונות קפה למכירה — אוטומטיות ומקצועיות מבית JURA, לליט, מליטה ועוד, עם מחירים באתר, אחריות יבואן ומשלוח עד הדלת. מחפשים מכונת קפה לעסק או למשרד בלי לקנות? ראו פתרונות קפה לעסקים.",
   keywords: [
-    "מכונת קפה למשרד",
-    "מכונות קפה לעסקים",
-    "פתרונות קפה לעסק",
-    "קפה למשרד",
-    "JURA לעסקים",
-    "מכונת קפה אוטומטית לעסק",
-    "מכונת קפה לעסק בני ברק",
-    "מכונת קפה קפסולות לעומת פולים",
+    "מכונות קפה למכירה",
+    "מכונת קפה JURA",
+    "מכונת קפה אוטומטית",
+    "מכונת אספרסו",
+    "מכונת קפה מחיר",
+    "מכונת קפה לבית",
   ],
   openGraph: {
-    title: "מכונות קפה לעסקים ולמשרד | קפה גינץ",
+    title: "מכונות קפה למכירה | קפה גינץ",
     description:
       "מכונות קפה אוטומטיות וידניות — JURA, Gaggia, De'Longhi, Melitta ועוד, במשלוח עד הבית.",
     url: "https://www.gintz.co.il/machines",
@@ -108,7 +106,7 @@ export default function MachinesPage() {
       >
         <div className="max-w-3xl mx-auto px-4">
           <h1 id="machines-heading" className="text-4xl md:text-5xl font-bold text-cream mb-4">
-            מכונות קפה לעסקים, למשרד ולבית
+            מכונות קפה למכירה
           </h1>
           <p className="text-cream/70 text-lg leading-relaxed">
             מכונות אוטומטיות וידניות למשרד, לעסק ולבית, במשלוח עם שליח עד הדלת.
@@ -116,9 +114,9 @@ export default function MachinesPage() {
           <p className="text-cream/80 mt-3">
             מכונה למשרד בלי לקנות?{" "}
             <Link href="/business-solutions" className="text-gold underline hover:no-underline font-bold">
-              פתרונות קפה לעסקים
+              מכונת קפה לעסקים ולמשרד
             </Link>{" "}
-            — מכונה בהשאלה, בדמי אחזקה חודשיים ותשלום על הקפה.
+            — בהשאלה, בדמי אחזקה חודשיים ותשלום על הקפה.
           </p>
         </div>
       </section>

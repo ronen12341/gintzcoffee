@@ -43,7 +43,7 @@ export default function AutomaticVsProfessionalPost() {
 
       <section className="py-14 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-brown leading-relaxed space-y-5">
-          <p>כשמחפשים מכונת קפה לעסק, מהר מאוד מגיעים לשתי משפחות: <strong>מכונה אוטומטית</strong> שטוחנת ומכינה קפה בלחיצת כפתור, ו<strong>מכונת אספרסו מקצועית</strong> (ידנית, עם ידית) כמו שיש בבתי קפה. שתיהן יכולות להכין כוס מצוינת — אבל לעסקים שונים לגמרי.</p>
+          <p>כשמחפשים מכונת קפה לעסק, מהר מאוד מגיעים לשתי משפחות: <strong>מכונה אוטומטית</strong> שטוחנת ומכינה קפה בלחיצת כפתור, ו<strong>מכונת אספרסו מקצועית</strong> (ידנית, עם ידית) כמו שיש בבתי קפה. שתיהן יכולות להכין כוס מצוינת — אבל לעסקים שונים לגמרי. רוצים לדלג על ההשוואה? <Link href="/business-solutions" className="text-gold-dark font-bold underline">מכונת קפה לעסקים ולמשרד בהשאלה</Link>, עם התקנה, שירות ופולים טריים.</p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">ההבדל בשורה אחת</h2>
 

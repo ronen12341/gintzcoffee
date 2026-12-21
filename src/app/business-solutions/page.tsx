@@ -8,17 +8,19 @@ import { businessSolutions } from "@/data/products";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/business-solutions" },
-  title: "פתרונות קפה לעסקים — מכונת קפה לעסק ולמשרד בלי לקנות מכונה",
+  title: "מכונת קפה לעסקים ולמשרד בהשאלה — פתרונות קפה לעסקים",
   description:
     "פתרונות קפה לעסקים: מכונת קפה לעסק ולמשרד — מכונה מקצועית בהשאלה, בדמי טיפול ואחזקה חודשיים ותשלום על הקפה — כולל התקנה, הדרכה ותחזוקה, בלי השקעה בציוד. מענה לתקלה תוך 3 שעות ופולים טריים מבית הקלייה שלנו.",
   openGraph: {
     url: "https://www.gintz.co.il/business-solutions",
-    title: "פתרונות קפה לעסקים — מכונת קפה למשרד בלי לקנות מכונה | קפה גינץ",
+    title: "מכונת קפה לעסקים ולמשרד בהשאלה | קפה גינץ",
     description:
       "פתרון קפה מלא מקצה לקצה — מכונה מקצועית, פולים טריים מבית הקלייה, התקנה, הדרכה ותמיכה שוטפת.",
    type: "website", siteName: "קפה גינץ", locale: "he_IL", images: [{ url: "/logo.png", width: 1079, height: 1080, alt: "קפה גינץ" }],
   },
   keywords: [
+    "מכונת קפה לעסקים",
+    "מכונת קפה לעסק",
     "קפה לעסקים",
     "מכונת קפה למשרד",
     "קפה למשרד",
@@ -167,10 +169,10 @@ export default function BusinessSolutionsPage() {
             id="business-heading"
             className="text-4xl md:text-6xl font-bold text-cream mb-6 leading-tight"
           >
-            פתרונות קפה <span className="text-gold">לעסקים ולמשרד</span>
+            מכונת קפה <span className="text-gold">לעסקים ולמשרד</span>
           </h1>
           <p className="text-cream/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-            פתרון קפה איכותי למשרד מקצה לקצה — מכונה מקצועית, פולים טריים מבית
+            פתרונות קפה לעסקים מקצה לקצה — מכונת קפה מקצועית לעסק בהשאלה, פולים טריים מבית
             הקלייה שלנו, התקנה, הדרכה ותמיכה שוטפת. מותאם לגודל העסק ולתקציב.
           </p>
         </div>
