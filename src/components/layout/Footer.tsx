@@ -167,6 +167,7 @@ export default function Footer() {
         <div className="mt-10 pt-5 border-t border-brown/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brown/45">
           <span className="flex items-center gap-3 flex-wrap justify-center">
             <span>© {new Date().getFullYear()} קפה גינץ · Gintz Coffee. כל הזכויות שמורות.</span>
+            <span>אספגיל בע&quot;מ, ח.פ 512898784</span>
             <Link href="/terms" className="hover:text-gold-dark transition-colors">תקנון</Link>
             <Link href="/accessibility" className="hover:text-gold-dark transition-colors">הצהרת נגישות</Link>
           </span>
