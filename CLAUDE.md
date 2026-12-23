@@ -24,7 +24,7 @@ The site has a working cart/checkout/order flow (no database — orders are not 
 
 - **Phone:** 03-9600550
 - **WhatsApp:** 972-3-9600550
-- **Email:** info@gintzcoffee.co.il
+- **Email:** sales@gintz.co.il
 - **Address:** רחוב הירקון 39, בני ברק, קומה 3
 
 ### Colors (`tailwind.config.ts`)
