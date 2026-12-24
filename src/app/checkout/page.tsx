@@ -287,7 +287,7 @@ export default function CheckoutPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold text-brown mb-2">פרטי הזמנה</h1>
         <p className="text-brown/65 mb-8">
-          מלאו את הפרטים ותשלמו באשראי בדף מאובטח. תקבלו חשבונית מס במייל.
+          מלאו את הפרטים ותשלמו באשראי או בביט בדף מאובטח. תקבלו חשבונית מס במייל.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -510,7 +510,7 @@ export default function CheckoutPage() {
                 <label className={`flex items-start gap-3 rounded-xl border-2 p-4 cursor-pointer ${payChoice === "card" ? "border-gold bg-cream" : "border-cream-dark bg-white"}`}>
                   <input type="radio" name="payChoice" className="mt-1" checked={payChoice === "card"} onChange={() => setPayChoice("card")} />
                   <span>
-                    <span className="block font-semibold text-brown">💳 תשלום מאובטח בכרטיס אשראי עכשיו</span>
+                    <span className="block font-semibold text-brown">💳 תשלום מאובטח בכרטיס אשראי או בביט עכשיו</span>
                     <span className="block text-sm text-brown/65">חיוב מיידי בדף מאובטח. תקבלו חשבונית מס במייל.</span>
                   </span>
                 </label>
@@ -535,7 +535,7 @@ export default function CheckoutPage() {
                   <p className="text-sm text-brown/85">
                     לא ניתן לשלם בכרטיס <b className="text-brown">אמריקן אקספרס (American Express)</b> ובכרטיס <b className="text-brown">דיינרס (Diners)</b> – <b className="text-brown">גם לא דרך Google Pay או Apple Pay.</b>
                     <br />
-                    ניתן לשלם בכרטיסי ויזה, מאסטרקארד וישראכרט.
+                    ניתן לשלם בכרטיסי ויזה, מאסטרקארד וישראכרט, וגם בביט (bit).
                   </p>
                 </div>
               </div>
@@ -557,7 +557,7 @@ export default function CheckoutPage() {
               ) : canPayOnline ? (
                 <ol className="list-decimal list-inside space-y-1">
                   <li>תלחצו על &quot;שלם עכשיו&quot; ותועברו לדף תשלום מאובטח</li>
-                  <li>תמלאו את פרטי כרטיס האשראי</li>
+                  <li>תשלמו בכרטיס אשראי או בביט</li>
                   <li>תקבלו חשבונית מס במייל</li>
                   <li>
                     {deliveryMethod === "pickup"
