@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "מכונת קפה חינם למשרד — איך זה עובד ומה חשוב לבדוק", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-09-28", "dateModified": "2026-09-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/free-office-coffee-machine"}, "inLanguage": "he"};
 
-const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "האם באמת אפשר לקבל מכונת קפה חינם למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "במודל השאלה המכונה נשארת בבעלות הספק ולא קונים אותה. אצל רוב הספקים, וגם אצלנו, משלמים דמי טיפול ואחזקה חודשיים ועל הקפה. כדאי לבדוק מה בדיוק כלול בדמי האחזקה."}}, {"@type": "Question", "name": "מה כלול בשירות?", "acceptedAnswer": {"@type": "Answer", "text": "אצלנו: המכונה בהשאלה, התקנה והדרכה, שירות ותחזוקה במסגרת דמי האחזקה החודשיים, ואספקה שוטפת של פולים טריים מבית הקלייה שלנו."}}, {"@type": "Question", "name": "מה קורה אם המכונה מתקלקלת?", "acceptedAnswer": {"@type": "Answer", "text": "מתקשרים ואנחנו מטפלים. אם התקלה דורשת טיפול ממושך — מחליפים מכונה תוך 24 שעות."}}, {"@type": "Question", "name": "כמה זה עולה?", "acceptedAnswer": {"@type": "Answer", "text": "המחיר נקבע לפי גודל המכונה וכמות הפולים שהמשרד צורך. אחרי שיחת אפיון קצרה אנחנו חוזרים עם דמי אחזקה חודשיים ומחיר מדויק לק״ג פולים."}}]};
+const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "האם באמת אפשר לקבל מכונת קפה חינם למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "במודל השאלה המכונה נשארת בבעלות הספק ולא קונים אותה. אצל רוב הספקים, וגם אצלנו, משלמים דמי טיפול ואחזקה חודשיים ועל הקפה. כדאי לבדוק מה בדיוק כלול בדמי האחזקה."}}, {"@type": "Question", "name": "מה כלול בשירות?", "acceptedAnswer": {"@type": "Answer", "text": "אצלנו: המכונה בהשאלה, התקנה והדרכה, שירות ותחזוקה במסגרת דמי האחזקה החודשיים, ואספקה שוטפת של פולים טריים מבית הקלייה שלנו."}}, {"@type": "Question", "name": "מה קורה אם המכונה מתקלקלת?", "acceptedAnswer": {"@type": "Answer", "text": "מתקשרים ואנחנו מטפלים, ברוב המקרים באותו יום, ולכל היותר בתוך 48 שעות בימים א׳–ה׳. אם אי אפשר לתקן במקום, מביאים מכונה חלופית."}}, {"@type": "Question", "name": "כמה זה עולה?", "acceptedAnswer": {"@type": "Answer", "text": "המחיר נקבע לפי גודל המכונה וכמות הפולים שהמשרד צורך. אחרי שיחת אפיון קצרה אנחנו חוזרים עם דמי אחזקה חודשיים ומחיר מדויק לק״ג פולים."}}]};
 
 export default function FreeOfficeCoffeeMachinePost() {
   return (
@@ -62,7 +62,7 @@ export default function FreeOfficeCoffeeMachinePost() {
                 <tr className="border-b border-brown/10"><td className="p-3">המכונה</td><td className="p-3">דגם מקצועי שמתאים לכמות העובדים — לא מכונה ביתית שתיתקע בשעות השיא</td></tr>
                 <tr className="border-b border-brown/10 bg-white/50"><td className="p-3">התקנה והדרכה</td><td className="p-3">כלולה, כולל כיול המכונה לפולים</td></tr>
                 <tr className="border-b border-brown/10"><td className="p-3">שירות ותקלות</td><td className="p-3">ללא חיוב נפרד על ביקור טכנאי או חלקי חילוף</td></tr>
-                <tr className="border-b border-brown/10 bg-white/50"><td className="p-3">זמן תגובה</td><td className="p-3">התחייבות להחלפת מכונה אם התקלה ממושכת (אצלנו — תוך 24 שעות)</td></tr>
+                <tr className="border-b border-brown/10 bg-white/50"><td className="p-3">זמן תגובה</td><td className="p-3">התחייבות לזמן טיפול ולמכונה חלופית (אצלנו — ברוב המקרים באותו יום, ולכל היותר 48 שעות בימים א׳–ה׳)</td></tr>
                 <tr className="border-b border-brown/10"><td className="p-3">הקפה</td><td className="p-3">מאיפה הפולים מגיעים וכמה זמן עבר מהקלייה</td></tr>
                 <tr className="border-b border-brown/10 bg-white/50"><td className="p-3">המחיר</td><td className="p-3">מספר אחד וברור לחודש, בלי כוכביות</td></tr>
               </tbody>
@@ -125,7 +125,7 @@ export default function FreeOfficeCoffeeMachinePost() {
 
           <h3 className="text-xl font-bold text-brown mt-6 mb-2">מה קורה אם המכונה מתקלקלת?</h3>
 
-          <p>מתקשרים ואנחנו מטפלים. אם התקלה דורשת טיפול ממושך — מחליפים מכונה תוך 24 שעות.</p>
+          <p>מתקשרים ואנחנו מטפלים, ברוב המקרים באותו יום, ולכל היותר בתוך 48 שעות בימים א׳–ה׳. אם אי אפשר לתקן במקום, מביאים מכונה חלופית.</p>
 
           <h3 className="text-xl font-bold text-brown mt-6 mb-2">כמה זה עולה?</h3>
 
