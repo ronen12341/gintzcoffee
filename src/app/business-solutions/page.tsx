@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/business-solutions" },
   title: "מכונת קפה לעסקים ולמשרד בהשאלה — פתרונות קפה לעסקים",
   description:
-    "פתרונות קפה לעסקים: מכונת קפה לעסק ולמשרד — מכונה מקצועית בהשאלה, בדמי טיפול ואחזקה חודשיים ותשלום על הקפה — כולל התקנה, הדרכה ותחזוקה, בלי השקעה בציוד. מענה לתקלה תוך 3 שעות ופולים טריים מבית הקלייה שלנו.",
+    "פתרונות קפה לעסקים: מכונת קפה לעסק ולמשרד — מכונה מקצועית בהשאלה, בדמי טיפול ואחזקה חודשיים ותשלום על הקפה — כולל התקנה, הדרכה ותחזוקה, בלי השקעה בציוד. טיפול מהיר בתקלות ופולים טריים מבית הקלייה שלנו.",
   openGraph: {
     url: "https://www.gintz.co.il/business-solutions",
     title: "מכונת קפה לעסקים ולמשרד בהשאלה | קפה גינץ",
@@ -202,8 +202,8 @@ export default function BusinessSolutionsPage() {
           </h2>
           <ul className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-brown">
             <li>
-              <p className="font-bold">מענה לתקלה תוך 3 שעות</p>
-              <p className="text-sm text-brown/65">טיפול ברוב המקרים באותו יום, ולכל היותר 48 שעות בימים א׳–ה׳</p>
+              <p className="font-bold">טיפול מהיר בתקלות</p>
+              <p className="text-sm text-brown/65">ברוב המקרים באותו יום, ולכל היותר 48 שעות בימים א׳–ה׳</p>
             </li>
             <li>
               <p className="font-bold">מכונה חלופית</p>
