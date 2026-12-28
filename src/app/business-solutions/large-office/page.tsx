@@ -116,6 +116,29 @@ export default function LargeOfficeCoffeePage() {
             </div>
           </div>
 
+          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">קפה לחברות עם מאות ואלפי עובדים</h2>
+          <p>
+            ארגונים גדולים הם ההתמחות שלנו: אנחנו נותנים שירות גם לחברות עם יותר
+            מ-10,000 עובדים. בין הלקוחות שלנו: אלקטרה, אמזון, AWS ומשרד עורכי הדין
+            מיתר. בארגון כזה הקפה הוא מערך שלם, ולכן ספק אחד אחראי על המכונות, על
+            הפולים ועל השירות.
+          </p>
+          <ul className="list-disc list-inside space-y-2">
+            <li><strong>מכונות בהשאלה:</strong> דמי טיפול ואחזקה חודשיים לפי דגם המכונה ותשלום על הפולים לפי צריכה, בלי לקנות ציוד לכל קומה.</li>
+            <li><strong>טיפול בתקלות:</strong> ברוב המקרים באותו יום, ולכל היותר בתוך 48 שעות בימים א׳–ה׳.</li>
+            <li><strong>מכונה חלופית:</strong> אם אי אפשר לתקן במקום, מביאים מכונה אחרת והעמדה ממשיכה לעבוד.</li>
+            <li><strong>מקרר חלב והדרכה:</strong> כלולים בהתקנה, יחד עם כיול הטחינה לתערובת שבחרתם.</li>
+            <li><strong>אזור שירות למשרדים:</strong> מחיפה עד יבנה ומתל אביב עד ירושלים.</li>
+          </ul>
+
+          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">מה להכין לפני שיחת האפיון</h2>
+          <ul className="list-disc list-inside space-y-2">
+            <li>כמה עובדים מגיעים למשרד ביום עמוס, ולא רק כמה מועסקים</li>
+            <li>כמה קומות ומטבחונים יש, ובאילו מהם קיים חיבור מים</li>
+            <li>האם שותים בעיקר אספרסו או משקאות חלב</li>
+            <li>באילו שעות נוצר היום תור ליד המכונה</li>
+          </ul>
+
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">כמה פולים זה בפועל</h2>
           <p className="flex items-start gap-2">
             <Coffee className="w-5 h-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
