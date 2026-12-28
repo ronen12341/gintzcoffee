@@ -10,7 +10,7 @@ import CartIcon from "@/components/layout/CartIcon";
 
 const navLinks = [
   { href: "/", label: "בית" },
-  { href: "/business-solutions", label: "לעסקים" },
+  { href: "/business-solutions", label: "קפה לעסקים" },
   { href: "/machines", label: "מכונות קפה" },
   { href: "/beans", label: "פולי קפה" },
   { href: "/roastery", label: "בית הקלייה" },

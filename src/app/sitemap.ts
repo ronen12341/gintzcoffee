@@ -82,12 +82,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${base}/business-solutions/medium-office`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
       url: `${base}/business-solutions/large-office`,
       lastModified: now,
       changeFrequency: "monthly",

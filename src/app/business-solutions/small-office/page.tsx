@@ -154,9 +154,9 @@ export default function SmallOfficeCoffeePage() {
       <section className="py-10 bg-cream" aria-labelledby="small-office-links-heading">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p id="small-office-links-heading" className="text-brown/70">
-            צוות גדל?{" "}
-            <Link href="/business-solutions/medium-office" className="text-gold-dark font-bold underline">
-              עברו לעמוד משרד בינוני
+            כל הפתרונות:{" "}
+            <Link href="/business-solutions" className="text-gold-dark font-bold underline">
+              מכונת קפה לעסקים ולמשרד
             </Link>
             {" "}או{" "}
             <Link href="/business-solutions/large-office" className="text-gold-dark font-bold underline">

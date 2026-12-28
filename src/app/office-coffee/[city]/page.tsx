@@ -129,9 +129,6 @@ export default function CityOfficeCoffeePage({ params }: { params: { city: strin
               <Link href="/business-solutions/small-office" className="text-gold-dark font-bold underline">מכונת קפה למשרד קטן</Link> — עד 10 עובדים
             </li>
             <li>
-              <Link href="/business-solutions/medium-office" className="text-gold-dark font-bold underline">מכונת קפה למשרד בינוני</Link>
-            </li>
-            <li>
               <Link href="/business-solutions/large-office" className="text-gold-dark font-bold underline">מכונת קפה למשרד גדול</Link> — כולל ארגונים של אלפי עובדים
             </li>
           </ul>

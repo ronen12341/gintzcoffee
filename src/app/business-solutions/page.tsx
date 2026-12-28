@@ -294,17 +294,51 @@ export default function BusinessSolutionsPage() {
             <p>
               <strong className="text-brown">קפה לעסקים</strong> אצלנו הוא פתרון מלא: אנחנו מציבים{" "}
               <strong className="text-brown">מכונת קפה למשרד</strong> בהשאלה, מספקים פולי קפה טריים
-              שנקלים בבית הקלייה שלנו בבני ברק, ודואגים להתקנה, להדרכה ולתחזוקה השוטפת. אתם משלמים רק על
-              הקפה — בלי לקנות מכונה ובלי השקעה בציוד.
+              שנקלים בבית הקלייה שלנו בבני ברק, ודואגים להתקנה, להדרכה ולתחזוקה השוטפת. אתם משלמים דמי טיפול ואחזקה
+              חודשיים ועל הקפה — בלי לקנות מכונה ובלי השקעה בציוד.
             </p>
             <h3 className="text-xl font-bold text-brown pt-2">איזו מכונת קפה מתאימה למשרד שלכם?</h3>
             <p>
               הבחירה תלויה בעיקר במספר העובדים ובמשקאות שאוהבים אצלכם. למשרד קטן מתאימה מכונה אוטומטית
-              קומפקטית; למשרד בינוני או גדול — מכונה מקצועית שעומדת בעומס גבוה, עם מקרר חלב. ראו את
-              ההמלצות שלנו ל<Link href="/business-solutions/small-office" className="text-gold-dark hover:underline">משרד קטן</Link>,{" "}
-              <Link href="/business-solutions/medium-office" className="text-gold-dark hover:underline">משרד בינוני</Link>{" "}
-              ו<Link href="/business-solutions/large-office" className="text-gold-dark hover:underline">משרד גדול</Link>,
-              או לפי סוג העסק:{" "}
+              קומפקטית; למשרד בינוני או גדול — מכונה מקצועית שעומדת בעומס גבוה, עם מקרר חלב.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full bg-white rounded-xl text-sm text-right">
+                <caption className="sr-only">מכונת קפה למשרד לפי מספר עובדים</caption>
+                <thead>
+                  <tr className="border-b border-cream text-brown">
+                    <th scope="col" className="p-3">גודל המשרד</th>
+                    <th scope="col" className="p-3">כוסות ביום</th>
+                    <th scope="col" className="p-3">פולים בחודש</th>
+                    <th scope="col" className="p-3">המכונה המתאימה</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-cream">
+                    <th scope="row" className="p-3 font-bold"><Link href="/business-solutions/small-office" className="text-gold-dark underline">עד 10 עובדים</Link></th>
+                    <td className="p-3">20–50</td>
+                    <td className="p-3">5–10 ק&quot;ג</td>
+                    <td className="p-3">אוטומטית קומפקטית עם מיכל מים פנימי</td>
+                  </tr>
+                  <tr className="border-b border-cream">
+                    <th scope="row" className="p-3 font-bold text-brown">10–20 עובדים</th>
+                    <td className="p-3">50–130</td>
+                    <td className="p-3">10–15 ק&quot;ג</td>
+                    <td className="p-3">אוטומטית מקצועית עם הקצפת חלב וחיבור מים קבוע</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-3 font-bold"><Link href="/business-solutions/large-office" className="text-gold-dark underline">מעל 20 עובדים</Link></th>
+                    <td className="p-3">100 ומעלה</td>
+                    <td className="p-3">15 ק&quot;ג ומעלה</td>
+                    <td className="p-3">מקצועית לעומס גבוה, לעיתים יותר מעמדה אחת</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              במשרד של 10–20 עובדים הנקודה הקריטית היא שעת השיא בבוקר, סביב 8:30–9:30. חיבור מים קבוע
+              מבטל את המילוי הידני, והקצפת חלב מובנית נותנת קפוצ׳ינו ולאטה בלחיצת כפתור. אפשר לבחור גם
+              לפי סוג העסק:{" "}
               <Link href="/business-solutions/hightech" className="text-gold-dark hover:underline">חברות הייטק</Link>,{" "}
               <Link href="/business-solutions/factories" className="text-gold-dark hover:underline">מפעלים</Link>{" "}
               ו<Link href="/business-solutions/clinics" className="text-gold-dark hover:underline">מרפאות</Link>.
@@ -318,7 +352,7 @@ export default function BusinessSolutionsPage() {
             </p>
             <h3 className="text-xl font-bold text-brown pt-2">כמה עולה קפה למשרד?</h3>
             <p>
-              העלות נקבעת לפי כמות הקפה שהמשרד צורך, ולא לפי מחיר המכונה. כדי להעריך תקציב, קראו את{" "}
+              משלמים דמי טיפול ואחזקה חודשיים לפי דגם המכונה, ועל הפולים לפי צריכה בפועל. כדי להעריך תקציב, קראו את{" "}
               <Link href="/blog/office-coffee-budget-guide" className="text-gold-dark hover:underline">מדריך תקציב הקפה למשרד</Link>{" "}
               ואת{" "}
               <Link href="/blog/how-much-coffee-does-an-office-need" className="text-gold-dark hover:underline">כמה קפה משרד צריך</Link>
@@ -384,8 +418,8 @@ export default function BusinessSolutionsPage() {
               { href: "/business-solutions/factories", title: "קפה למפעלים", desc: "מכונה עמידה לעבודה מרובת משמרות" },
               { href: "/business-solutions/clinics", title: "קפה למרפאות", desc: "מכונה קומפקטית ושקטה לחדר המתנה" },
               { href: "/business-solutions/small-office", title: "משרד קטן (עד 10)", desc: "מכונה קומפקטית עם מיכל מים פנימי" },
-              { href: "/business-solutions/medium-office", title: "משרד בינוני (עד 20)", desc: "מכונה מקצועית עם הקצפת חלב וחיבור מים" },
               { href: "/business-solutions/large-office", title: "משרד גדול (מעל 20)", desc: "מכונה בעומס גבוה, אפשר יותר מעמדה אחת" },
+              { href: "/business-solutions/rental", title: "השכרה לאירועים", desc: "מכונה אוטומטית עם מקרר חלב לתקופה קצרה" },
             ].map(({ href, title, desc }) => (
               <Link
                 key={href}

@@ -109,7 +109,7 @@ export default function FreeOfficeCoffeeMachinePost() {
 
           <ul className="list-disc list-inside space-y-2">
             <li><Link href="/business-solutions/small-office" className="text-gold-dark font-bold underline">משרד קטן עד 10 עובדים</Link> — מכונה קומפקטית, ללא השקעה</li>
-            <li><Link href="/business-solutions/medium-office" className="text-gold-dark font-bold underline">משרד בינוני</Link> — מכונה אוטומטית שעומדת בעומס הבוקר</li>
+            <li><Link href="/business-solutions" className="text-gold-dark font-bold underline">מכונת קפה למשרד של 10–20 עובדים</Link> — מכונה אוטומטית שעומדת בעומס הבוקר</li>
             <li><Link href="/business-solutions/large-office" className="text-gold-dark font-bold underline">משרד גדול</Link> — מכונה מקצועית בנפח גבוה עם שירות שוטף</li>
           </ul>
 

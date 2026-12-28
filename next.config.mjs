@@ -2,6 +2,8 @@
 const nextConfig = {
   async redirects() {
     return [
+      // אוחד לדף העסקי הראשי (28.12.26) — התחרה איתו על "מכונת קפה למשרד"
+      { source: "/business-solutions/medium-office", destination: "/business-solutions", permanent: true },
       { source: "/review", destination: "https://search.google.com/local/writereview?placeid=ChIJf9wewde0AhURFRrLScMmlmQ", permanent: false },
       // --- הפניות 301 מהאתר הישן (עמודי .html שעדיין מאונדקסים בגוגל) ---
       { source: "/About.html", destination: "/", permanent: true },

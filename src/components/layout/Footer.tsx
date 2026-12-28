@@ -3,7 +3,7 @@ import { Phone, Mail, MapPin, Coffee } from "lucide-react";
 
 const links = [
   { href: "/", label: "בית" },
-  { href: "/business-solutions", label: "פתרונות לעסקים" },
+  { href: "/business-solutions", label: "מכונת קפה לעסקים" },
   { href: "/machines", label: "רכישת מכונות" },
   { href: "/beans", label: "פולי קפה" },
   { href: "/roastery", label: "בית הקלייה" },

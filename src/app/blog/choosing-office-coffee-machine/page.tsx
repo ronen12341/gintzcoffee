@@ -58,7 +58,11 @@ export default function ChoosingOfficeCoffeeMachinePost() {
             טובה חוסכת זמן, מונעת תורים במטבחון, ומשפיעה ישירות על שביעות
             הרצון של העובדים. הבעיה: יש עשרות דגמים בשוק, וקל לבחור לא נכון.
             המדריך הזה יעזור לכם להתאים את המכונה הנכונה לגודל ולצרכים של
-            המשרד שלכם.
+            המשרד שלכם. רוצים לדלג ישר לפתרון מוכן?{" "}
+            <Link href="/business-solutions" className="text-gold-dark font-bold underline">
+              מכונת קפה למשרד בהשאלה
+            </Link>
+            , כולל התקנה, שירות ופולים טריים.
           </p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">
@@ -142,11 +146,11 @@ export default function ChoosingOfficeCoffeeMachinePost() {
             שלנו - כולן אחרי בדיקה טכנית ובמחיר נמוך משמעותית ממכונה חדשה.
           </div>
 
-          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">קנייה, השכרה או מימון?</h2>
+          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">קנייה או השאלה?</h2>
           <p>
-            לא כל משרד צריך לרכוש מכונה במזומן. אנחנו מציעים גם מסלולי
-            השכרה ומימון שמתאימים לתקציב, כולל התקנה, הדרכה לצוות ותחזוקה
-            שוטפת - בלי התחייבות גדולה מראש.
+            לא כל משרד צריך לקנות מכונה. אנחנו מציבים מכונת קפה במשרד בהשאלה,
+            בדמי טיפול ואחזקה חודשיים ותשלום על הקפה, כולל התקנה, הדרכה לצוות
+            ותחזוקה שוטפת - בלי השקעה ראשונית בציוד.
           </p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">סיכום</h2>
