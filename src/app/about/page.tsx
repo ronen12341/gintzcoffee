@@ -30,6 +30,12 @@ const aboutLd = {
     telephone: "+97239600550",
     email: "sales@gintz.co.il",
     foundingDate: "2005",
+    parentOrganization: {
+      "@type": "Organization",
+      name: "אספגיל בע\"מ",
+      foundingDate: "1995",
+      url: "https://www.aspagil.com",
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "הירקון 39, קומה 3",
@@ -84,6 +90,9 @@ export default function AboutPage() {
             קפה גינץ הוא בית קלייה, לא מפיץ. מאז 2005 אנחנו בוחרים פולי קפה ירוקים ממקורות מובילים בעולם,
             קולים אותם באצוות קטנות במכונת קלייה Probat בבני ברק, ושולחים אותם טריים — כך שהקפה מגיע אליכם
             זמן קצר אחרי הקלייה.
+          </p>
+          <p>
+            קפה גינץ הוא המותג של אספגיל בע&quot;מ, חברה ישראלית שהוקמה ב-1995. בית הקלייה פועל מאז 2005.
           </p>
           <p>
             לצד בית הקלייה, אנחנו מספקים{" "}
