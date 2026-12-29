@@ -3,11 +3,11 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/where-to-buy-fresh-coffee-beans" },
-  title: "איפה לקנות פולי קפה טריים בישראל — המדריך המלא",
+  title: "פולי קפה מחיר — כמה עולה ק״ג ואיפה לקנות?",
   description:
     "איפה לקנות פולי קפה טריים בישראל: סופר, רשתות או בית קלייה? מה לבדוק על השקית, כמה זה עולה, ופולים טריים מבית הקלייה גינץ מ-120 ש״ח לק״ג עם משלוח לכל הארץ.",
   openGraph: {
-    title: "איפה לקנות פולי קפה טריים בישראל? המדריך המלא | קפה גינץ",
+    title: "פולי קפה מחיר — כמה עולה ק״ג ואיפה לקנות? | קפה גינץ",
     description: "סופר, רשתות או בית קלייה — איפה קונים פולי קפה טריים ומה לבדוק.",
     url: "https://www.gintz.co.il/blog/where-to-buy-fresh-coffee-beans",
     type: "article",
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   },
 };
 
-const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "איפה לקנות פולי קפה טריים בישראל? המדריך המלא", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-11-28", "dateModified": "2026-11-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/where-to-buy-fresh-coffee-beans"}, "inLanguage": "he"};
+const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "פולי קפה: כמה עולה ק״ג ואיפה כדאי לקנות?", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-11-28", "dateModified": "2026-12-29", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/where-to-buy-fresh-coffee-beans"}, "inLanguage": "he"};
 
-const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "איפה הכי כדאי לקנות פולי קפה טריים?", "acceptedAnswer": {"@type": "Answer", "text": "בבית קלייה שמציין תאריך קלייה ושולח זמן קצר אחרי הקלייה. בסופרמרקט בדרך כלל יש רק תאריך תפוגה, בלי תאריך קלייה."}}, {"@type": "Question", "name": "כמה עולים פולי קפה טריים בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "בבית הקלייה גינץ תערובות עולות מ-120 ש״ח לק״ג ופולים ממוצא יחיד 140 ש״ח לק״ג, עם משלוח חינם מעל 400 ש״ח."}}, {"@type": "Question", "name": "האם אפשר להזמין פולי קפה טריים עם משלוח עד הבית?", "acceptedAnswer": {"@type": "Answer", "text": "כן. קפה גינץ שולח פולים טריים לכל הארץ תוך עד 7 ימי עסקים — 60 ש״ח משלוח, וחינם בהזמנה מעל 400 ש״ח."}}, {"@type": "Question", "name": "כמה זמן פולי קפה נשארים טריים?", "acceptedAnswer": {"@type": "Answer", "text": "חלון הטעם הטוב ביותר הוא בשבועות הראשונים אחרי הקלייה. אחסנו בכלי אטום, במקום קריר וחשוך — לא במקרר."}}]};
+const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "איפה הכי כדאי לקנות פולי קפה טריים?", "acceptedAnswer": {"@type": "Answer", "text": "בבית קלייה שמציין תאריך קלייה ושולח זמן קצר אחרי הקלייה. בסופרמרקט בדרך כלל יש רק תאריך תפוגה, בלי תאריך קלייה."}}, {"@type": "Question", "name": "כמה עולים פולי קפה טריים בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "בבית הקלייה גינץ ק״ג פולי קפה עולה 120 ש״ח לתערובת, ו-140 ש״ח לפולים ממוצא יחיד ול-Premium. שקית של 250 גרם עולה 45 ש״ח. המשלוח לכל הארץ עולה 60 ש״ח, וחינם בהזמנה מעל 400 ש״ח."}}, {"@type": "Question", "name": "האם אפשר להזמין פולי קפה טריים עם משלוח עד הבית?", "acceptedAnswer": {"@type": "Answer", "text": "כן. קפה גינץ שולח פולים טריים לכל הארץ תוך עד 7 ימי עסקים — 60 ש״ח משלוח, וחינם בהזמנה מעל 400 ש״ח."}}, {"@type": "Question", "name": "כמה זמן פולי קפה נשארים טריים?", "acceptedAnswer": {"@type": "Answer", "text": "חלון הטעם הטוב ביותר הוא בשבועות הראשונים אחרי הקלייה. אחסנו בכלי אטום, במקום קריר וחשוך — לא במקרר."}}]};
 
 export default function WhereToBuyFreshCoffeeBeansPost() {
   return (
@@ -34,7 +34,7 @@ export default function WhereToBuyFreshCoffeeBeansPost() {
       <section className="page-hero" aria-labelledby="post-heading">
         <div className="max-w-2xl mx-auto px-4">
           <h1 id="post-heading" className="text-3xl md:text-4xl font-bold text-cream mb-4">
-            איפה לקנות פולי קפה טריים בישראל? המדריך המלא
+            פולי קפה: כמה עולה ק״ג ואיפה כדאי לקנות?
           </h1>
           <p className="text-cream/60 text-sm">6 דקות קריאה · 28 בנובמבר 2026</p>
         </div>
@@ -42,7 +42,11 @@ export default function WhereToBuyFreshCoffeeBeansPost() {
 
       <section className="py-14 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-brown leading-relaxed space-y-5">
-          <p>מחפשים פולי קפה טריים בישראל? יש כמה מקומות לקנות — והם לא שווים. ההבדל העיקרי הוא <strong>כמה זמן עבר מהקלייה</strong>: פולי קפה מתחילים לאבד ארומה כבר בשבועות שאחרי הקלייה, ושקית שנקלתה בחו״ל ועברה משלוח, מחסן ומדף כבר רחוקה מהשיא שלה. הנה המדריך לבחירה.</p>
+          <h2 className="text-2xl font-bold text-brown mb-3">כמה עולים פולי קפה?</h2>
+
+          <p>בבית הקלייה גינץ ק״ג פולי קפה עולה 120 ש״ח לתערובת, ו-140 ש״ח לפולים ממוצא יחיד ול-Premium. שקית של 250 גרם עולה 45 ש״ח. המשלוח לכל הארץ עולה 60 ש״ח, וחינם בהזמנה מעל 400 ש״ח.</p>
+
+          <p>מחפשים <Link href="/blog/fresh-coffee-beans" className="text-gold-dark font-bold underline">פולי קפה טריים</Link> בישראל? יש כמה מקומות לקנות — והם לא שווים. ההבדל העיקרי הוא <strong>כמה זמן עבר מהקלייה</strong>: פולי קפה מתחילים לאבד ארומה כבר בשבועות שאחרי הקלייה, ושקית שנקלתה בחו״ל ועברה משלוח, מחסן ומדף כבר רחוקה מהשיא שלה. הנה המדריך לבחירה.</p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">איפה אפשר לקנות פולי קפה בישראל?</h2>
 
@@ -90,7 +94,7 @@ export default function WhereToBuyFreshCoffeeBeansPost() {
 
           <h3 className="text-xl font-bold text-brown mt-6 mb-2">כמה עולים פולי קפה טריים בישראל?</h3>
 
-          <p>בבית הקלייה גינץ תערובות עולות מ-120 ש״ח לק״ג ופולים ממוצא יחיד 140 ש״ח לק״ג, עם משלוח חינם מעל 400 ש״ח.</p>
+          <p>בבית הקלייה גינץ ק״ג פולי קפה עולה 120 ש״ח לתערובת, ו-140 ש״ח לפולים ממוצא יחיד ול-Premium. שקית של 250 גרם עולה 45 ש״ח. המשלוח לכל הארץ עולה 60 ש״ח, וחינם בהזמנה מעל 400 ש״ח.</p>
 
           <h3 className="text-xl font-bold text-brown mt-6 mb-2">האם אפשר להזמין פולי קפה טריים עם משלוח עד הבית?</h3>
 

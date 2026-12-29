@@ -29,7 +29,7 @@ const posts = [
     slug: "where-to-buy-fresh-coffee-beans",
     icon: Leaf,
     category: "פולי קפה",
-    title: "איפה לקנות פולי קפה טריים בישראל? המדריך המלא",
+    title: "פולי קפה: כמה עולה ק״ג ואיפה כדאי לקנות?",
     excerpt:
       "סופר, רשתות או בית קלייה — מה לבדוק על השקית וכמה זה עולה.",
     readTime: "6 דקות קריאה",
