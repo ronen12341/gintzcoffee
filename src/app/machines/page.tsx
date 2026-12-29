@@ -118,6 +118,16 @@ export default function MachinesPage() {
             </Link>{" "}
             — בהשאלה, בדמי אחזקה חודשיים ותשלום על הקפה.
           </p>
+          <p className="text-cream/80 mt-3">
+            לפי מותג:{" "}
+            <Link href="/machines/jura" className="text-gold underline hover:no-underline font-bold">
+              מכונות קפה JURA (יורה)
+            </Link>{" "}
+            ·{" "}
+            <Link href="/machines/delonghi" className="text-gold underline hover:no-underline font-bold">
+              מכונות קפה דלונגי
+            </Link>
+          </p>
         </div>
       </section>
 

@@ -33,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...["jura", "delonghi"].map((b) => ({
+      url: `${base}/machines/${b}`,
+      lastModified: new Date("2026-12-29"),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${base}/about`,
       lastModified: new Date("2026-11-06"),

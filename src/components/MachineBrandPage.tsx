@@ -1,0 +1,76 @@
+import Link from "next/link";
+import MachinesShop from "@/components/MachinesShop";
+import type { Machine } from "@/data/products";
+
+const SITE = "https://www.gintz.co.il";
+
+export interface MachineBrandPageProps {
+  slug: string;
+  h1: string;
+  /** Short factual answer; prices in it are computed from the catalogue. */
+  intro: string;
+  machines: Machine[];
+  sibling: { href: string; label: string };
+}
+
+/** Lowest catalogue price among the brand's machines whose name matches. */
+export function minPrice(machines: Machine[], re: RegExp): number | undefined {
+  const prices = machines
+    .filter((m) => re.test(m.name) && m.priceNumeric)
+    .map((m) => m.priceNumeric as number);
+  return prices.length ? Math.min(...prices) : undefined;
+}
+
+export function priceRange(machines: Machine[]): { min: Machine; max: Machine } {
+  const priced = machines
+    .filter((m) => m.priceNumeric)
+    .sort((a, b) => (a.priceNumeric as number) - (b.priceNumeric as number));
+  return { min: priced[0], max: priced[priced.length - 1] };
+}
+
+export const nis = (n: number) => `${n.toLocaleString("en-US")} ש"ח`;
+
+export default function MachineBrandPage({ slug, h1, intro, machines, sibling }: MachineBrandPageProps) {
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "דף הבית", item: SITE },
+      { "@type": "ListItem", position: 2, name: "מכונות קפה", item: `${SITE}/machines` },
+      { "@type": "ListItem", position: 3, name: h1, item: `${SITE}/machines/${slug}` },
+    ],
+  };
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: h1,
+    itemListElement: machines.map((m, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: m.name,
+      url: `${SITE}/machines/${m.id}`,
+    })),
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
+      <section className="page-hero" aria-labelledby="brand-heading">
+        <div className="max-w-3xl mx-auto px-4">
+          <h1 id="brand-heading" className="text-4xl md:text-5xl font-bold text-cream mb-4">{h1}</h1>
+          <p className="text-cream/80 text-lg leading-relaxed">{intro}</p>
+        </div>
+      </section>
+      <section className="pt-8 pb-12 bg-cream">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="sr-only">כל הדגמים</h2>
+          <MachinesShop machines={machines} />
+          <nav aria-label="מכונות נוספות" className="pt-10 flex flex-wrap justify-center gap-x-6 gap-y-3">
+            <Link href={sibling.href} className="underline text-brown font-medium">{sibling.label}</Link>
+            <Link href="/machines" className="underline text-brown font-medium">כל מכונות הקפה</Link>
+          </nav>
+        </div>
+      </section>
+    </>
+  );
+}
