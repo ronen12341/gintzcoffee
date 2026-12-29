@@ -3,7 +3,37 @@ import ProductCard from "@/components/ProductCard";
 import Link from "next/link";
 import { usedMachines } from "@/data/products";
 
+// Price answer built from the live stock (fridge/accessories excluded), so it
+// stays true when a machine is sold and hidden.
+const nis = (n: number) => `${n.toLocaleString("en-US")} ש"ח`;
+const pricedMachines = usedMachines
+  .filter((m) => m.priceNumeric && !/מקרר|מטחנ/.test(m.name))
+  .sort((a, b) => (a.priceNumeric as number) - (b.priceNumeric as number));
+const cheapest = pricedMachines[0];
+const priciest = pricedMachines[pricedMachines.length - 1];
+const usedE8 = pricedMachines.find((m) => /jura e8/i.test(m.name));
+const isJura = (name: string) => /jura|יורה/i.test(name);
+
+const PRICE_ANSWER = [
+  !cheapest
+    ? ""
+    : cheapest === priciest
+      ? `מכונת קפה יד 2 עולה אצלנו ${nis(cheapest.priceNumeric as number)} (${cheapest.name}).`
+      : `מכונת קפה יד 2 עולה אצלנו מ-${nis(cheapest.priceNumeric as number)} (${cheapest.name}) ועד ${nis(priciest.priceNumeric as number)} (${priciest.name}).`,
+  usedE8 && usedE8 !== cheapest && usedE8 !== priciest
+    ? `Jura E8 יד 2 עולה ${nis(usedE8.priceNumeric as number)}.`
+    : "",
+  pricedMachines.some((m) => isJura(m.name))
+    ? "כל מכונה עוברת בדיקה טכנית מלאה לפני המכירה, ועל מכונות JURA יש חודש אחריות."
+    : "כל מכונה עוברת בדיקה טכנית מלאה לפני המכירה.",
+].filter(Boolean).join(" ");
+
+const TITLE = cheapest
+  ? `מכונת קפה יד 2 — מ-${nis(cheapest.priceNumeric as number)}, משומשות ותקינות`
+  : "מכונת קפה יד 2 — משומשות ותקינות";
+
 const FAQ = [
+  ...(cheapest ? [{ q: "כמה עולה מכונת קפה יד 2?", a: PRICE_ANSWER }] : []),
   {
     q: "באיזה מצב מכונות הקפה יד 2?",
     a: "המכונות משומשות ונמכרות כמו שהן. כל מכונת יד 2 עוברת קודם בדיקה טכנית מלאה, ורק מכונות תקינות שעובדות כמו שצריך עולות למכירה.",
@@ -30,7 +60,7 @@ const faqSchema = {
 
 export const metadata: Metadata = {
   alternates: { canonical: "/bargains" },
-  title: "מכונות קפה יד 2 – מכונות משומשות ותקינות במחיר מוזל",
+  title: TITLE,
   description:
     "מכונות קפה יד 2: Jura E8, Jura X8, Nivona ו-Melitta משומשות ותקינות במחירים מוזלים. כל מכונה עוברת בדיקה טכנית מלאה לפני המכירה. מלאי מתעדכן.",
   openGraph: {
@@ -38,7 +68,7 @@ export const metadata: Metadata = {
     siteName: "קפה גינץ",
     locale: "he_IL",
     url: "https://www.gintz.co.il/bargains",
-    title: "מכונות קפה יד 2 – משומשות ותקינות | קפה גינץ",
+    title: `${TITLE} | קפה גינץ`,
     description:
       "מכונות קפה יד 2: Jura E8, Jura X8, Nivona ו-Melitta משומשות ותקינות במחירים מוזלים. כל מכונה עוברת בדיקה טכנית מלאה לפני המכירה. מלאי מתעדכן.",
     images: [{ url: "/logo.png", width: 1079, height: 1080, alt: "קפה גינץ" }],
@@ -70,8 +100,7 @@ export default function BargainsPage() {
             מכונות קפה יד 2 — משומשות ותקינות
           </h1>
           <p className="text-cream/70 text-lg leading-relaxed">
-            מכונות קפה יד 2 איכותיות – משומשות ותקינות, אחרי בדיקה טכנית. הזדמנות
-            מצוינת לעסקים שרוצים איכות במחיר שמשתלם.
+            {PRICE_ANSWER}
           </p>
         </div>
       </section>
