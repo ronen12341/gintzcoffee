@@ -526,19 +526,13 @@ export default function CheckoutPage() {
 
             {canPayOnline && payChoice === "card" && (
               <div className="rounded-xl border-2 border-gold bg-amber-50 p-4 text-brown leading-relaxed">
-                <p className="font-bold text-brown-light mb-2">באיזה כרטיס אפשר לשלם?</p>
                 <p className="flex items-start gap-2">
                   <span className="shrink-0 font-bold text-green-700" aria-hidden="true">✓</span>
-                  <span><b>מתקבלים:</b> ויזה, מאסטרקארד, ישראכרט וביט</span>
+                  <span>ויזה, מאסטרקארד, ישראכרט וביט</span>
                 </p>
                 <p className="flex items-start gap-2 mt-1">
                   <span className="shrink-0 font-bold text-red-700" aria-hidden="true">✗</span>
-                  <span><b>לא מתקבלים:</b> אמריקן אקספרס ודיינרס</span>
-                </p>
-                <p className="text-sm text-brown/85 mt-3 pt-3 border-t border-gold/40">
-                  משלמים ב-Google Pay או Apple Pay? בחרו שם כרטיס מהרשימה המתקבלת.
-                  <br />
-                  יש לכם רק אמריקן אקספרס או דיינרס? בחרו למעלה &quot;העברה בנקאית&quot;.
+                  <span>אמריקן אקספרס ודיינרס לא מתקבלים, גם לא דרך Google Pay או Apple Pay</span>
                 </p>
               </div>
             )}
