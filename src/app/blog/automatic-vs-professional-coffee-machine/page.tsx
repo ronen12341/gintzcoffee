@@ -91,7 +91,7 @@ export default function AutomaticVsProfessionalPost() {
 
           <ul className="list-disc list-inside space-y-2">
             <li><Link href="/business-solutions/hightech" className="text-gold-dark font-bold underline">חברות הייטק</Link> — אוטומטית בנפח גבוה</li>
-            <li><Link href="/business-solutions/factories" className="text-gold-dark font-bold underline">מפעלים ומשמרות</Link> — אוטומטית עמידה לשימוש מסביב לשעון</li>
+            <li><Link href="/business-solutions/factories" className="text-gold-dark font-bold underline">מכונת קפה תעשייתית למפעלים</Link> — אוטומטית עמידה לשימוש מסביב לשעון</li>
             <li><Link href="/business-solutions/clinics" className="text-gold-dark font-bold underline">מרפאות וחדרי המתנה</Link> — אוטומטית קומפקטית ושקטה</li>
             <li>בתי קפה ומסעדות — מכונת אספרסו מקצועית, <Link href="/machines" className="text-gold-dark font-bold underline">ראו את הדגמים</Link></li>
           </ul>

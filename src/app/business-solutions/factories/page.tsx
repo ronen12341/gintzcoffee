@@ -5,27 +5,62 @@ import LeadForm from "@/components/LeadForm";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/business-solutions/factories" },
-  title: "קפה למפעלים",
+  title: "מכונת קפה תעשייתית למפעלים ולחברות",
   description:
     "פתרון קפה למפעלים ולמתקני ייצור - מכונות עמידות לעבודה מרובת משמרות, פולים טריים ושירות טכני זמין. פתרון קפה שמחזיק מעמד.",
   openGraph: {
-    title: "קפה למפעלים | קפה גינץ",
+    title: "מכונת קפה תעשייתית למפעלים ולחברות | קפה גינץ",
     description: "פתרון קפה למפעלים ולמתקני ייצור - מכונות עמידות ושירות טכני זמין.",
     url: "https://www.gintz.co.il/business-solutions/factories",
    type: "website", siteName: "קפה גינץ", locale: "he_IL", images: [{ url: "/logo.png", width: 1079, height: 1080, alt: "קפה גינץ" }],
   },
 };
 
+const ANSWER =
+  "מכונת קפה תעשייתית בנויה לעבודה רצופה ולכמות גדולה של כוסות ביום. קפה גינץ מציבה מכונות כאלה בהשאלה במפעלים ובחברות מ-50 עובדים, מחיפה עד יבנה ומתל אביב עד ירושלים. המחיר מתחיל מ-350 ש\"ח לחודש למכונה, לפני מע\"מ, ועל פולי הקפה משלמים לפי צריכה.";
+
+const NEW_FAQ = [
+  {
+    q: "קונים את המכונה או מקבלים אותה בהשאלה?",
+    a: "בהשאלה. משלמים דמי טיפול ואחזקה חודשיים, שכוללים התקנה, הדרכה, שירות ותחזוקה.",
+  },
+  {
+    q: "תוך כמה זמן מגיעים כשיש תקלה?",
+    a: "ברוב המקרים באותו יום, ולכל היותר תוך 48 שעות, בימים ראשון עד חמישי.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { q: "מה זו מכונת קפה תעשייתית, וכמה היא עולה?", a: ANSWER },
+    {
+      q: "המכונה עומדת בשימוש של עשרות עובדים במשמרות?",
+      a: "כן - אנחנו מתאימים דגם לפי נפח הצריכה בפועל, לא רק לפי מספר העובדים הרשום. לצוותים גדולים במיוחד נמליץ על JURA X10.",
+    },
+    ...NEW_FAQ,
+  ].map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
 export default function FactoriesCoffeePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <section
         className="page-hero"
         aria-labelledby="factories-heading"
       >
         <div className="max-w-2xl mx-auto px-4">
           <h1 id="factories-heading" className="text-4xl md:text-5xl font-bold text-cream mb-4">
-            קפה למפעלים
+            מכונת קפה תעשייתית למפעלים ולחברות
           </h1>
           <p className="text-cream/70 text-lg leading-relaxed">
             מכונה שעומדת בעבודה מרובת משמרות, שירות טכני זמין כשמשהו נתקע,
@@ -46,7 +81,10 @@ export default function FactoriesCoffeePage() {
 
       <section className="py-16 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-brown leading-relaxed space-y-5">
-          <h2 className="text-2xl font-bold text-brown mb-3">קפה שעומד בקצב של מתקן ייצור</h2>
+          <h2 className="text-2xl font-bold text-brown mb-3">מה זו מכונת קפה תעשייתית, וכמה היא עולה?</h2>
+          <p>{ANSWER}</p>
+
+          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">קפה שעומד בקצב של מתקן ייצור</h2>
           <p>
             במפעל אין זמן לחכות למכונה שנתקעת, ואין מקום לפינוקים מסובכים.
             צריך מכונה פשוטה לתפעול, עמידה לשימוש אינטנסיבי במשמרות
@@ -74,16 +112,15 @@ export default function FactoriesCoffeePage() {
                 <Link href="/machines/jura-x10" className="text-gold-dark font-bold underline">JURA X10</Link>.
               </div>
             </details>
-            <details className="group bg-white rounded-xl border border-cream overflow-hidden">
-              <summary className="cursor-pointer list-none p-5 font-bold text-brown flex items-center justify-between gap-4 hover:bg-cream-dark/40 transition-colors">
-                <span>מה קורה אם המכונה מתקלקלת באמצע יום עבודה?</span>
-                <span className="text-gold text-xl shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
-              </summary>
-              <div className="px-5 pb-5 text-brown/70 text-sm leading-relaxed">
-                יש לנו שירות טכני זמין לכל לקוח - מתקשרים ואנחנו מטפלים.
-                כל מכונה שנרכשת דרכנו כוללת אחריות ותמיכה שוטפת.
-              </div>
-            </details>
+            {NEW_FAQ.map(({ q, a }) => (
+              <details key={q} className="group bg-white rounded-xl border border-cream overflow-hidden">
+                <summary className="cursor-pointer list-none p-5 font-bold text-brown flex items-center justify-between gap-4 hover:bg-cream-dark/40 transition-colors">
+                  <span>{q}</span>
+                  <span className="text-gold text-xl shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                </summary>
+                <div className="px-5 pb-5 text-brown/70 text-sm leading-relaxed">{a}</div>
+              </details>
+            ))}
           </div>
         </div>
       </section>
