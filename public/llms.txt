@@ -1,6 +1,6 @@
 # קפה גינץ (Gintz Coffee)
 
-> בית קלייה בוטיק לקפה מאז 2005, בבני ברק. מספקים פתרונות קפה למשרדים, לחברות ולארגונים — מעסקים קטנים ועד ארגונים של אלפי עובדים: מכונת קפה במשרד, פולי קפה טריים שנקלים אצלנו, שירות ותחזוקה. מוכרים גם פולי קפה, מכונות קפה חדשות ומכונות משומשות, ומשכירים מכונות קפה לאירועים.
+> בית קלייה בוטיק לקפה מאז 2005, בבני ברק. מספקים פתרונות קפה לחברות ולארגונים, מ-50 עובדים ועד אלפי עובדים: מכונת קפה במשרד, פולי קפה טריים שנקלים אצלנו, שירות ותחזוקה. מוכרים גם פולי קפה, מכונות קפה חדשות ומכונות משומשות, ומשכירים מכונות קפה לאירועים.
 
 ## פרטי העסק
 - קפה גינץ הוא המותג של אספגיל בע"מ, חברה ישראלית שהוקמה ב-1995. בית הקלייה פועל מאז 2005
@@ -14,6 +14,7 @@
 ## עמודים מרכזיים
 - [אודות קפה גינץ](https://www.gintz.co.il/about): מי אנחנו, בית קלייה מאז 2005, לקוחות ופרטי קשר
 - [פתרונות קפה לעסקים](https://www.gintz.co.il/business-solutions): מכונת קפה, פולים ושירות למשרדים וארגונים, הצעת מחיר
+- [מכונת קפה למשרד גדול ולחברות](https://www.gintz.co.il/business-solutions/large-office): חברות מ-50 עובדים ועד אלפי עובדים, כמה עמדות קפה, מחיר התחלתי ולקוחות
 - [השכרת מכונת קפה](https://www.gintz.co.il/business-solutions/rental): השכרת מכונה אוטומטית עם מקרר חלב לאירועים
 - [פולי קפה](https://www.gintz.co.il/beans): פולי קפה טריים מבית הקלייה, הזמנה באתר
 - [מכונות קפה חדשות](https://www.gintz.co.il/machines): JURA, Lelit, Melitta ועוד
@@ -46,7 +47,8 @@
 - השכרת מכונת קפה אוטומטית עם מקרר חלב לאירועים
 
 ## עובדות ומחירים (מעודכן 12.2026)
-- פתרון קפה למשרד: מכונת קפה בהשאלה, בלי לקנות אותה. משלמים דמי טיפול ואחזקה חודשיים לפי דגם המכונה, ועל פולי הקפה לפי צריכה. התקנה, הדרכה, שירות ותחזוקה כלולים. מחיר מדויק בהצעת מחיר אחרי שיחת אפיון.
+- פתרון קפה למשרד: מכונת קפה בהשאלה, בלי לקנות אותה. משלמים דמי טיפול ואחזקה חודשיים לפי דגם המכונה, ועל פולי הקפה לפי צריכה. התקנה, הדרכה, שירות ותחזוקה כלולים. החל מ-350 ש"ח לחודש למכונה, לפני מע"מ. מחיר מדויק לפי מספר העובדים והעמדות.
+- מתאים לחברות ולארגונים מ-50 עובדים ועד אלפי עובדים. בין הלקוחות: אלקטרה, אמזון, AWS ומשרד עורכי הדין מיתר.
 - אזור שירות להצבת מכונה במשרד: מחיפה ועד יבנה ומתל אביב ועד ירושלים. פולי קפה ומכונות שנקנות באתר נשלחים לכל הארץ.
 - מציבים מכונות במשרדים ובמקומות עבודה בלבד, לא בבתי קפה ומסעדות.
 - פולי קפה באתר: תערובות הבית 120 ש"ח לק"ג, פולים חד-זניים ופרימיום 140 ש"ח לק"ג. משלוח 60 ש"ח, חינם בהזמנה מעל 400 ש"ח. אספקה עד 7 ימי עסקים.
@@ -54,4 +56,4 @@
 - כוסות קרטון ממותגות (9oz, מינימום 500 יחידות) נמכרות באתר האחות: https://www.aspagil.com
 
 ## English summary
-Gintz Coffee is a boutique coffee roastery in Bnei Brak, Israel (since 2005), and a brand of Aspagil Ltd., an Israeli company founded in 1995. It provides office coffee solutions for companies of every size — coffee machines placed in the workplace, freshly roasted beans and service — and sells coffee beans, new and used coffee machines, and rents coffee machines for events. Phone: +972-3-9600550.
+Gintz Coffee is a boutique coffee roastery in Bnei Brak, Israel (since 2005), and a brand of Aspagil Ltd., an Israeli company founded in 1995. It provides office coffee solutions for companies from 50 to thousands of employees, from 350 ILS per machine per month before VAT — coffee machines placed in the workplace, freshly roasted beans and service — and sells coffee beans, new and used coffee machines, and rents coffee machines for events. Phone: +972-3-9600550.

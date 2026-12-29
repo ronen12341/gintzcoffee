@@ -35,7 +35,7 @@ const HOME_FAQ = [
   },
   {
     q: "למי מתאים פתרון הקפה למשרד?",
-    a: "למשרדים ולמקומות עבודה בכל גודל, מעסקים קטנים ועד ארגונים של אלפי עובדים. אנחנו לא מציבים מכונות בבתי קפה ובמסעדות.",
+    a: "לחברות ולארגונים מ-50 עובדים ועד אלפי עובדים, כולל כמה קומות ואתרים. אנחנו לא מציבים מכונות בבתי קפה ובמסעדות.",
   },
 ];
 
@@ -139,7 +139,11 @@ export default function HomePage() {
               <Link href="/business-solutions" className="font-semibold text-gold-dark underline-offset-2 hover:underline">
                 מכונת קפה למשרד בהשאלה
               </Link>
-              , פולים שנקלים אצלנו ושירות מלא — לעסקים קטנים ועד ארגונים של אלפי עובדים.
+              , פולים שנקלים אצלנו ושירות מלא.{" "}
+              <Link href="/business-solutions/large-office" className="font-semibold text-gold-dark underline-offset-2 hover:underline">
+                פתרונות קפה לחברות גדולות
+              </Link>
+              , מ-50 עובדים ועד אלפי עובדים.
               מה תרצו להזמין היום?
             </p>
           </div>

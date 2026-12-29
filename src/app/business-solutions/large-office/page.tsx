@@ -5,18 +5,18 @@ import { Factory, LayoutGrid, Gauge, Coffee } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/business-solutions/large-office" },
-  title: "מכונת קפה למשרד גדול (מעל 20 עובדים)",
+  title: "מכונת קפה למשרד גדול (מעל 50 עובדים)",
   description:
-    "מכונת קפה למשרד גדול מעל 20 עובדים - מכונה מקצועית בעומס גבוה ותכנון פריסה. פולים טריים מבית הקלייה שלנו, מכונה בהשאלה בדמי טיפול ואחזקה חודשיים, ותשלום על הקפה.",
+    "מכונת קפה למשרד גדול ולחברות מעל 50 עובדים - מכונה מקצועית בעומס גבוה ותכנון פריסה. פולים טריים מבית הקלייה שלנו, מכונה בהשאלה בדמי טיפול ואחזקה חודשיים, ותשלום על הקפה.",
   keywords: [
     "מכונת קפה למשרד גדול",
     "מכונת קפה בעומס גבוה",
     "עמדת קפה למשרד גדול",
-    "מכונת קפה מעל 20 עובדים",
+    "מכונת קפה לחברות גדולות",
     "מכונת קפה למשרדים גדולים",
   ],
   openGraph: {
-    title: "מכונת קפה למשרד גדול (מעל 20 עובדים) | קפה גינץ",
+    title: "מכונת קפה למשרד גדול (מעל 50 עובדים) | קפה גינץ",
     description:
       "מכונה מקצועית בעומס גבוה, אפשרות ליותר מעמדת קפה אחת ותכנון פריסה למשרד גדול.",
     url: "https://www.gintz.co.il/business-solutions/large-office",
@@ -24,7 +24,18 @@ export const metadata: Metadata = {
   },
 };
 
+const ANSWER =
+  "קפה גינץ מציבה מכונות קפה בחברות מ-50 עובדים ועד אלפי עובדים, מחיפה עד יבנה ומתל אביב עד ירושלים. המחיר מתחיל מ-350 ש\"ח לחודש למכונה, לפני מע\"מ. מחיר מדויק לפי מספר העובדים והעמדות. בין לקוחותינו: אלקטרה, אמזון, AWS ומשרד עורכי הדין מיתר.";
+
 const FAQ = [
+  {
+    q: "כמה עולה מכונת קפה למשרד גדול?",
+    a: "החל מ-350 ש\"ח לחודש למכונה, לפני מע\"מ. אלה דמי טיפול ואחזקה: המכונה בהשאלה ולא קונים אותה, ועל פולי הקפה משלמים לפי צריכה. המחיר המדויק נקבע לפי מספר העובדים, מספר העמדות ודגם המכונה.",
+  },
+  {
+    q: "לאיזה גודל חברה הפתרון מתאים?",
+    a: "לחברות ולארגונים מ-50 עובדים ועד אלפי עובדים, כולל כמה קומות, מטבחונים ואתרים. אנחנו נותנים שירות גם לחברות עם יותר מ-10,000 עובדים.",
+  },
   {
     q: "כמה פולים צורך משרד גדול בחודש?",
     a: "15 ק\"ג פולים ומעלה בחודש, בהתאם למספר העובדים ומספר עמדות הקפה. נקבע היקף מדויק בשיחת אפיון ומתאימים את קצב האספקה.",
@@ -80,11 +91,13 @@ export default function LargeOfficeCoffeePage() {
       {/* Topical content */}
       <section className="py-16 bg-cream" aria-labelledby="why-heading">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-brown leading-relaxed space-y-5">
+          <p className="bg-white rounded-2xl border border-gold/30 p-6 text-lg font-medium">{ANSWER}</p>
+
           <h2 id="why-heading" className="text-2xl font-bold text-brown mb-3">
             למה משרד גדול צריך תכנון, לא רק מכונה
           </h2>
           <p>
-            מעל 20 עובדים השאלה כבר לא רק &quot;איזו מכונה&quot;, אלא &quot;כמה עמדות
+            מעל 50 עובדים השאלה כבר לא רק &quot;איזו מכונה&quot;, אלא &quot;כמה עמדות
             ואיפה&quot;. מכונה בודדת, גם החזקה ביותר, יוצרת תור בשעת שיא ומכשילה
             את החוויה. משרד גדול צריך מכונה שבנויה לעבודה רציפה ולעומס של
             100+ כוסות ביום, ולעיתים יותר מעמדה אחת, פרושות לפי מיקום
@@ -98,7 +111,7 @@ export default function LargeOfficeCoffeePage() {
                 <Factory className="w-6 h-6" aria-hidden="true" />
               </div>
               <p className="font-bold text-brown mb-1">100+ כוסות ביום</p>
-              <p className="text-brown/60 text-sm">היקף צריכה טיפוסי למשרד מעל 20 עובדים</p>
+              <p className="text-brown/60 text-sm">היקף צריכה טיפוסי למשרד גדול</p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-cream text-center">
               <div className="w-12 h-12 mx-auto mb-3 bg-gold/15 text-gold rounded-xl flex items-center justify-center">
@@ -180,10 +193,6 @@ export default function LargeOfficeCoffeePage() {
             כל הפתרונות:{" "}
             <Link href="/business-solutions" className="text-gold-dark font-bold underline">
               מכונת קפה לעסקים ולמשרד
-            </Link>
-            {" "}או{" "}
-            <Link href="/business-solutions/small-office" className="text-gold-dark font-bold underline">
-              משרד קטן
             </Link>
             . מעדיפים מודל השכרה?{" "}
             <Link href="/business-solutions/rental" className="text-gold-dark font-bold underline">

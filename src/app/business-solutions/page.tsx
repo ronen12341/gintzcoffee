@@ -219,7 +219,7 @@ export default function BusinessSolutionsPage() {
             </li>
           </ul>
           <p className="text-center text-sm text-brown/70 mt-5">
-            משרדים מ-5 עובדים ועד ארגונים של אלפי עובדים. בין לקוחותינו: אלקטרה, אמזון, AWS ומשרד עורכי הדין מיתר.
+            <Link href="/business-solutions/large-office" className="font-bold underline">מכונות קפה לחברות גדולות</Link>, מ-50 עובדים ועד אלפי עובדים. החל מ-350 ש&quot;ח לחודש למכונה, לפני מע&quot;מ. בין לקוחותינו: אלקטרה, אמזון, AWS ומשרד עורכי הדין מיתר.
             {" "}טלפון: <a href="tel:039600550" className="font-bold underline">03-9600550</a>
           </p>
         </div>

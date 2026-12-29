@@ -4,11 +4,11 @@ import { machinePrice } from "@/lib/price";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/automatic-vs-professional-coffee-machine" },
-  title: "מכונת קפה אוטומטית או מקצועית לעסק? השוואה ומחירים",
+  title: "מכונת קפה אוטומטית או מקצועית לעסק — מה מתאים לכם?",
   description:
     `איזו מכונת קפה לעסק לבחור? השוואה בין מכונה אוטומטית מפולים למכונת אספרסו מקצועית — טעם, תפעול ומחירים: מכונות אוטומטיות לעסק מכ-${machinePrice("machine-ena8")}, או מכונה בהשאלה בדמי טיפול ואחזקה חודשיים ותשלום על הקפה.`,
   openGraph: {
-    title: "מכונת קפה אוטומטית או מקצועית לעסק? השוואה ומחירים | קפה גינץ",
+    title: "מכונת קפה אוטומטית או מקצועית לעסק — מה מתאים לכם? | קפה גינץ",
     description: "השוואה בין מכונת קפה אוטומטית למכונת אספרסו מקצועית לעסק — טעם, תפעול ומחירים.",
     url: "https://www.gintz.co.il/blog/automatic-vs-professional-coffee-machine",
     type: "article",
