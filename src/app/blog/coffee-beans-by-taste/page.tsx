@@ -3,11 +3,11 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/coffee-beans-by-taste" },
-  title: "פולי קפה לפי טעם — שוקולדי, אגוזי או פירותי? מדריך בחירה",
+  title: "פולי קפה מומלצים לפי טעם — מדריך בחירה ומחירים",
   description:
     "מדריך לבחירת פולי קפה לפי טעם: שוקולדי, אגוזי, פירותי או חזק. טבלה של כל הפולים מבית הקלייה גינץ עם רמת קלייה, טעמים ושיטת הכנה מומלצת — מ-120 ש״ח לק״ג.",
   openGraph: {
-    title: "פולי קפה לפי טעם — איזה פולים לבחור? | קפה גינץ",
+    title: "פולי קפה מומלצים לפי טעם — מדריך בחירה ומחירים | קפה גינץ",
     description: "שוקולדי, אגוזי, פירותי או חזק — טבלת פולים לפי טעם.",
     url: "https://www.gintz.co.il/blog/coffee-beans-by-taste",
     type: "article",
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   },
 };
 
-const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "פולי קפה לפי טעם — איזה פולים לבחור?", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-11-28", "dateModified": "2026-11-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/coffee-beans-by-taste"}, "inLanguage": "he"};
+const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "פולי קפה מומלצים — איזה פולים לבחור לפי טעם?", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-11-28", "dateModified": "2026-12-29", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/coffee-beans-by-taste"}, "inLanguage": "he"};
 
-const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אילו פולי קפה בטעם שוקולדי?", "acceptedAnswer": {"@type": "Answer", "text": "מגינץ: Gold (שוקולד מריר וקרמל), Silver (שוקולד מריר וקקאו), Titanium ו-Premium+."}}, {"@type": "Question", "name": "אילו פולי קפה פחות מרים?", "acceptedAnswer": {"@type": "Answer", "text": "פולים בקלייה בינונית עם חמיצות נמוכה, כמו Silver+, Gold+ וברזיל."}}, {"@type": "Question", "name": "אילו פולי קפה פירותיים?", "acceptedAnswer": {"@type": "Answer", "text": "פולים ממוצא יחיד בקלייה בהירה-בינונית: אתיופיה, קוסטה ריקה וקולומביה."}}, {"@type": "Question", "name": "אילו פולי קפה הכי חזקים?", "acceptedAnswer": {"@type": "Answer", "text": "House Blend — קלייה כהה עם גוף כבד וסיומת ארוכה."}}]};
+const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אילו פולי קפה מומלצים?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בטעם ובאופן ההכנה. מהפולים שאנחנו קולים בבני ברק: למכונה אוטומטית Gold+ או Platinium, לקפוצ׳ינו והפוך Silver או Gold, לאספרסו חזק House Blend, ולפילטר אתיופיה או קולומביה. תערובות עולות 120 ש״ח לק״ג, ופולים ממוצא יחיד ו-Premium עולים 140 ש״ח לק״ג."}}, {"@type": "Question", "name": "אילו פולי קפה בטעם שוקולדי?", "acceptedAnswer": {"@type": "Answer", "text": "מגינץ: Gold (שוקולד מריר וקרמל), Silver (שוקולד מריר וקקאו), Titanium ו-Premium+."}}, {"@type": "Question", "name": "אילו פולי קפה פחות מרים?", "acceptedAnswer": {"@type": "Answer", "text": "פולים בקלייה בינונית עם חמיצות נמוכה, כמו Silver+, Gold+ וברזיל."}}, {"@type": "Question", "name": "אילו פולי קפה פירותיים?", "acceptedAnswer": {"@type": "Answer", "text": "פולים ממוצא יחיד בקלייה בהירה-בינונית: אתיופיה, קוסטה ריקה וקולומביה."}}, {"@type": "Question", "name": "אילו פולי קפה הכי חזקים?", "acceptedAnswer": {"@type": "Answer", "text": "House Blend — קלייה כהה עם גוף כבד וסיומת ארוכה."}}]};
 
 export default function CoffeeBeansByTastePost() {
   return (
@@ -34,7 +34,7 @@ export default function CoffeeBeansByTastePost() {
       <section className="page-hero" aria-labelledby="post-heading">
         <div className="max-w-2xl mx-auto px-4">
           <h1 id="post-heading" className="text-3xl md:text-4xl font-bold text-cream mb-4">
-            פולי קפה לפי טעם — איזה פולים לבחור?
+            פולי קפה מומלצים — איזה פולים לבחור לפי טעם?
           </h1>
           <p className="text-cream/60 text-sm">5 דקות קריאה · 28 בנובמבר 2026</p>
         </div>
@@ -42,7 +42,9 @@ export default function CoffeeBeansByTastePost() {
 
       <section className="py-14 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-brown leading-relaxed space-y-5">
-          <p>איך בוחרים פולי קפה כשיש כל כך הרבה אפשרויות? הדרך הכי פשוטה היא לפי הטעם שאתם אוהבים בכוס. ריכזנו את כל הפולים שלנו בטבלה אחת — לפי טעמים, רמת קלייה ושיטת הכנה.</p>
+          <h2 className="text-2xl font-bold text-brown mb-3">אילו פולי קפה מומלצים?</h2>
+
+          <p>זה תלוי בטעם ובאופן ההכנה. מהפולים שאנחנו קולים בבני ברק: למכונה אוטומטית Gold+ או Platinium, לקפוצ׳ינו והפוך Silver או Gold, לאספרסו חזק House Blend, ולפילטר אתיופיה או קולומביה. תערובות עולות 120 ש״ח לק״ג, ופולים ממוצא יחיד ו-Premium עולים 140 ש״ח לק״ג.</p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">כל הפולים של גינץ לפי טעם</h2>
 
@@ -69,6 +71,10 @@ export default function CoffeeBeansByTastePost() {
           <p>המחירים: תערובות 120 ש״ח לק״ג, פולים ממוצא יחיד ו-Premium 140 ש״ח לק״ג. משלוח חינם מעל 400 ש״ח. <Link href="/beans" className="text-gold-dark font-bold underline">לכל הפולים ולהזמנה</Link></p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">שאלות נפוצות</h2>
+
+          <h3 className="text-xl font-bold text-brown mt-6 mb-2">אילו פולי קפה מומלצים?</h3>
+
+          <p>זה תלוי בטעם ובאופן ההכנה. מהפולים שאנחנו קולים בבני ברק: למכונה אוטומטית Gold+ או Platinium, לקפוצ׳ינו והפוך Silver או Gold, לאספרסו חזק House Blend, ולפילטר אתיופיה או קולומביה. תערובות עולות 120 ש״ח לק״ג, ופולים ממוצא יחיד ו-Premium עולים 140 ש״ח לק״ג.</p>
 
           <h3 className="text-xl font-bold text-brown mt-6 mb-2">אילו פולי קפה בטעם שוקולדי?</h3>
 
