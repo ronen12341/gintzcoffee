@@ -215,6 +215,7 @@ export async function POST(req: NextRequest) {
     },
     Items: items,
     VATIncluded: true,
+    Header: "קפה גינץ | אמריקן אקספרס ודיינרס לא מתקבלים",
     MaximumPayments: maxPayments,
     RedirectURL: redirectUrl,
     IPNURL: `https://www.gintz.co.il/api/payment-notify?oid=${encodeURIComponent(body.orderId)}&t=${payToken}`,
