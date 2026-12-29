@@ -525,15 +525,16 @@ export default function CheckoutPage() {
             )}
 
             {canPayOnline && payChoice === "card" && (
-              <div className="rounded-xl border-2 border-gold bg-amber-50 p-4 text-brown leading-relaxed">
-                <p className="flex items-start gap-2">
-                  <span className="shrink-0 font-bold text-green-700" aria-hidden="true">✓</span>
-                  <span>ויזה, מאסטרקארד, ישראכרט וביט</span>
-                </p>
-                <p className="flex items-start gap-2 mt-1">
-                  <span className="shrink-0 font-bold text-red-700" aria-hidden="true">✗</span>
-                  <span>אמריקן אקספרס ודיינרס לא מתקבלים, גם לא דרך Google Pay או Apple Pay</span>
-                </p>
+              <div className="space-y-2 text-lg font-bold leading-snug">
+                <div className="rounded-xl bg-green-100 text-green-900 px-3.5 py-2.5 [text-wrap:balance]">
+                  <span className="text-green-700" aria-hidden="true">✓</span> ויזה, מאסטרקארד, ישראכרט וביט
+                </div>
+                <div className="rounded-xl bg-red-100 text-red-900 px-3.5 py-2.5 [text-wrap:balance]">
+                  <span className="text-red-600" aria-hidden="true">✗</span> אמריקן אקספרס ודיינרס לא מתקבלים
+                  <div className="text-[15px] font-normal">
+                    גם לא דרך <span className="whitespace-nowrap">Google Pay</span> או <span className="whitespace-nowrap">Apple Pay</span>
+                  </div>
+                </div>
               </div>
             )}
 
