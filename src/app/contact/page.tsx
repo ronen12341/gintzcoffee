@@ -118,6 +118,12 @@ export default function ContactPage() {
                     <br />
                     קומה 3
                   </address>
+                  <p className="mt-2 rounded-lg bg-red-100 text-red-900 px-3 py-2 text-sm font-bold leading-snug not-italic">
+                    בית קלייה ומפעל, לא חנות.
+                    <br />
+                    אין כניסה בלי תיאום מראש:{" "}
+                    <a href="tel:039600550" dir="ltr" className="underline whitespace-nowrap">03-9600550</a>
+                  </p>
                 </div>
               </div>
 
@@ -127,9 +133,8 @@ export default function ContactPage() {
                   <Clock className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs text-brown/50 mb-2">שעות פעילות</p>
+                  <p className="text-xs text-brown/50 mb-2">מענה טלפוני</p>
                   <p className="text-brown font-semibold">א׳–ה׳ 09:00–16:00</p>
-                  <p className="text-xs text-gold font-medium mt-1">* הגעה בתיאום מראש בלבד</p>
                 </div>
               </div>
 

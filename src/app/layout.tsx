@@ -219,14 +219,6 @@ export default function RootLayout({
                 latitude: 32.0968866,
                 longitude: 34.8281619,
               },
-              openingHoursSpecification: [
-                {
-                  "@type": "OpeningHoursSpecification",
-                  dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-                  opens: "09:00",
-                  closes: "16:00",
-                },
-              ],
               priceRange: "$$",
               servesCuisine: "קפה",
               hasOfferCatalog: {

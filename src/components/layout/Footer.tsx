@@ -153,11 +153,19 @@ export default function Footer() {
                 <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gold/10 flex-shrink-0">
                   <MapPin className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" />
                 </span>
+                <div>
                 <address className="not-italic leading-snug pt-1">
                   רחוב הירקון 39
                   <br />
                   בני ברק, קומה 3
                 </address>
+                <p className="mt-2 rounded-lg bg-red-100 text-red-900 px-3 py-2 text-sm font-bold leading-snug not-italic">
+                  בית קלייה ומפעל, לא חנות.
+                  <br />
+                  אין כניסה בלי תיאום מראש:{" "}
+                  <a href="tel:039600550" dir="ltr" className="underline whitespace-nowrap">03-9600550</a>
+                </p>
+                </div>
               </li>
             </ul>
           </div>
