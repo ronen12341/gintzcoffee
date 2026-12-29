@@ -525,19 +525,21 @@ export default function CheckoutPage() {
             )}
 
             {canPayOnline && payChoice === "card" && (
-              <div
-                role="alert"
-                className="flex items-start gap-3 rounded-xl border-2 border-gold bg-amber-50 p-4 border-s-8 text-brown leading-relaxed"
-              >
-                <span className="shrink-0 w-7 h-7 rounded-full bg-gold text-white text-lg font-bold flex items-center justify-center" aria-hidden="true">!</span>
-                <div>
-                  <p className="font-bold text-brown-light mb-1">שימו לב – כרטיסים שלא מתקבלים</p>
-                  <p className="text-sm text-brown/85">
-                    לא ניתן לשלם בכרטיס <b className="text-brown">אמריקן אקספרס (American Express)</b> ובכרטיס <b className="text-brown">דיינרס (Diners)</b> – <b className="text-brown">גם לא דרך Google Pay או Apple Pay.</b>
-                    <br />
-                    ניתן לשלם בכרטיסי ויזה, מאסטרקארד וישראכרט, וגם בביט (bit).
-                  </p>
-                </div>
+              <div className="rounded-xl border-2 border-gold bg-amber-50 p-4 text-brown leading-relaxed">
+                <p className="font-bold text-brown-light mb-2">באיזה כרטיס אפשר לשלם?</p>
+                <p className="flex items-start gap-2">
+                  <span className="shrink-0 font-bold text-green-700" aria-hidden="true">✓</span>
+                  <span><b>מתקבלים:</b> ויזה, מאסטרקארד, ישראכרט וביט</span>
+                </p>
+                <p className="flex items-start gap-2 mt-1">
+                  <span className="shrink-0 font-bold text-red-700" aria-hidden="true">✗</span>
+                  <span><b>לא מתקבלים:</b> אמריקן אקספרס ודיינרס</span>
+                </p>
+                <p className="text-sm text-brown/85 mt-3 pt-3 border-t border-gold/40">
+                  משלמים ב-Google Pay או Apple Pay? בחרו שם כרטיס מהרשימה המתקבלת.
+                  <br />
+                  יש לכם רק אמריקן אקספרס או דיינרס? בחרו למעלה &quot;העברה בנקאית&quot;.
+                </p>
               </div>
             )}
 
