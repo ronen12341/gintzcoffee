@@ -50,7 +50,7 @@ function fitTitle(...parts: string[]): string {
   for (const p of parts) if (p.length <= MAX) return p;
   const last = parts[parts.length - 1];
   const cut = last.slice(0, MAX);
-  return cut.slice(0, cut.lastIndexOf(" ") > 20 ? cut.lastIndexOf(" ") : MAX).trim();
+  return cut.slice(0, cut.lastIndexOf(" ") > 20 ? cut.lastIndexOf(" ") : MAX).replace(/[\s–—-]+$/, "");
 }
 
 // Meta descriptions shorter than ~110 chars are flagged; pad with a real, factual tail.
