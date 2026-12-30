@@ -158,5 +158,13 @@
   "melitta-solo-silver": {
     "supplier": "kedma",
     "id": "2853376"
+  },
+  "kedma-philips-ep2334": {
+    "supplier": "kedma",
+    "id": "7403533"
+  },
+  "kedma-gaggia-classic-e24-yellow": {
+    "supplier": "kedma",
+    "id": "9827806"
   }
 }
