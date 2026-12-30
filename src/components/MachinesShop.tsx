@@ -43,6 +43,9 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
   const [brand, setBrand] = useState<string>("all");
   const [sort, setSort] = useState<SortKey>("featured");
 
+  // Category pages hold a single type; the type row is pointless there.
+  const types = useMemo(() => new Set(machines.map((m) => m.machineType ?? "automatic")), [machines]);
+
   // Only show brand chips that actually have machines in the current type.
   const brandChips = useMemo(() => {
     const inType = machines.filter(
@@ -77,9 +80,10 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
   return (
     <div>
       <div className="mb-8 flex flex-col gap-4">
+        {types.size > 1 && (
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-brown/50 text-xs font-semibold ms-1">סוג:</span>
-          {typeChips.map((c) => (
+          {typeChips.filter((c) => c.key === "all" || types.has(c.key)).map((c) => (
             <button
               key={c.key}
               type="button"
@@ -94,6 +98,7 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
             </button>
           ))}
         </div>
+        )}
 
         {/* Brand chips scroll sideways on phones instead of wrapping into rows */}
         <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 scrollbar-hide sm:mx-0 sm:flex-wrap sm:px-0">
