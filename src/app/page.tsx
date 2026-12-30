@@ -135,7 +135,7 @@ export default function HomePage() {
               קפה לעסקים ולמשרד, פולי קפה טריים ומכונות קפה
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-brown/70 sm:text-base">
-              בית קלייה בבני ברק מאז 2005.{" "}
+              <Link href="/roastery" className="underline">בית קלייה לקפה</Link> בבני ברק מאז 2005.{" "}
               <Link href="/business-solutions" className="font-semibold text-gold-dark underline-offset-2 hover:underline">
                 מכונת קפה למשרד בהשאלה
               </Link>

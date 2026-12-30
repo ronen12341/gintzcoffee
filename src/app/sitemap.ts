@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/roastery`,
-      lastModified: now,
+      lastModified: new Date("2026-12-30"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

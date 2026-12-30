@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { coffeeBeans } from "@/data/products";
 import { Flame, Leaf, SlidersVertical, Truck, Coffee, HeartHandshake } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "בית קלייה לקפה | קליית פולי קפה טריים בהתאמה אישית",
+  title: "בית קלייה לקפה בבני ברק: פולים טריים במשלוח לכל הארץ",
   description:
     "קפה גינץ — בית קלייה לקפה מאז 2005, הירקון 39 בני ברק. קולים מדי יום, תערובות וחד-זני בהתאמה אישית. פולים טריים במשלוח עד הבית ולעסקים בכל הארץ.",
   keywords: [
@@ -19,12 +20,47 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/roastery" },
   openGraph: {
-    title: "בית קלייה לקפה | קפה גינץ",
+    title: "בית קלייה לקפה בבני ברק: פולים טריים במשלוח לכל הארץ | קפה גינץ",
     description:
       "בית קלייה מאז 2005 בבני ברק. קולים מדי יום במכונת Probat — פולים טריים עד הבית ולעסקים.",
     url: "https://www.gintz.co.il/roastery",
    type: "website", siteName: "קפה גינץ", locale: "he_IL", images: [{ url: "/logo.png", width: 1079, height: 1080, alt: "קפה גינץ" }],
   },
+};
+
+// Beans grouped by per-kg price, straight from the catalogue.
+const beanGroups = [
+  { label: "תערובות", beans: coffeeBeans.filter((b) => !b.origin?.trim() && !/^Premium/.test(b.name)) },
+  { label: "פולים ממוצא יחיד ו-Premium", beans: coffeeBeans.filter((b) => b.origin?.trim() || /^Premium/.test(b.name)) },
+];
+
+const ROASTERY_FAQ = [
+  {
+    q: "מה זה בית קלייה?",
+    a: "בית קלייה לקפה קונה פולים ירוקים וקולה אותם בעצמו. כך הקפה מגיע אליכם זמן קצר אחרי הקלייה, ולא אחרי חודשים על מדף.",
+  },
+  {
+    q: "אילו רמות קלייה יש?",
+    a: "קלייה בהירה נותנת טעם פירותי וקליל. בינונית היא מאוזנת ומתאימה לרוב המכונות. כהה נותנת טעם חזק וגוף כבד.",
+  },
+  {
+    q: "אפשר לקנות ישירות מבית הקלייה?",
+    a: "כן. מזמינים באתר ומקבלים משלוח לכל הארץ, או אוספים מהירקון 39 בבני ברק בתיאום מראש.",
+  },
+  {
+    q: "כמה עולה המשלוח?",
+    a: "60 ש\"ח, וחינם בהזמנה מעל 400 ש\"ח. האספקה עד 7 ימי עסקים.",
+  },
+];
+
+const roasteryFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: ROASTERY_FAQ.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
 };
 
 const steps = [
@@ -59,6 +95,7 @@ const audiences = [
 export default function RoasteryPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(roasteryFaqSchema) }} />
       {/* Hero */}
       <section
         className="page-hero"
@@ -99,6 +136,34 @@ export default function RoasteryPage() {
               <p className="text-sm text-brown/65">משלוח עד הבית ולעסקים בכל הארץ</p>
             </li>
           </ul>
+        </div>
+      </section>
+
+      {/* הפולים שלנו */}
+      <section className="pt-14 bg-cream" aria-labelledby="roastery-beans-heading">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="roastery-beans-heading" className="text-3xl font-bold text-brown mb-6 text-center">
+            הפולים שאנחנו קולים
+          </h2>
+          <div className="space-y-6">
+            {beanGroups.map(({ label, beans }) => (
+              <div key={label} className="bg-white rounded-2xl p-6 shadow-sm">
+                <h3 className="font-bold text-brown text-lg mb-3">
+                  <bdi>{label}</bdi>: {beans[0]?.price} לק&quot;ג
+                </h3>
+                <ul className="flex flex-wrap gap-x-5 gap-y-3">
+                  {beans.map((b) => (
+                    <li key={b.id}>
+                      <Link href={`/beans/${b.id}`} className="text-gold-dark font-bold underline"><bdi>{b.name}</bdi></Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="text-center mt-6">
+            <Link href="/beans" className="btn btn-primary">לכל הפולים ולהזמנה</Link>
+          </p>
         </div>
       </section>
 
@@ -158,6 +223,23 @@ export default function RoasteryPage() {
                 <h3 className="text-brown font-bold text-xl mb-2">{a.title}</h3>
                 <p className="text-brown/60 text-sm leading-relaxed">{a.text}</p>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* שאלות נפוצות */}
+      <section className="py-16 bg-cream-dark" aria-labelledby="roastery-faq-heading">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="roastery-faq-heading" className="text-3xl font-bold text-brown mb-8 text-center">
+            שאלות נפוצות על בית קלייה לקפה
+          </h2>
+          <div className="space-y-5">
+            {ROASTERY_FAQ.map(({ q, a }) => (
+              <div key={q}>
+                <h3 className="text-lg font-bold text-brown mb-1">{q}</h3>
+                <p className="text-brown/75 leading-relaxed">{a}</p>
+              </div>
             ))}
           </div>
         </div>

@@ -163,6 +163,7 @@ export default function BeansPage() {
           <Link href="/beans/single-origin" className="underline font-medium">קפה חד-זני</Link>
           <Link href="/beans/blends" className="underline font-medium">תערובות קפה</Link>
           <Link href="/beans/dark-roast" className="underline font-medium">קלייה כהה</Link>
+          <Link href="/roastery" className="underline font-medium">בית הקלייה שלנו</Link>
         </div>
       </nav>
 
