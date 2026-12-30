@@ -46,6 +46,8 @@ export default function WhereToBuyFreshCoffeeBeansPost() {
 
           <p>בבית הקלייה גינץ ק״ג פולי קפה עולה 120 ש״ח לתערובת, ו-140 ש״ח לפולים ממוצא יחיד ול-Premium. שקית של 250 גרם עולה 45 ש״ח. המשלוח לכל הארץ עולה 60 ש״ח, וחינם בהזמנה מעל 400 ש״ח.</p>
 
+          <p><Link href="/beans" className="text-gold-dark text-lg font-bold underline">פולי קפה מבית הקלייה — לכל הסוגים ולהזמנה</Link></p>
+
           <p>מחפשים <Link href="/blog/fresh-coffee-beans" className="text-gold-dark font-bold underline">פולי קפה טריים</Link> בישראל? יש כמה מקומות לקנות — והם לא שווים. ההבדל העיקרי הוא <strong>כמה זמן עבר מהקלייה</strong>: פולי קפה מתחילים לאבד ארומה כבר בשבועות שאחרי הקלייה, ושקית שנקלתה בחו״ל ועברה משלוח, מחסן ומדף כבר רחוקה מהשיא שלה. הנה המדריך לבחירה.</p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">איפה אפשר לקנות פולי קפה בישראל?</h2>

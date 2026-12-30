@@ -5,7 +5,7 @@ import { coffeeBeans } from "@/data/products";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/beans" },
-  title: "פולי קפה טריים עם משלוח עד הבית — מבית הקלייה",
+  title: "פולי קפה מבית הקלייה: מ-120 ש\"ח לק\"ג, משלוח לכל הארץ",
   description:
     "פולי קפה טריים מבית הקלייה גינץ במשלוח עד הבית ולעסק. החל מ-120 ש\"ח לק\"ג, תערובות וחד-זני בקלייה עצמית. משלוח חינם מעל 400 ש\"ח, אספקה עד 7 ימי עסקים.",
   keywords: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "קלייה בהתאמה אישית",
   ],
   openGraph: {
-    title: "פולי קפה טריים עם משלוח עד הבית | קפה גינץ",
+    title: "פולי קפה מבית הקלייה: מ-120 ש\"ח לק\"ג, משלוח לכל הארץ | קפה גינץ",
     description:
       "פולי קפה טריים מבית הקלייה גינץ — תערובות וחד-זני בקלייה עצמית, החל מ-120 ש\"ח לק\"ג, במשלוח עד הבית ולעסק.",
     url: "https://www.gintz.co.il/beans",
@@ -96,6 +96,17 @@ const BEANS_FAQ = [
   },
 ];
 
+/** "Which beans suit you" list — each blend links to its product page. */
+const BEANS_GUIDE: { need: string; beans: [id: string, label: string][]; join: string; after: string }[] = [
+  { need: "למכונה אוטומטית", beans: [["office-blend", "Gold+"], ["platinum-blend", "Platinium"]], join: " או ", after: ", בקלייה בינונית." },
+  { need: "לקפוצ'ינו והפוך", beans: [["espresso-blend", "Gold"], ["silver-blend", "Silver"]], join: ", או ", after: " בסגנון איטלקי." },
+  { need: "לאספרסו חזק", beans: [["single-origin-ethiopia", "House Blend"]], join: "", after: ", בקלייה כהה ובגוף כבד." },
+  { need: "לטעם רך, עם חמיצות נמוכה", beans: [["silver-plus-blend", "Silver+"], ["brazil-cerrado", "ברזיל"]], join: " או ", after: "." },
+  { need: "לפילטר ולטעם פירותי", beans: [["ethiopia", "אתיופיה"], ["colombia-supremo", "קולומביה"], ["costa-rica", "קוסטה ריקה"]], join: " או ", after: "." },
+  { need: "100% ערביקה", beans: [["platinum-blend", "Platinium"]], join: "", after: "." },
+  { need: "קפה טחון", beans: [], join: "", after: "באריזת 250 גרם אפשר לבחור פולים שלמים או טחונים." },
+];
+
 export default function BeansPage() {
   return (
     <>
@@ -162,6 +173,27 @@ export default function BeansPage() {
             הפולים שלנו
           </h2>
           <BeansShop beans={coffeeBeans} />
+        </div>
+      </section>
+
+      {/* Which beans suit you */}
+      <section className="pb-14 bg-cream" aria-labelledby="beans-choose-heading">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="beans-choose-heading" className="text-2xl font-bold text-brown mb-6">איזה פולי קפה מתאימים לכם?</h2>
+          <ul className="space-y-3 text-brown/80 leading-relaxed">
+            {BEANS_GUIDE.map(({ need, beans, join, after }) => (
+              <li key={need}>
+                <strong className="text-brown">{need}:</strong>{" "}
+                {beans.map(([id, label], i) => (
+                  <span key={id}>
+                    {i > 0 && (i === beans.length - 1 ? join : ", ")}
+                    <Link href={`/beans/${id}`} className="text-gold-dark font-bold underline"><bdi>{label}</bdi></Link>
+                  </span>
+                ))}
+                {after}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
