@@ -175,7 +175,7 @@ export default function JuraE8VsZ10Post() {
           <ul className="list-disc list-inside space-y-2">
             <li><Link href="/blog/automatic-vs-professional-coffee-machine" className={link}>מכונת קפה אוטומטית או מקצועית לעסק</Link></li>
             <li><Link href="/blog/choosing-office-coffee-machine" className={link}>איך לבחור מכונת קפה למשרד</Link></li>
-            <li><Link href="/machines" className={link}>כל מכונות הקפה לעסקים ולמשרד</Link></li>
+            <li><Link href="/machines" className={link}>כל מכונות הקפה למכירה</Link></li>
           </ul>
         </div>
       </section>

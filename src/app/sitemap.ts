@@ -53,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/business-solutions`,
-      lastModified: now,
+      lastModified: new Date("2026-12-30"),
       changeFrequency: "weekly",
       priority: 0.9,
     },

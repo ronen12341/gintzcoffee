@@ -133,7 +133,7 @@ export default function AutomaticVsProfessionalPost() {
           <ul className="list-disc list-inside space-y-2">
             <li><Link href="/blog/choosing-office-coffee-machine" className="text-gold-dark font-bold underline">איך לבחור מכונת קפה למשרד — המדריך המלא</Link></li>
             <li><Link href="/business-solutions" className="text-gold-dark font-bold underline">פתרונות קפה לעסקים</Link></li>
-            <li><Link href="/machines" className="text-gold-dark font-bold underline">מכונות קפה לעסק</Link></li>
+            <li><Link href="/machines" className="text-gold-dark font-bold underline">מכונות קפה לבית</Link></li>
           </ul>
         </div>
       </section>

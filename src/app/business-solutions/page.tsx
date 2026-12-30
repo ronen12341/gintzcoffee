@@ -63,6 +63,24 @@ const STEPS = [
   },
 ];
 
+const MACHINE_TYPES = [
+  {
+    name: "מכונה אוטומטית מפולים (Bean-to-Cup)",
+    good: "טעם הכי קרוב לבית קפה, טוחנת טרי לכל כוס, עלות לכוס נמוכה בטווח הארוך",
+    less: "דורשת ניקוי וטיפול תקופתי",
+  },
+  {
+    name: "מכונה מקצועית לעומס גבוה",
+    good: "עומדת בעשרות עד מאות כוסות ביום ברצף. מתאימה לחברות, למפעלים ולחדרי אוכל",
+    less: "דורשת חיבור מים קבוע ותכנון מקום מראש",
+  },
+  {
+    name: "מכונת קפסולות",
+    good: "פשוטה מאוד להפעלה, בלי טחינה או כיול, נקייה יחסית",
+    less: "עלות לכוס גבוהה יותר לאורך זמן, ותלות באספקת קפסולות",
+  },
+];
+
 const FAQ = [
   {
     q: "כמה עולה פתרון קפה למשרד?",
@@ -87,6 +105,14 @@ const FAQ = [
   {
     q: "צריך חיבור למים?",
     a: "תלוי בדגם. למשרדים קטנים יש מכונות עם מיכל מים פנימי שלא דורשות תשתית. למשרדים גדולים יותר, שבהם המכונה עובדת בעומס, חיבור מים קבוע עדיף — זה חוסך מילוי ידני. בשיחת האפיון נבדוק מה קיים אצלכם ונתאים.",
+  },
+  {
+    q: "מה ההבדל בין מכונת קפסולות למכונת קפה מפולים לעסק?",
+    a: "מכונת קפסולות פשוטה יותר להפעלה, אך העלות לכוס גבוהה יותר לאורך זמן, ותלויה בזמינות הקפסולות. מכונה מפולים (Bean-to-Cup) טוחנת קפה טרי בכל כוס, נותנת טעם קרוב יותר לבית קפה, ולעסק עם צריכה קבועה משתלמת יותר לכוס — בעיקר כשמדובר בעשרות כוסות ביום ומעלה.",
+  },
+  {
+    q: "כמה כוסות קפה ביום מכונה מקצועית לעסק מייצרת?",
+    a: "תלוי בדגם: מכונה מקצועית בינונית מייצרת עד כ-130 כוסות ביום, ומכונה לעומס גבוה 100+ כוסות ברצף לאורך יום עבודה מלא. אנחנו מתאימים את הדגם למספר העובדים ולשעות השיא בפועל.",
   },
   {
     q: "אפשר לטעום לפני שמחליטים?",
@@ -359,6 +385,37 @@ export default function BusinessSolutionsPage() {
               . לאירועים ולתקופות קצרות יש גם{" "}
               <Link href="/business-solutions/rental" className="text-gold-dark hover:underline">השכרת מכונת קפה</Link>.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Machine types */}
+      <section className="py-14 bg-cream-dark border-t border-cream" aria-labelledby="types-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="types-heading" className="text-2xl md:text-3xl font-bold text-brown mb-3 text-center">
+            שלושת סוגי מכונות הקפה לעסק
+          </h2>
+          <p className="text-brown/70 text-center max-w-2xl mx-auto mb-8 leading-relaxed">
+            הבחירה תלויה בשלושה דברים: כמה עובדים יש, כמה כוסות נצרכות בשעות השיא, ומה חשוב לכם יותר, טעם
+            קרוב לבית קפה או פשטות הפעלה.{" "}
+            <Link href="/blog/choosing-office-coffee-machine" className="text-gold-dark font-bold underline">
+              המדריך המלא לבחירת מכונת קפה למשרד
+            </Link>
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {MACHINE_TYPES.map(({ name, good, less }) => (
+              <div key={name} className="bg-white rounded-2xl p-6 border border-cream">
+                <h3 className="text-brown font-bold mb-3">{name}</h3>
+                <p className="text-sm text-brown/70 mb-2">
+                  <span className="font-semibold text-gold-dark">יתרון: </span>
+                  {good}
+                </p>
+                <p className="text-sm text-brown/70">
+                  <span className="font-semibold text-brown">מגבלה: </span>
+                  {less}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
