@@ -220,7 +220,6 @@ export default function RootLayout({
                 longitude: 34.8281619,
               },
               priceRange: "$$",
-              servesCuisine: "קפה",
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
                 name: "פתרונות קפה לעסקים",
