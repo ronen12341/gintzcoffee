@@ -5,9 +5,9 @@ import { coffeeMachines } from "@/data/products";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/machines" },
-  title: "מכונות קפה למכירה — JURA, לליט, מליטה ועוד, עם מחירים ואחריות יבואן",
+  title: "מכונות קפה לבית ולמשרד — דלונגי, JURA, פיליפס ועוד, עם מחירים",
   description:
-    "מכונות קפה למכירה — אוטומטיות ומקצועיות מבית JURA, לליט, מליטה ועוד, עם מחירים באתר, אחריות יבואן ומשלוח עד הדלת. מחפשים מכונת קפה לעסק או למשרד בלי לקנות? ראו פתרונות קפה לעסקים.",
+    "מכונת קפה לבית או למשרד: טוחנות אוטומטיות ומכונות אספרסו ידניות של דלונגי, JURA, פיליפס, גאג'יה, מליטה ולליט. מחירים באתר ומשלוח עד הדלת.",
   keywords: [
     "מכונות קפה למכירה",
     "מכונת קפה JURA",
@@ -106,10 +106,10 @@ export default function MachinesPage() {
       >
         <div className="max-w-3xl mx-auto px-4">
           <h1 id="machines-heading" className="text-4xl md:text-5xl font-bold text-cream mb-4">
-            מכונות קפה למכירה
+            מכונות קפה לבית ולמשרד
           </h1>
           <p className="text-cream/70 text-lg leading-relaxed">
-            מכונות אוטומטיות וידניות למשרד, לעסק ולבית, במשלוח עם שליח עד הדלת.
+            מכונת קפה טוחנת אוטומטית או מכונת אספרסו ידנית, עם מחירים באתר ומשלוח עד הדלת.
           </p>
           <p className="text-cream/80 mt-3">
             מכונה למשרד בלי לקנות?{" "}
@@ -117,6 +117,16 @@ export default function MachinesPage() {
               מכונת קפה לעסקים ולמשרד
             </Link>{" "}
             — בהשאלה, בדמי אחזקה חודשיים ותשלום על הקפה.
+          </p>
+          <p className="text-cream/80 mt-3">
+            לפי סוג:{" "}
+            <Link href="/machines/automatic" className="text-gold underline hover:no-underline font-bold">
+              מכונות קפה טוחנות ואוטומטיות
+            </Link>{" "}
+            ·{" "}
+            <Link href="/machines/espresso" className="text-gold underline hover:no-underline font-bold">
+              מכונות אספרסו ידניות
+            </Link>
           </p>
           <p className="text-cream/80 mt-3">
             לפי מותג:{" "}
@@ -138,6 +148,32 @@ export default function MachinesPage() {
             כל המכונות שלנו
           </h2>
           <MachinesShop machines={coffeeMachines} />
+        </div>
+      </section>
+
+      {/* Choosing a machine for home */}
+      <section className="pt-14 bg-cream" aria-labelledby="home-heading">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="home-heading" className="text-2xl md:text-3xl font-bold text-brown mb-5">
+            איך בוחרים מכונת קפה לבית
+          </h2>
+          <div className="space-y-4 text-brown/75 leading-relaxed">
+            <p>
+              רוצים קפה בלחיצת כפתור? בחרו{" "}
+              <Link href="/machines/automatic" className="text-gold underline hover:no-underline">
+                מכונת קפה טוחנת אוטומטית
+              </Link>
+              , שטוחנת פולים טריים לכל כוס. אוהבים להכין לבד ולשלוט בטעם? בחרו{" "}
+              <Link href="/machines/espresso" className="text-gold underline hover:no-underline">
+                מכונת אספרסו ידנית
+              </Link>
+              .
+            </p>
+            <p>
+              אחר כך שאלו שתי שאלות: כמה מקום יש על השיש, והאם אתם שותים קפה עם חלב. לשותי קפה שחור
+              מספיקה מכונה פשוטה וזולה. מי ששותה קפוצ&apos;ינו כל יום ייהנה ממכונה עם הקצפת חלב אוטומטית.
+            </p>
+          </div>
         </div>
       </section>
 

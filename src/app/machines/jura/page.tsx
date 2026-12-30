@@ -42,7 +42,7 @@ export default function Page() {
       h1={title}
       intro={intro}
       machines={machines}
-      sibling={{ href: "/machines/delonghi", label: "מכונות קפה דלונגי (De'Longhi)" }}
+      siblings={[{ href: "/machines/delonghi", label: "מכונות קפה דלונגי (De'Longhi)" }, { href: "/machines/automatic", label: "מכונות קפה טוחנות ואוטומטיות" }]}
     />
   );
 }

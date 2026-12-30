@@ -10,7 +10,11 @@ export interface MachineBrandPageProps {
   /** Short factual answer; prices in it are computed from the catalogue. */
   intro: string;
   machines: Machine[];
-  sibling: { href: string; label: string };
+  /** Links to neighbouring category / brand pages. */
+  siblings: { href: string; label: string }[];
+  /** Short "which one suits you" blocks, shown under the grid. */
+  guide?: { heading: string; items: { name: string; text: string }[] };
+  faq?: { q: string; a: string }[];
 }
 
 /** Lowest catalogue price among the brand's machines whose name matches. */
@@ -30,7 +34,7 @@ export function priceRange(machines: Machine[]): { min: Machine; max: Machine } 
 
 export const nis = (n: number) => `${n.toLocaleString("en-US")} ש"ח`;
 
-export default function MachineBrandPage({ slug, h1, intro, machines, sibling }: MachineBrandPageProps) {
+export default function MachineBrandPage({ slug, h1, intro, machines, siblings, guide, faq }: MachineBrandPageProps) {
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -51,8 +55,20 @@ export default function MachineBrandPage({ slug, h1, intro, machines, sibling }:
       url: `${SITE}/machines/${m.id}`,
     })),
   };
+  const faqSchema = faq && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
   return (
     <>
+      {faqSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
       <section className="page-hero" aria-labelledby="brand-heading">
@@ -66,11 +82,43 @@ export default function MachineBrandPage({ slug, h1, intro, machines, sibling }:
           <h2 className="sr-only">כל הדגמים</h2>
           <MachinesShop machines={machines} />
           <nav aria-label="מכונות נוספות" className="pt-10 flex flex-wrap justify-center gap-x-6 gap-y-3">
-            <Link href={sibling.href} className="underline text-brown font-medium">{sibling.label}</Link>
+            {siblings.map((l) => (
+              <Link key={l.href} href={l.href} className="underline text-brown font-medium">{l.label}</Link>
+            ))}
             <Link href="/machines" className="underline text-brown font-medium">כל מכונות הקפה</Link>
           </nav>
         </div>
       </section>
+      {guide && (
+        <section className="py-12 bg-cream-dark" aria-labelledby="guide-heading">
+          <div className="max-w-3xl mx-auto px-4">
+            <h2 id="guide-heading" className="text-2xl md:text-3xl font-bold text-brown mb-6">{guide.heading}</h2>
+            <div className="space-y-5">
+              {guide.items.map((g) => (
+                <div key={g.name}>
+                  <h3 className="text-lg font-bold text-brown mb-1">{g.name}</h3>
+                  <p className="text-brown/75 leading-relaxed">{g.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {faq && (
+        <section className="py-12 bg-cream" aria-labelledby="faq-heading">
+          <div className="max-w-3xl mx-auto px-4">
+            <h2 id="faq-heading" className="text-2xl md:text-3xl font-bold text-brown mb-6">שאלות נפוצות</h2>
+            <div className="space-y-5">
+              {faq.map(({ q, a }) => (
+                <div key={q}>
+                  <h3 className="text-lg font-bold text-brown mb-1">{q}</h3>
+                  <p className="text-brown/75 leading-relaxed">{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

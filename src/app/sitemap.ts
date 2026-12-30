@@ -29,13 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/machines`,
-      lastModified: now,
+      lastModified: new Date("2026-12-30"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...["jura", "delonghi"].map((b) => ({
+    ...["jura", "delonghi", "automatic", "espresso"].map((b) => ({
       url: `${base}/machines/${b}`,
-      lastModified: new Date("2026-12-29"),
+      lastModified: new Date("2026-12-30"),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),

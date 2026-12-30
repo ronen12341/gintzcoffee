@@ -19,6 +19,29 @@ const intro =
   (lines.length ? `${lines.join(", ")}. ` : "") +
   "האחריות היא של היבואן הרשמי, ברימאג.";
 
+const evo = minPrice(machines, /Magnifica Evo/i);
+const riveliaStart = minPrice(machines, /Rivelia Start/i);
+const riveliaTouch = minPrice(machines, /Rivelia EXAM44/i);
+const dedica = minPrice(machines, /Dedica Duo/i);
+const from = (n?: number) => (n ? ` מחיר: מ-${nis(n)}.` : "");
+
+const guide = {
+  heading: "איזו מכונת קפה דלונגי מתאימה לכם?",
+  items: [
+    { name: "דלונגי מגניפיקה (Magnifica) — אוטומטית, לכל יום", text: `טוחנת פולים ומכינה אספרסו קצר או ארוך בלחיצת כפתור. בדגמי Start הבסיסיים מקציפים חלב ידנית. בדגם Evo ECAM292.81 יש קנקן חלב שאפשר לשמור במקרר.${from(start)}${evo ? ` Magnifica Evo מ-${nis(evo)}.` : ""}` },
+    { name: "דלונגי ריבליה (Rivelia) — למי שאוהב להחליף פולים", text: `אוטומטית, עם הקצפת חלב אוטומטית ברוב הדגמים. ב-Rivelia Start יש שני מכלי פולים של 250 גרם, כך שקל לעבור בין שני סוגי קפה.${from(riveliaStart)}${riveliaTouch ? ` דגמי Rivelia המלאים מ-${nis(riveliaTouch)}.` : ""}` },
+    { name: "דלונגי דדיקה (Dedica) — למטבח קטן", text: `מכונה ידנית ברוחב 14.9 ס"מ בלבד. עובדת עם קפה טחון, עם מקציף חלב ידני ואפשרות לקפה קר.${from(dedica)}` },
+    { name: "דלונגי לה ספציאליסטה (La Specialista) — למי שאוהב להכין לבד", text: `מכונה ידנית עם מטחנה מובנית: טוחנים, דוחסים ומקציפים כמו בבית קפה.${from(specialista)}` },
+  ],
+};
+
+const faq = [
+  { q: "כמה עולה מכונת קפה דלונגי?", a: `מכונת קפה דלונגי חדשה עולה בקפה גינץ מ-${nis(min.priceNumeric as number)} ועד ${nis(max.priceNumeric as number)}.${start ? ` מכונה אוטומטית שטוחנת פולים מתחילה ב-${nis(start)}.` : ""}` },
+  { q: "אילו מכונות דלונגי טוחנות פולים?", a: "Magnifica, Dinamica, Rivelia, Eletta, PrimaDonna ו-Maestosa הן אוטומטיות וטוחנות פולים לכל כוס. La Specialista היא ידנית עם מטחנה מובנית. Dedica ו-EC260 עובדות עם קפה טחון, בלי מטחנה." },
+  { q: "מה ההבדל בין מגניפיקה לריבליה?", a: "שתיהן אוטומטיות וטוחנות פולים. מגניפיקה פשוטה וזולה יותר. ריבליה חדשה יותר, ובחלק מהדגמים יש שני מכלי פולים, מסך מגע צבעוני והקצפת חלב אוטומטית." },
+  { q: "מי נותן אחריות על מכונות דלונגי?", a: "האחריות היא של היבואן הרשמי בישראל, ברימאג." },
+];
+
 const title = "מכונות קפה דלונגי (De'Longhi) — כל הדגמים והמחירים";
 
 export const metadata: Metadata = {
@@ -41,7 +64,9 @@ export default function Page() {
       h1={title}
       intro={intro}
       machines={machines}
-      sibling={{ href: "/machines/jura", label: "מכונות קפה JURA (יורה)" }}
+      siblings={[{ href: "/machines/jura", label: "מכונות קפה JURA (יורה)" }, { href: "/machines/automatic", label: "מכונות קפה טוחנות ואוטומטיות" }, { href: "/machines/espresso", label: "מכונות אספרסו ידניות" }]}
+      guide={guide}
+      faq={faq}
     />
   );
 }
