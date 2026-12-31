@@ -24,14 +24,13 @@ export const CENTER_CITIES = [
  * Approximate road distance from Tel Aviv, km. Owner's service area for events:
  * nothing beyond the Green Line, nothing from Haifa northward (incl. the
  * Northern District), nothing from Beer Sheva southward, and no city over 60 km
- * away except Jerusalem and Zichron Yaakov.
+ * away except Jerusalem and Zichron Yaakov. Elad and Beit Shemesh removed by the owner.
  */
 export const OTHER_CITIES: Record<string, number> = {
   "נתניה": 30, "כפר סבא": 25, "רעננה": 20, "הוד השרון": 22, "פתח תקווה": 12,
   "ראשון לציון": 15, "רחובות": 25, "נס ציונה": 22, "לוד": 20, "רמלה": 22,
-  "מודיעין": 35, "אשדוד": 40, "אשקלון": 60, "בית שמש": 50,
-  "ירושלים": 65, "חדרה": 50, "קיסריה": 55, "זכרון יעקב": 70,
-  "באר יעקב": 18, "אלעד": 25, "ראש העין": 20, "כפר קאסם": 22, "יבנה": 28,
+  "מודיעין": 35, "אשדוד": 40, "אשקלון": 60,   "ירושלים": 65, "חדרה": 50, "קיסריה": 55, "זכרון יעקב": 70,
+  "באר יעקב": 18, "ראש העין": 20, "כפר קאסם": 22, "יבנה": 28,
   "כפר יונה": 35, "קלנסווה": 40, "טייבה": 40, "טירה": 28, "קריית מלאכי": 45,
   "אור עקיבא": 52, "חריש": 60, "באקה אל-גרבייה": 58,   };
 
