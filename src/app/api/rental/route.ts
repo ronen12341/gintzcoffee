@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { attributionHtml, shortSource, type Attribution } from "@/lib/attribution";
 import { notifyToken } from "@/lib/payment-details";
-import { quoteRental, isKnownCity, rentalTerms, withVat, OTHER_CITIES } from "@/lib/rental";
+import { MAX_MACHINES, quoteRental, isKnownCity, rentalTerms, withVat, OTHER_CITIES } from "@/lib/rental";
 
 /**
  * Event coffee-machine rental (hidden page /hashkara).
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, message: "יש לבחור עיר מהרשימה." }, { status: 400 });
   }
   const q = quoteRental(guests, machines, v.city, pickup);
-  if (!q || guests > 5000 || machines > 20) {
+  if (!q || guests > 5000 || machines > MAX_MACHINES) {
     return NextResponse.json({ ok: false, message: "מספר האורחים או המכונות לא תקין." }, { status: 400 });
   }
 

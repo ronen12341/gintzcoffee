@@ -5,6 +5,7 @@ import {
   CENTER_CITIES,
   OTHER_CITIES,
   MACHINE_FEE,
+  MAX_MACHINES,
   COFFEE_PER_KG,
   GUESTS_PER_KG,
   rentalTerms,
@@ -100,7 +101,7 @@ export default function RentalForm() {
   useEffect(() => {
     try {
       const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
-      if (d?.v) setV((s) => ({ ...s, ...d.v, idnum: "" }));
+      if (d?.v) setV((s) => ({ ...s, ...d.v, idnum: "", machines: Number(d.v.machines) >= 1 && Number(d.v.machines) <= MAX_MACHINES ? String(Number(d.v.machines)) : "1" }));
       if (d?.pickup) setPickup(true);
     } catch {
       /* no saved draft */
@@ -315,7 +316,9 @@ export default function RentalForm() {
                     ק&quot;ג קפה לכל {GUESTS_PER_KG} אורחים, {COFFEE_PER_KG} ₪ לק&quot;ג. הקפה כשר למהדרין, פרווה, בהשגחת הרבנות חולון.
                   </p>
                   <p className={hint}>חלב לא כלול ויש להביא אותו לאירוע. קרטון מספיק לכ-6 כוסות.</p></div>
-                <div><label className={label} htmlFor="machines">מספר מכונות *</label><input className={input} id="machines" type="number" min={1} inputMode="numeric" value={v.machines} onChange={set("machines")} />
+                <div><label className={label} htmlFor="machines">מספר מכונות *</label><select className={input} id="machines" value={v.machines} onChange={set("machines")}>
+                    {Array.from({ length: MAX_MACHINES }, (_, i) => <option key={i + 1}>{i + 1}</option>)}
+                  </select>
                   <p className={hint}>מכונת X8 אוטומטית עם מקרר קטן צמוד, {f(MACHINE_FEE)} ₪ למכונה. צריך נקודת חשמל ליד המכונה.</p></div>
                 <div className="sm:col-span-2"><label className={label} htmlFor="notes">הערות</label><textarea className={input} id="notes" rows={3} placeholder="קומה, מעלית, חניה, נקודת חשמל" value={v.notes} onChange={set("notes")} /></div>
               </div>

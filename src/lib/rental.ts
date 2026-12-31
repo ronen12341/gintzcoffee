@@ -6,6 +6,7 @@
  */
 export const RENTAL_VAT = 0.18;
 export const MACHINE_FEE = 600; // X8 with a small attached fridge, per machine, per event
+export const MAX_MACHINES = 8;
 export const COFFEE_PER_KG = 100;
 export const GUESTS_PER_KG = 60; // 1 kg per 60 guests
 export const CENTER_DELIVERY_EACH_WAY = 150;
