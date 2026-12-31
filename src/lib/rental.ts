@@ -1,5 +1,5 @@
 /**
- * Event coffee-machine rental pricing (hidden page /hashkara).
+ * Event coffee-machine rental pricing (page /hashkara).
  * Shared by the client form (live total) and /api/rental (authoritative
  * re-computation before the Sumit charge — never trust the client total).
  * All base prices are in ILS before VAT.
@@ -80,6 +80,7 @@ export const rentalTerms = (pickup: boolean): string[] => [
   pickup
     ? "הכול משולם מראש, לפני האירוע: המכונה, המקרר והקפה."
     : "הכול משולם מראש, לפני האירוע: המכונה, המקרר, ההובלה והקפה.",
+  "ההזמנה סופית רק אחרי שאישרנו בטלפון שיש מכונה פנויה בתאריך האירוע. אם אין, כל הסכום ששולם מוחזר.",
   ...(pickup
     ? ["איסוף עצמי: הלקוח אוסף את המכונה מרחוב הירקון 39, בני ברק, ומחזיר אותה לשם אחרי האירוע, בתיאום מראש בטלפון 03-9600550. ההובלה וההתקנה באחריות הלקוח."]
     : []),

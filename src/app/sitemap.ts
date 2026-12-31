@@ -82,6 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
+      url: `${base}/hashkara`,
+      lastModified: new Date("2026-12-31"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${base}/business-solutions/small-office`,
       lastModified: now,
       changeFrequency: "monthly",

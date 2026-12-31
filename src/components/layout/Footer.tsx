@@ -11,6 +11,7 @@ const links = [
   { href: "/blog", label: "בלוג" },
   { href: "https://www.aspagil.com", label: "כוסות ממותגות", external: true },
   { href: "/bargains", label: "מכונות משומשות" },
+  { href: "/hashkara", label: "השכרת מכונה לאירועים" },
   { href: "/faq", label: "שאלות נפוצות" },
   { href: "/contact", label: "צור קשר" },
 ];

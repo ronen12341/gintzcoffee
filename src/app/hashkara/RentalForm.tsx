@@ -190,7 +190,7 @@ export default function RentalForm() {
   );
 
   return (
-    <div className="bg-cream min-h-screen">
+    <div className="bg-cream">
       <header className="bg-brown text-white px-4 pt-10 pb-12">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl font-extrabold mb-2">השכרת מכונת קפה לאירוע</h1>

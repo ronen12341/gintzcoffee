@@ -382,8 +382,8 @@ export default function BusinessSolutionsPage() {
               <Link href="/blog/office-coffee-budget-guide" className="text-gold-dark hover:underline">מדריך תקציב הקפה למשרד</Link>{" "}
               ואת{" "}
               <Link href="/blog/how-much-coffee-does-an-office-need" className="text-gold-dark hover:underline">כמה קפה משרד צריך</Link>
-              . לאירועים ולתקופות קצרות יש גם{" "}
-              <Link href="/business-solutions/rental" className="text-gold-dark hover:underline">השכרת מכונת קפה</Link>.
+              . לאירועים יש גם{" "}
+              <Link href="/hashkara" className="text-gold-dark hover:underline">השכרת מכונת קפה לאירוע</Link>.
             </p>
           </div>
         </div>
@@ -476,7 +476,7 @@ export default function BusinessSolutionsPage() {
               { href: "/business-solutions/clinics", title: "קפה למרפאות", desc: "מכונה קומפקטית ושקטה לחדר המתנה" },
               { href: "/business-solutions/small-office", title: "משרד קטן (עד 10)", desc: "מכונה קומפקטית עם מיכל מים פנימי" },
               { href: "/business-solutions/large-office", title: "משרד גדול (מעל 20)", desc: "מכונה בעומס גבוה, אפשר יותר מעמדה אחת" },
-              { href: "/business-solutions/rental", title: "השכרה לאירועים", desc: "מכונה אוטומטית עם מקרר חלב לתקופה קצרה" },
+              { href: "/hashkara", title: "השכרה לאירועים", desc: "מכונה אוטומטית עם מקרר חלב לתקופה קצרה" },
             ].map(({ href, title, desc }) => (
               <Link
                 key={href}

@@ -106,7 +106,7 @@ export default function AboutPage() {
             <li><Link href="/beans" className="text-gold-dark hover:underline">פולי קפה טריים</Link> — קלויים אצלנו, במשלוח עד הבית ולעסקים</li>
             <li><Link href="/machines" className="text-gold-dark hover:underline">מכונות קפה חדשות</Link> — JURA, Lelit ועוד</li>
             <li><Link href="/bargains" className="text-gold-dark hover:underline">מכונות קפה משומשות</Link> — אחרי בדיקה טכנית מלאה</li>
-            <li><Link href="/business-solutions/rental" className="text-gold-dark hover:underline">השכרת מכונת קפה</Link> — לאירועים ולתקופות קצרות</li>
+            <li><Link href="/hashkara" className="text-gold-dark hover:underline">השכרת מכונת קפה לאירועים</Link> — מחיר והזמנה אונליין</li>
           </ul>
         </div>
       </section>
