@@ -7,6 +7,20 @@ import MachineGallery from "@/components/MachineGallery";
 import TrackViewContent from "@/components/TrackViewContent";
 import { coffeeBeans, allCoffeeBeans } from "@/data/products";
 
+// Search wording for the detail page only. The product name stays untouched, so
+// cart, orders and Merchant Center keep the same names.
+const BEAN_SEO: Record<string, { title: string; h1: string; intro: string; question: string; answer: string }> = {
+  ethiopia: {
+    title: "קפה אתיופי – פולי קפה טריים מאתיופיה (סידמו)",
+    h1: "קפה אתיופי – פולי קפה מאתיופיה",
+    intro:
+      "פולי קפה אתיופי ממוצא יחיד, מאזור סידמו, בקלייה בינונית מבית הקלייה שלנו. כוס ארומטית ופרחונית עם חמיצות פירותית בהירה וסיומת נקייה. 140 ש\"ח לק\"ג או 45 ש\"ח ל-250 גרם, במשלוח לכל הארץ.",
+    question: "מה הטעם של קפה אתיופי ולמה הוא מתאים?",
+    answer:
+      "קפה אתיופי מאזור סידמו הוא פרחוני ופירותי, עם נגיעות של פרי יער והדרים, חמיצות עדינה וגוף קליל. הוא מתאים במיוחד לקפה פילטר ולכוס בוקר קלילה. מי שמעדיף אספרסו חזק עם גוף כבד ייהנה יותר מתערובת House Blend.",
+  },
+};
+
 interface PageProps {
   params: Promise<{ id: string }>;
 }
@@ -19,13 +33,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const bean = coffeeBeans.find((b) => b.id === id);
   if (!bean) return { title: "פול קפה לא נמצא" };
+  const seo = BEAN_SEO[bean.id];
+  const metaDescription = (seo?.intro ?? bean.description).slice(0, seo ? 220 : 160);
   return {
-    title: `${bean.name} — פולי קפה טריים לעסק`,
-    description: bean.description.slice(0, 160),
+    title: seo?.title ?? `${bean.name} — פולי קפה טריים לעסק`,
+    description: metaDescription,
     alternates: { canonical: `/beans/${bean.id}` },
     openGraph: {
-      title: bean.name,
-      description: bean.description.slice(0, 160),
+      title: seo?.title ?? bean.name,
+      description: metaDescription,
       url: `https://www.gintz.co.il/beans/${bean.id}`,
       images: bean.image ? [bean.image] : [{ url: "/logo.png", width: 1079, height: 1080, alt: "קפה גינץ" }],
    type: "website", siteName: "קפה גינץ", locale: "he_IL",
@@ -48,6 +64,8 @@ export default async function BeanDetailPage({ params }: PageProps) {
     if (allCoffeeBeans.some((x) => x.id.toLowerCase() === key)) permanentRedirect("/beans");
     notFound();
   }
+
+  const seo = BEAN_SEO[bean.id];
 
   // Combine main image with extras for the gallery
   const galleryImages = [
@@ -137,6 +155,20 @@ export default async function BeanDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
+      {seo && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                { "@type": "Question", name: seo.question, acceptedAnswer: { "@type": "Answer", text: seo.answer } },
+              ],
+            }),
+          }}
+        />
+      )}
       {/* Breadcrumb / back link */}
       <div className="bg-cream-dark border-b border-cream py-3">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -171,7 +203,7 @@ export default async function BeanDetailPage({ params }: PageProps) {
               </div>
 
               <h1 className="text-3xl sm:text-4xl font-bold text-brown mb-3 leading-tight">
-                {bean.name}
+                {seo?.h1 ?? bean.name}
               </h1>
 
               {/* Purchase: weight + grind. Rendered unconditionally, same as
@@ -194,7 +226,7 @@ export default async function BeanDetailPage({ params }: PageProps) {
 
               {/* Short description */}
               <p className="text-brown/75 text-base leading-relaxed mb-5">
-                {bean.description}
+                {seo?.intro ?? bean.description}
               </p>
 
               {/* Feature highlights */}
@@ -252,6 +284,12 @@ export default async function BeanDetailPage({ params }: PageProps) {
                 {paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
+                {seo && (
+                  <>
+                    <h3 className="text-lg font-bold text-brown">{seo.question}</h3>
+                    <p>{seo.answer}</p>
+                  </>
+                )}
               </div>
             </div>
           )}
