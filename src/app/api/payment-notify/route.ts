@@ -44,7 +44,7 @@ async function handle(req: NextRequest) {
   if (!apiKey || !resendKey) {
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 500 });
   }
-  if (!/^ORD-\d{8}-\d{3,6}$/.test(orderId) || !tokenMatches(orderId, token, apiKey)) {
+  if (!/^(?:ORD|RNT)-\d{8}-\d{3,6}$/.test(orderId) || !tokenMatches(orderId, token, apiKey)) {
     return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
   }
 

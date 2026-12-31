@@ -6,7 +6,7 @@ import {
   OTHER_CITIES,
   MACHINE_FEE,
   COFFEE_PER_KG,
-  PER_100KM_EACH_WAY,
+  CUPS_PER_KG,
   CENTER_DELIVERY_EACH_WAY,
   RENTAL_TERMS,
   quoteRental,
@@ -17,6 +17,8 @@ const f = (n: number) => n.toLocaleString("he-IL", { maximumFractionDigits: 2 })
 const input =
   "w-full min-h-[44px] rounded-lg border border-[#CBB99C] bg-white px-3 py-2 text-base text-brown-dark focus:outline-none focus:ring-2 focus:ring-gold";
 const label = "block text-[15px] font-medium mb-1 text-brown-dark";
+
+const hint = "text-sm text-[#6b5540] mt-1";
 
 export default function RentalForm() {
   const [v, setV] = useState({
@@ -141,25 +143,16 @@ export default function RentalForm() {
       </header>
       <main className="max-w-3xl mx-auto px-4 pb-16">
         <section className="bg-white rounded-2xl p-6 -mt-6 mb-8 shadow-sm">
-          <h2 className="text-2xl font-bold text-brown mb-3">מחירים</h2>
-          <ul>
-            {row("מכונת X8 אוטומטית מפולים, עם מקרר קטן צמוד, לאירוע", `${f(MACHINE_FEE)} ₪ למכונה`)}
-            {row("הובלה, התקנה ואיסוף בסוף האירוע, באזור המרכז", `${CENTER_DELIVERY_EACH_WAY * 2} ₪ (${CENTER_DELIVERY_EACH_WAY} ₪ לכל כיוון)`)}
-            {row("הובלה מחוץ לאזור המרכז, לפי המרחק מתל אביב", `${PER_100KM_EACH_WAY} ₪ לכל 100 ק"מ, לכל כיוון`)}
-            {row("קפה", `${COFFEE_PER_KG} ₪ לק"ג`)}
-          </ul>
-          <p className="text-sm text-[#6b5540] mt-3">
-            כל המחירים בש&quot;ח ולא כוללים מע&quot;מ. המע&quot;מ מתווסף בסכום לתשלום. הקפה כשר למהדרין, פרווה, בהשגחת הרבנות חולון.
+          <h2 className="text-2xl font-bold text-brown mb-3">איך זה עובד</h2>
+          <p className="mb-3">
+            אנחנו מביאים לאירוע מכונת קפה אוטומטית עם מקרר קטן לחלב ופולים טריים מבית הקלייה שלנו,
+            מתקינים אותה במקום ואוספים בסוף האירוע.
           </p>
-        </section>
-
-        <section className="bg-white rounded-2xl p-6 mb-8 shadow-sm">
-          <h2 className="text-2xl font-bold text-brown mb-3">תנאי ההשכרה</h2>
-          <ol className="list-decimal ps-5 space-y-2">
-            {RENTAL_TERMS.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ol>
+          <p className="mb-3">
+            המחיר מתחיל ב-{f(MACHINE_FEE + CENTER_DELIVERY_EACH_WAY * 2 + COFFEE_PER_KG)} ₪ לפני מע&quot;מ, ותלוי בעיר,
+            במספר האורחים ובמספר המכונות.
+          </p>
+          <p>ממלאים את הטופס, רואים את המחיר המדויק, חותמים ומשלמים.</p>
         </section>
 
         <section className="bg-white rounded-2xl p-6 shadow-sm">
@@ -196,10 +189,23 @@ export default function RentalForm() {
                     <optgroup label="אזור המרכז">{CENTER_CITIES.map((c) => <option key={c}>{c}</option>)}</optgroup>
                     <optgroup label="ערים אחרות">{Object.keys(OTHER_CITIES).map((c) => <option key={c}>{c}</option>)}</optgroup>
                   </select>
+                  <p className={hint}>
+                    {!v.city || !q
+                      ? "בחרו עיר ותראו את מחיר ההובלה."
+                      : `הובלה, התקנה ואיסוף: ${f(q.delivery)} ₪ (${f(q.delivery / 2)} ₪ לכל כיוון)${km ? `, כ-${km} ק"מ מתל אביב` : ""}.`}
+                  </p>
                 </div>
                 <div className="sm:col-span-2"><label className={label} htmlFor="address">כתובת מלאה של האירוע *</label><input className={input} id="address" placeholder="רחוב, מספר, שם המקום" value={v.address} onChange={set("address")} /></div>
-                <div><label className={label} htmlFor="guests">מספר אורחים *</label><input className={input} id="guests" type="number" min={1} inputMode="numeric" value={v.guests} onChange={set("guests")} /></div>
-                <div><label className={label} htmlFor="machines">מספר מכונות (כל מכונה עם מקרר קטן צמוד) *</label><input className={input} id="machines" type="number" min={1} inputMode="numeric" value={v.machines} onChange={set("machines")} /></div>
+                <div><label className={label} htmlFor="guests">מספר אורחים *</label><input className={input} id="guests" type="number" min={1} inputMode="numeric" value={v.guests} onChange={set("guests")} />
+                  <p className={hint}>
+                    {guests > 0
+                      ? `${Math.ceil(guests / CUPS_PER_KG)} ק"ג קפה, ${f(Math.ceil(guests / CUPS_PER_KG) * COFFEE_PER_KG)} ₪. `
+                      : ""}
+                    כוס אחת לאורח, {CUPS_PER_KG} כוסות לק&quot;ג, {COFFEE_PER_KG} ₪ לק&quot;ג. הקפה כשר למהדרין, פרווה, בהשגחת הרבנות חולון.
+                  </p>
+                  <p className={hint}>חלב לא כלול ויש להביא אותו לאירוע. קרטון מספיק לכ-6 כוסות.</p></div>
+                <div><label className={label} htmlFor="machines">מספר מכונות *</label><input className={input} id="machines" type="number" min={1} inputMode="numeric" value={v.machines} onChange={set("machines")} />
+                  <p className={hint}>מכונת X8 אוטומטית עם מקרר קטן צמוד, {f(MACHINE_FEE)} ₪ למכונה. צריך נקודת חשמל ליד המכונה.</p></div>
                 <div className="sm:col-span-2"><label className={label} htmlFor="notes">הערות</label><textarea className={input} id="notes" rows={3} placeholder="קומה, מעלית, חניה, נקודת חשמל" value={v.notes} onChange={set("notes")} /></div>
               </div>
             </fieldset>
@@ -209,7 +215,7 @@ export default function RentalForm() {
               <ul>
                 {row(`מכונת X8 עם מקרר קטן צמוד × ${machines}`, `${f(MACHINE_FEE * machines)} ₪`)}
                 {row("הובלה, התקנה ואיסוף", v.city && q ? `${f(q.delivery)} ₪${km ? ` (כ-${km} ק"מ מתל אביב)` : ""}` : "בחרו עיר")}
-                {row(`קפה: ${guests ? Math.ceil(guests / 70) : 0} ק"ג (${f(guests)} אורחים)`, `${f((guests ? Math.ceil(guests / 70) : 0) * COFFEE_PER_KG)} ₪`)}
+                {row(`קפה: ${guests ? Math.ceil(guests / CUPS_PER_KG) : 0} ק"ג (${f(guests)} אורחים)`, `${f((guests ? Math.ceil(guests / CUPS_PER_KG) : 0) * COFFEE_PER_KG)} ₪`)}
                 {q && guests > 0 && (
                   <>
                     {row('סה"כ לפני מע"מ', `${f(q.net)} ₪`)}
@@ -218,11 +224,16 @@ export default function RentalForm() {
                   </>
                 )}
               </ul>
-              <p className="text-sm text-[#6b5540] mt-2">המחיר מחושב לבד לפי מספר האורחים, מספר המכונות והעיר.</p>
+              <p className="text-sm text-[#6b5540] mt-2">כל המחירים בטופס לפני מע&quot;מ. המע&quot;מ מתווסף בסיכום.</p>
             </fieldset>
 
             <fieldset className="mt-6">
-              <legend className="font-bold text-lg text-brown mb-3">חתימה על ההסכם</legend>
+              <legend className="font-bold text-lg text-brown mb-3">תנאי ההשכרה וחתימה</legend>
+              <ol className="list-decimal ps-5 space-y-2 mb-4">
+                {RENTAL_TERMS.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ol>
               <label className="flex gap-3 items-start">
                 <input type="checkbox" className="w-5 h-5 mt-1 flex-none" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
                 <span>קראתי את תנאי ההשכרה ואת סעיף האחריות לנזק, ואני מסכים להם.</span>
