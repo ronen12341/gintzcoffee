@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-/** Apple Pay on iPhone, Google Pay on Android, both on a computer. */
-export function WalletPromo() {
+/**
+ * Apple Pay on iPhone, Google Pay on Android, both on a computer.
+ * Tapping a logo does what the "pay now" button does: it opens Sumit's secure
+ * page, where the real wallet button is.
+ */
+export function WalletPromo({ onPay, disabled }: { onPay: () => void; disabled?: boolean }) {
   const [wallet, setWallet] = useState<"apple" | "google" | "both">("both");
   useEffect(() => {
     const ua = navigator.userAgent;
@@ -12,8 +16,24 @@ export function WalletPromo() {
   return (
     <>
       <span className="flex flex-wrap gap-3 my-3">
-        {wallet !== "google" && <img src="/pay/apple-pay.svg" alt="Apple Pay" className="h-14 w-auto" />}
-        {wallet !== "apple" && <img src="/pay/google-pay.svg" alt="Google Pay" className="h-14 w-auto" />}
+        {([["apple", "Apple Pay"], ["google", "Google Pay"]] as const)
+          .filter(([id]) => wallet === "both" || wallet === id)
+          .map(([id, name]) => (
+            <button
+              key={id}
+              type="button"
+              disabled={disabled}
+              aria-label={`תשלום ב-${name}`}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onPay();
+              }}
+              className="rounded-lg shadow-md active:scale-95 transition-transform disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <img src={`/pay/${id}-pay.svg`} alt="" className="h-14 w-auto" />
+            </button>
+          ))}
       </span>
       <span className="block font-bold text-brown mb-1">הכי מהיר: משלמים בלחיצה, בלי להקליד מספר כרטיס.</span>
     </>

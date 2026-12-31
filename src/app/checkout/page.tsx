@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
@@ -32,6 +33,8 @@ const TAX_ID_REQUIRED_THRESHOLD = 5000;
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, totalPrice, hasUnpricedItems, clear } = useCart();
+  const formRef = useRef<HTMLFormElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [termsAgreed, setTermsAgreed] = useState(false);
@@ -283,6 +286,13 @@ export default function CheckoutPage() {
     }
   };
 
+  // Wallet logo tapped: same submit as "pay now", with card selected.
+  const payWithWallet = () => {
+    flushSync(() => setPayChoice("card"));
+    formRef.current?.requestSubmit();
+    setTimeout(() => errorRef.current?.scrollIntoView({ block: "center", behavior: "smooth" }), 80);
+  };
+
   return (
     <section className="py-12 bg-cream min-h-[60vh]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -294,6 +304,7 @@ export default function CheckoutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Form */}
           <form
+            ref={formRef}
             onSubmit={handleSubmit}
             className="lg:col-span-2 bg-white rounded-2xl shadow-md p-6 sm:p-8 space-y-4"
             noValidate
@@ -512,7 +523,7 @@ export default function CheckoutPage() {
                   <input type="radio" name="payChoice" className="mt-1" checked={payChoice === "card"} onChange={() => setPayChoice("card")} />
                   <span>
                     <span className="block font-semibold text-brown">💳 תשלום מאובטח בכרטיס אשראי או בביט עכשיו</span>
-                    <WalletPromo />
+                    <WalletPromo disabled={submitting} onPay={payWithWallet} />
                     <span className="block text-sm text-brown/65">חיוב מיידי בדף מאובטח. תקבלו חשבונית מס במייל.</span>
                   </span>
                 </label>
@@ -586,7 +597,7 @@ export default function CheckoutPage() {
             </label>
 
             {error && (
-              <div className="bg-red-50 border border-red-200 text-red-800 rounded-lg p-3 text-sm">
+              <div ref={errorRef} role="alert" className="bg-red-50 border border-red-200 text-red-800 rounded-lg p-3 text-sm">
                 {error}
               </div>
             )}

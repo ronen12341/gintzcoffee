@@ -42,6 +42,7 @@ export default function RentalForm() {
   const [signed, setSigned] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const payMsg = useRef<HTMLParagraphElement>(null);
   const pad = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
 
@@ -152,7 +153,7 @@ export default function RentalForm() {
 
   // Same as the regular checkout: the server works out the amount from the
   // order itself, and returns the card page or confirms the bank transfer.
-  async function pay() {
+  async function pay(choice: "card" | "bank" = payChoice) {
     if (busy || !q) return;
     setMsg("");
     if (!termsAgreed) return setMsg("יש לאשר את התקנון כדי להמשיך.");
@@ -163,7 +164,7 @@ export default function RentalForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...v, guests, machines, pickup, agree, signature,
-          paymentMethod: payChoice, attribution: getAttribution(),
+          paymentMethod: choice, attribution: getAttribution(),
         }),
       });
       const data = await res.json();
@@ -224,7 +225,7 @@ export default function RentalForm() {
                   <input type="radio" name="payChoice" className="mt-1" checked={payChoice === id} onChange={() => setPayChoice(id)} />
                   <span>
                     <span className="block font-semibold text-brown">{title}</span>
-                    {id === "card" && <WalletPromo />}
+                    {id === "card" && <WalletPromo disabled={busy} onPay={() => { setPayChoice("card"); pay("card"); setTimeout(() => payMsg.current?.scrollIntoView({ block: "center", behavior: "smooth" }), 80); }} />}
                     <span className="block text-sm text-brown/65">{sub}</span>
                   </span>
                 </label>
@@ -241,8 +242,8 @@ export default function RentalForm() {
                 (כולל מדיניות משלוח, ביטול עסקה ופרטיות) *
               </span>
             </label>
-            {msg && <p role="alert" className="mt-3 font-medium text-[#b4462b]">{msg}</p>}
-            <button type="button" onClick={pay} disabled={busy} className="btn btn-primary btn-block btn-lg mt-4 disabled:opacity-60">
+            {msg && <p ref={payMsg} role="alert" className="mt-3 font-medium text-[#b4462b]">{msg}</p>}
+            <button type="button" onClick={() => pay()} disabled={busy} className="btn btn-primary btn-block btn-lg mt-4 disabled:opacity-60">
               {busy ? "שולח..." : payChoice === "bank" ? `שלחו הזמנה והעברה בנקאית ${f(q.total)} ש"ח ←` : `שלם עכשיו ${f(q.total)} ש"ח ←`}
             </button>
             <button type="button" onClick={() => { setMsg(""); setStep("form"); }} disabled={busy} className="block mx-auto mt-2 min-h-[44px] px-3 underline text-brown">
