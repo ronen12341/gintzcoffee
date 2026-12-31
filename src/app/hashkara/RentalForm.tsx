@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  CENTER_CITIES,
-  OTHER_CITIES,
+  isKnownCity,
   GUEST_OPTIONS,
   MACHINE_FEE,
   MAX_MACHINES,
@@ -14,6 +13,8 @@ import {
 } from "@/lib/rental";
 import { getAttribution } from "@/lib/attribution";
 import { trackBeginCheckout, trackOrderPlaced } from "@/lib/gtag";
+
+import CityField from "./CityField";
 
 const DRAFT_KEY = "gintz-rental-draft";
 
@@ -102,7 +103,7 @@ export default function RentalForm() {
   useEffect(() => {
     try {
       const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
-      if (d?.v) setV((s) => ({ ...s, ...d.v, idnum: "", guests: GUEST_OPTIONS.includes(Number(d.v.guests)) ? String(Number(d.v.guests)) : "", machines: Number(d.v.machines) >= 1 && Number(d.v.machines) <= MAX_MACHINES ? String(Number(d.v.machines)) : "1" }));
+      if (d?.v) setV((s) => ({ ...s, ...d.v, idnum: "", city: isKnownCity(d.v.city) ? d.v.city : "", guests: GUEST_OPTIONS.includes(Number(d.v.guests)) ? String(Number(d.v.guests)) : "", machines: Number(d.v.machines) >= 1 && Number(d.v.machines) <= MAX_MACHINES ? String(Number(d.v.machines)) : "1" }));
       if (d?.pickup) setPickup(true);
     } catch {
       /* no saved draft */
@@ -296,11 +297,7 @@ export default function RentalForm() {
                 </div>
                 {!pickup && <div className="sm:col-span-2">
                   <label className={label} htmlFor="city">עיר האירוע *</label>
-                  <select className={input} id="city" value={v.city} onChange={set("city")}>
-                    <option value="">בחרו עיר</option>
-                    <optgroup label="אזור המרכז">{CENTER_CITIES.map((c) => <option key={c}>{c}</option>)}</optgroup>
-                    <optgroup label="ערים אחרות">{Object.keys(OTHER_CITIES).map((c) => <option key={c}>{c}</option>)}</optgroup>
-                  </select>
+                  <CityField className={input} value={v.city} onChange={(city) => setV((s) => ({ ...s, city }))} />
                   <p className={hint}>
                     {!v.city || !q
                       ? "בחרו עיר ותראו את מחיר ההובלה."

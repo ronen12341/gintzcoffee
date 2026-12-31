@@ -15,29 +15,31 @@ export const PER_100KM_EACH_WAY = 250;
 export const DAMAGE_VALUE = 12000;
 
 export const CENTER_CITIES = [
-  "תל אביב-יפו",
-  "רמת גן",
-  "גבעתיים",
-  "בני ברק",
-  "חולון",
-  "בת ים",
-  "רמת השרון",
-  "הרצליה",
+  "תל אביב-יפו", "רמת גן", "גבעתיים", "בני ברק", "חולון", "בת ים",
+  "רמת השרון", "הרצליה", "קריית אונו", "אור יהודה", "גבעת שמואל",
+  "גני תקווה", "יהוד-מונוסון",
 ];
 
-/** Approximate road distance from Tel Aviv, km. */
+/**
+ * Approximate road distance from Tel Aviv, km. Owner's service area for events:
+ * nothing beyond the Green Line, nothing from Haifa northward (incl. the
+ * Northern District) and nothing from Beer Sheva southward.
+ */
 export const OTHER_CITIES: Record<string, number> = {
   "נתניה": 30, "כפר סבא": 25, "רעננה": 20, "הוד השרון": 22, "פתח תקווה": 12,
   "ראשון לציון": 15, "רחובות": 25, "נס ציונה": 22, "לוד": 20, "רמלה": 22,
   "מודיעין": 35, "אשדוד": 40, "אשקלון": 60, "קריית גת": 75, "בית שמש": 50,
-  "ירושלים": 65, "חדרה": 50, "קיסריה": 55, "זכרון יעקב": 70, "חיפה": 95,
-  "קריית אתא": 105, "קריית מוצקין": 105, "עכו": 115, "נהריה": 125, "עפולה": 95,
-  "נצרת": 105, "כרמיאל": 125, "טבריה": 130, "צפת": 160, "קריית שמונה": 190,
-  "באר שבע": 110, "דימונה": 145, "ערד": 150, "מצפה רמון": 190, "אילת": 350,
+  "ירושלים": 65, "חדרה": 50, "קיסריה": 55, "זכרון יעקב": 70,
+  "באר יעקב": 18, "אלעד": 25, "ראש העין": 20, "כפר קאסם": 22, "יבנה": 28,
+  "כפר יונה": 35, "קלנסווה": 40, "טייבה": 40, "טירה": 28, "קריית מלאכי": 45,
+  "אור עקיבא": 52, "חריש": 60, "באקה אל-גרבייה": 58, "כפר קרע": 65,
+  "אום אל-פחם": 72, "שדרות": 78, "נתיבות": 90, "רהט": 95, "אופקים": 105,
 };
 
+export const ALL_CITIES = [...CENTER_CITIES, ...Object.keys(OTHER_CITIES)].sort((a, b) => a.localeCompare(b, "he"));
+
 export function isKnownCity(city: string): boolean {
-  return CENTER_CITIES.includes(city) || city in OTHER_CITIES;
+  return CENTER_CITIES.includes(city) || Object.prototype.hasOwnProperty.call(OTHER_CITIES, city);
 }
 
 export function deliveryFee(city: string): number | undefined {
