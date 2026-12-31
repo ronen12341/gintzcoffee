@@ -191,7 +191,7 @@ export default function RentalForm() {
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl font-extrabold mb-2">השכרת מכונת קפה לאירוע</h1>
           <p className="text-lg text-[#F0E2C8]">
-            מכונת קפה אוטומטית מפולים לאירוע שלכם: אספרסו, קפוצ&apos;ינו ועוד, בלחיצת כפתור.
+            מכונה אוטומטית, מקרר לחלב ופולים טריים. אנחנו מביאים ואוספים, או שאתם אוספים לבד.
           </p>
         </div>
       </header>
@@ -254,16 +254,7 @@ export default function RentalForm() {
         )}
 
         <div className={step === "pay" ? "hidden" : ""}>
-        <section className="bg-white rounded-2xl p-6 -mt-6 mb-8 shadow-sm">
-          <h2 className="text-2xl font-bold text-brown mb-3">איך זה עובד</h2>
-          <p className="mb-3">
-            אנחנו מביאים לאירוע מכונת קפה אוטומטית עם מקרר קטן לחלב ופולים טריים מבית הקלייה שלנו,
-            מתקינים אותה במקום ואוספים בסוף האירוע. אפשר גם לאסוף ולהחזיר לבד, בלי דמי הובלה.
-          </p>
-          <p>ממלאים את הטופס, רואים את המחיר המדויק, חותמים ומשלמים.</p>
-        </section>
-
-        <section className="bg-white rounded-2xl p-6 shadow-sm">
+        <section className="bg-white rounded-2xl p-6 -mt-6 shadow-sm">
           <h2 className="text-2xl font-bold text-brown mb-3">טופס הזמנה</h2>
           <form onSubmit={submit} noValidate>
             <fieldset className="mt-4">
