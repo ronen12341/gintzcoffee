@@ -59,8 +59,8 @@ export interface RentalQuote {
   total: number;
 }
 
-export function quoteRental(guests: number, machines: number, city: string): RentalQuote | undefined {
-  const d = deliveryFee(city);
+export function quoteRental(guests: number, machines: number, city: string, pickup = false): RentalQuote | undefined {
+  const d = pickup ? 0 : deliveryFee(city);
   if (d === undefined || !Number.isInteger(guests) || guests < 1 || !Number.isInteger(machines) || machines < 1) {
     return undefined;
   }
@@ -72,10 +72,16 @@ export function quoteRental(guests: number, machines: number, city: string): Ren
   return { machines, kg, machineFee, delivery: d, coffeeFee, net, vat: Math.round((total - net) * 100) / 100, total: Math.round(total * 100) / 100 };
 }
 
-export const RENTAL_TERMS = [
-  "הכול משולם מראש, לפני האירוע: המכונה, המקרר, ההובלה והקפה.",
+/** The terms the customer signs; they differ when the customer picks the machine up himself. */
+export const rentalTerms = (pickup: boolean): string[] => [
+  pickup
+    ? "הכול משולם מראש, לפני האירוע: המכונה, המקרר והקפה."
+    : "הכול משולם מראש, לפני האירוע: המכונה, המקרר, ההובלה והקפה.",
+  ...(pickup
+    ? ["איסוף עצמי: הלקוח אוסף את המכונה מרחוב הירקון 39, בני ברק, ומחזיר אותה לשם אחרי האירוע, בתיאום מראש בטלפון 03-9600550. ההובלה וההתקנה באחריות הלקוח."]
+    : []),
   `כמות הקפה: 1 ק"ג קפה לכל ${GUESTS_PER_KG} אורחים, ומעגלים למעלה לק"ג שלם. למשל, 400 אורחים הם ${Math.ceil(400 / GUESTS_PER_KG)} ק"ג.`,
   "חלב לא כלול. יש להביא חלב לאירוע. קרטון חלב מספיק לכ-6 כוסות קפה.",
   "יש להכין נקודת חשמל ליד מקום המכונה.",
-  `אחריות לנזק: המכונה באחריות הלקוח מרגע ההתקנה ועד האיסוף. אם המכונה נשרפת, מתקלקלת או נופלת, הלקוח משלם את שווי הציוד: ${DAMAGE_VALUE.toLocaleString("he-IL")} ₪ לכל מכונת X8 עם המקרר הקטן הצמוד לה.`,
+  `אחריות לנזק: המכונה באחריות הלקוח ${pickup ? "מרגע האיסוף ועד ההחזרה, כולל בהובלה" : "מרגע ההתקנה ועד האיסוף"}. אם המכונה נשרפת, מתקלקלת או נופלת, הלקוח משלם את שווי הציוד: ${DAMAGE_VALUE.toLocaleString("he-IL")} ₪ לכל מכונת X8 עם המקרר הקטן הצמוד לה.`,
 ];

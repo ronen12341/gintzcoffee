@@ -16,6 +16,7 @@ export default function OrderSuccessPage({
 }) {
   const paid = searchParams.paid === "1";
   const bank = searchParams.bank === "1";
+  const rental = (searchParams.oid || "").startsWith("RNT-");
   const amount = Number(searchParams.amount);
   const hasAmount = Number.isFinite(amount) && amount > 0;
   // Only a Sumit-confirmed payment (paid=1) is an actual conversion — a
@@ -58,7 +59,7 @@ export default function OrderSuccessPage({
         />
         <h1 className="text-4xl font-bold text-brown mb-3">תודה רבה!</h1>
         <p className="text-xl text-brown/75 mb-8">
-          {paid ? "התשלום התקבל וההזמנה שלך אושרה" : bank ? "ההזמנה התקבלה. לא נתחיל בייצור או במשלוח לפני קבלת התשלום." : "ההזמנה שלך התקבלה בהצלחה"}
+          {paid ? "התשלום התקבל וההזמנה שלך אושרה" : bank && rental ? "ההזמנה התקבלה. היא תטופל לאחר קליטת ההעברה." : bank ? "ההזמנה התקבלה. לא נתחיל בייצור או במשלוח לפני קבלת התשלום." : "ההזמנה שלך התקבלה בהצלחה"}
         </p>
 
         {bank && hasAmount && (
@@ -123,9 +124,9 @@ export default function OrderSuccessPage({
                   3
                 </span>
                 <div>
-                  <p className="font-semibold text-brown">משלוח או איסוף</p>
+                  <p className="font-semibold text-brown">{rental ? "תיאום לפני האירוע" : "משלוח או איסוף"}</p>
                   <p className="text-sm text-brown/65">
-                    משלוח עד הדלת עד 7 ימי עסקים, או תיאום טלפוני לאיסוף עצמי.
+                    {rental ? "נתאם איתכם בטלפון את ההובלה או האיסוף." : "משלוח עד הדלת עד 7 ימי עסקים, או תיאום טלפוני לאיסוף עצמי."}
                   </p>
                 </div>
               </li>

@@ -7,10 +7,13 @@ import {
   MACHINE_FEE,
   COFFEE_PER_KG,
   GUESTS_PER_KG,
-  CENTER_DELIVERY_EACH_WAY,
-  RENTAL_TERMS,
+  rentalTerms,
   quoteRental,
 } from "@/lib/rental";
+import { getAttribution } from "@/lib/attribution";
+import { trackBeginCheckout, trackOrderPlaced } from "@/lib/gtag";
+
+const DRAFT_KEY = "gintz-rental-draft";
 
 const f = (n: number) => n.toLocaleString("he-IL", { maximumFractionDigits: 2 });
 
@@ -26,6 +29,11 @@ export default function RentalForm() {
     date: "", type: "בר / בת מצווה", from: "", to: "", city: "", address: "",
     guests: "", machines: "1", notes: "",
   });
+  const [pickup, setPickup] = useState(false);
+  const [step, setStep] = useState<"form" | "pay">("form");
+  const [payChoice, setPayChoice] = useState<"card" | "bank">("card");
+  const [termsAgreed, setTermsAgreed] = useState(false);
+  const [signature, setSignature] = useState("");
   const [agree, setAgree] = useState(false);
   const [signed, setSigned] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -86,12 +94,36 @@ export default function RentalForm() {
     };
   }, []);
 
+  // Keep the details for this tab, like the cart does, so coming back from the
+  // card page doesn't mean retyping. The ID number is never stored.
+  const loaded = useRef(false);
+  useEffect(() => {
+    try {
+      const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
+      if (d?.v) setV((s) => ({ ...s, ...d.v, idnum: "" }));
+      if (d?.pickup) setPickup(true);
+    } catch {
+      /* no saved draft */
+    }
+  }, []);
+  useEffect(() => {
+    if (!loaded.current) {
+      loaded.current = true;
+      return;
+    }
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ v: { ...v, idnum: "" }, pickup }));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [v, pickup]);
+
   const guests = parseInt(v.guests) || 0;
   const machines = Math.max(1, parseInt(v.machines) || 1);
-  const q = v.city ? quoteRental(Math.max(1, guests), machines, v.city) : undefined;
-  const km = OTHER_CITIES[v.city];
+  const q = pickup || v.city ? quoteRental(Math.max(1, guests), machines, v.city, pickup) : undefined;
+  const km = pickup ? undefined : OTHER_CITIES[v.city];
 
-  async function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
     setMsg("");
     const required: Array<[keyof typeof v, string]> = [
@@ -99,22 +131,44 @@ export default function RentalForm() {
       ["date", "תאריך האירוע"], ["from", "שעת התחלה"], ["to", "שעת סיום"],
       ["city", "עיר האירוע"], ["address", "כתובת האירוע"], ["guests", "מספר אורחים"],
     ];
-    const missing = required.filter(([k]) => !String(v[k]).trim()).map(([, l]) => l);
+    const missing = required.filter(([k]) => !(pickup && k === "city") && !String(v[k]).trim()).map(([, l]) => l);
     if (missing.length) return setMsg(`חסרים פרטים: ${missing.join(", ")}`);
     if (guests < 1) return setMsg("מספר האורחים צריך להיות לפחות 1.");
     if (!agree) return setMsg("יש לאשר את תנאי ההשכרה.");
     if (!signed) return setMsg("צריך לחתום לפני המעבר לתשלום.");
+    if (!/^0\d{8,9}$/.test(v.phone.replace(/\D/g, "").replace(/^972/, "0"))) return setMsg("מספר הטלפון לא תקין.");
+    setSignature(pad.current!.toDataURL("image/png"));
+    if (q) trackBeginCheckout(trackItems(q.total));
+    setStep("pay");
+    window.scrollTo({ top: 0 });
+  }
+
+  const trackItems = (total: number) => [
+    { id: "event-rental", name: "השכרת מכונת קפה לאירוע", category: "rental", priceNumeric: total, qty: 1 },
+  ];
+
+  // Same as the regular checkout: the server works out the amount from the
+  // order itself, and returns the card page or confirms the bank transfer.
+  async function pay() {
+    if (busy || !q) return;
+    setMsg("");
+    if (!termsAgreed) return setMsg("יש לאשר את התקנון כדי להמשיך.");
     setBusy(true);
     try {
-      const signature = pad.current!.toDataURL("image/png");
       const res = await fetch("/api/rental", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, guests, machines, agree, signature, origin: window.location.origin }),
+        body: JSON.stringify({
+          ...v, guests, machines, pickup, agree, signature,
+          paymentMethod: payChoice, attribution: getAttribution(),
+        }),
       });
       const data = await res.json();
-      if (data.ok && data.paymentUrl) {
-        window.location.href = data.paymentUrl;
+      if (data.ok) {
+        trackOrderPlaced(data.orderId, data.amount, trackItems(data.amount), { name: v.name, phone: v.phone, email: v.email, city: v.city });
+        await new Promise((r) => setTimeout(r, 600));
+        window.location.href =
+          data.paymentUrl || `/order/success?bank=1&amount=${data.amount}&oid=${encodeURIComponent(data.orderId)}`;
         return;
       }
       setMsg(data.message || "משהו השתבש. אפשר להתקשר אלינו: 03-9600550");
@@ -142,15 +196,69 @@ export default function RentalForm() {
         </div>
       </header>
       <main className="max-w-3xl mx-auto px-4 pb-16">
+        {step === "pay" && q && (
+          <section className="bg-white rounded-2xl p-6 -mt-6 mb-8 shadow-sm">
+            <h2 className="text-2xl font-bold text-brown mb-3">סיכום הזמנה ותשלום</h2>
+            <p className="mb-3">
+              {v.type}, {v.date.split("-").reverse().join(".")}, {v.from} עד {v.to}
+              <br />
+              {pickup ? "איסוף עצמי מבני ברק" : `${v.address}, ${v.city}`}
+            </p>
+            <ul className="mb-5">
+              {row(`מכונת X8 עם מקרר × ${machines}`, `${f(q.machineFee)} ₪`)}
+              {row(pickup ? "איסוף עצמי" : "הובלה, התקנה ואיסוף", `${f(q.delivery)} ₪`)}
+              {row(`קפה: ${q.kg} ק"ג`, `${f(q.coffeeFee)} ₪`)}
+              {row('מע"מ 18%', `${f(q.vat)} ₪`)}
+              {row('סה"כ לתשלום כולל מע"מ', `${f(q.total)} ₪`, true)}
+            </ul>
+            <fieldset className="space-y-2">
+              <legend className="font-semibold text-brown mb-2">בחרו אופן תשלום</legend>
+              {([
+                ["card", "💳 תשלום מאובטח בכרטיס אשראי או בביט עכשיו", "חיוב מיידי בדף מאובטח. תקבלו חשבונית מס במייל."],
+                ["bank", "🏦 העברה בנקאית", "לאחר שליחת ההזמנה תקבלו את פרטי החשבון. ההזמנה תטופל לאחר קליטת ההעברה."],
+              ] as const).map(([id, title, sub]) => (
+                <label key={id} className={`flex items-start gap-3 rounded-xl border-2 p-4 cursor-pointer ${payChoice === id ? "border-gold bg-cream" : "border-cream-dark bg-white"}`}>
+                  <input type="radio" name="payChoice" className="mt-1" checked={payChoice === id} onChange={() => setPayChoice(id)} />
+                  <span>
+                    <span className="block font-semibold text-brown">{title}</span>
+                    <span className="block text-sm text-brown/65">{sub}</span>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            {payChoice === "card" && (
+              <div className="space-y-2 mt-3 font-bold leading-snug">
+                <div className="rounded-xl bg-green-100 text-green-900 px-3.5 py-2.5">✓ ויזה, מאסטרקארד, ישראכרט וביט</div>
+                <div className="rounded-xl bg-red-100 text-red-900 px-3.5 py-2.5">
+                  ✗ אמריקן אקספרס ודיינרס לא מתקבלים
+                  <div className="text-[15px] font-normal">גם לא דרך Google Pay או Apple Pay</div>
+                </div>
+              </div>
+            )}
+            <label className="flex items-start gap-3 text-sm text-brown cursor-pointer mt-4">
+              <input type="checkbox" checked={termsAgreed} onChange={(e) => setTermsAgreed(e.target.checked)} className="mt-1 h-4 w-4 flex-none" />
+              <span>
+                קראתי ואני מאשר/ת את{" "}
+                <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline font-bold text-gold">התקנון</a>{" "}
+                (כולל מדיניות משלוח, ביטול עסקה ופרטיות) *
+              </span>
+            </label>
+            {msg && <p role="alert" className="mt-3 font-medium text-[#b4462b]">{msg}</p>}
+            <button type="button" onClick={pay} disabled={busy} className="btn btn-primary btn-block btn-lg mt-4 disabled:opacity-60">
+              {busy ? "שולח..." : payChoice === "bank" ? `שלחו הזמנה והעברה בנקאית ${f(q.total)} ש"ח ←` : `שלם עכשיו ${f(q.total)} ש"ח ←`}
+            </button>
+            <button type="button" onClick={() => { setMsg(""); setStep("form"); }} disabled={busy} className="block mx-auto mt-2 min-h-[44px] px-3 underline text-brown">
+              חזרה לפרטי ההזמנה
+            </button>
+          </section>
+        )}
+
+        <div className={step === "pay" ? "hidden" : ""}>
         <section className="bg-white rounded-2xl p-6 -mt-6 mb-8 shadow-sm">
           <h2 className="text-2xl font-bold text-brown mb-3">איך זה עובד</h2>
           <p className="mb-3">
             אנחנו מביאים לאירוע מכונת קפה אוטומטית עם מקרר קטן לחלב ופולים טריים מבית הקלייה שלנו,
-            מתקינים אותה במקום ואוספים בסוף האירוע.
-          </p>
-          <p className="mb-3">
-            המחיר מתחיל ב-{f(MACHINE_FEE + CENTER_DELIVERY_EACH_WAY * 2 + COFFEE_PER_KG)} ₪ לפני מע&quot;מ, ותלוי בעיר,
-            במספר האורחים ובמספר המכונות.
+            מתקינים אותה במקום ואוספים בסוף האירוע. אפשר גם לאסוף ולהחזיר לבד, בלי דמי הובלה.
           </p>
           <p>ממלאים את הטופס, רואים את המחיר המדויק, חותמים ומשלמים.</p>
         </section>
@@ -182,7 +290,19 @@ export default function RentalForm() {
                 </div>
                 <div><label className={label} htmlFor="from">שעת התחלה *</label><input className={input} id="from" type="time" value={v.from} onChange={set("from")} /></div>
                 <div><label className={label} htmlFor="to">שעת סיום *</label><input className={input} id="to" type="time" value={v.to} onChange={set("to")} /></div>
-                <div className="sm:col-span-2">
+                <div className="sm:col-span-2" role="radiogroup" aria-label="הובלה או איסוף עצמי">
+                  <span className={label}>איך המכונה מגיעה? *</span>
+                  <div className="grid grid-cols-2 gap-3">
+                    {([[false, "הובלה שלנו"], [true, "איסוף עצמי"]] as const).map(([val, text]) => (
+                      <label key={text} className={`flex items-center gap-2 min-h-[44px] rounded-lg border px-3 py-2 cursor-pointer ${pickup === val ? "border-gold ring-2 ring-gold" : "border-[#CBB99C]"}`}>
+                        <input type="radio" name="pickup" className="w-5 h-5 flex-none" checked={pickup === val} onChange={() => { setPickup(val); setAgree(false); }} />
+                        <span>{text}</span>
+                      </label>
+                    ))}
+                  </div>
+                  {pickup && <p className={hint}>אוספים ומחזירים ברחוב הירקון 39, בני ברק, בתיאום מראש: 03-9600550. בלי דמי הובלה.</p>}
+                </div>
+                {!pickup && <div className="sm:col-span-2">
                   <label className={label} htmlFor="city">עיר האירוע *</label>
                   <select className={input} id="city" value={v.city} onChange={set("city")}>
                     <option value="">בחרו עיר</option>
@@ -194,7 +314,7 @@ export default function RentalForm() {
                       ? "בחרו עיר ותראו את מחיר ההובלה."
                       : `הובלה, התקנה ואיסוף: ${f(q.delivery)} ₪ (${f(q.delivery / 2)} ₪ לכל כיוון)${km ? `, כ-${km} ק"מ מתל אביב` : ""}.`}
                   </p>
-                </div>
+                </div>}
                 <div className="sm:col-span-2"><label className={label} htmlFor="address">כתובת מלאה של האירוע *</label><input className={input} id="address" placeholder="רחוב, מספר, שם המקום" value={v.address} onChange={set("address")} /></div>
                 <div><label className={label} htmlFor="guests">מספר אורחים *</label><input className={input} id="guests" type="number" min={1} inputMode="numeric" value={v.guests} onChange={set("guests")} />
                   <p className={hint}>
@@ -214,7 +334,7 @@ export default function RentalForm() {
               <legend className="font-bold text-lg text-brown mb-3">תשלום מראש</legend>
               <ul>
                 {row(`מכונת X8 עם מקרר קטן צמוד × ${machines}`, `${f(MACHINE_FEE * machines)} ₪`)}
-                {row("הובלה, התקנה ואיסוף", v.city && q ? `${f(q.delivery)} ₪${km ? ` (כ-${km} ק"מ מתל אביב)` : ""}` : "בחרו עיר")}
+                {pickup ? row("איסוף עצמי", "0 ₪") : row("הובלה, התקנה ואיסוף", v.city && q ? `${f(q.delivery)} ₪${km ? ` (כ-${km} ק"מ מתל אביב)` : ""}` : "בחרו עיר")}
                 {row(`קפה: ${guests ? Math.ceil(guests / GUESTS_PER_KG) : 0} ק"ג (${f(guests)} אורחים)`, `${f((guests ? Math.ceil(guests / GUESTS_PER_KG) : 0) * COFFEE_PER_KG)} ₪`)}
                 {q && guests > 0 && (
                   <>
@@ -230,7 +350,7 @@ export default function RentalForm() {
             <fieldset className="mt-6">
               <legend className="font-bold text-lg text-brown mb-3">תנאי ההשכרה וחתימה</legend>
               <ol className="list-decimal ps-5 space-y-2 mb-4">
-                {RENTAL_TERMS.map((t) => (
+                {rentalTerms(pickup).map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ol>
@@ -246,12 +366,13 @@ export default function RentalForm() {
               </div>
             </fieldset>
 
-            <button type="submit" disabled={busy} className="w-full mt-6 min-h-[48px] rounded-xl bg-gold text-white font-bold text-lg disabled:opacity-60">
-              {busy ? "מעביר לתשלום..." : "חתימה ומעבר לתשלום מאובטח"}
+            <button type="submit" className="w-full mt-6 min-h-[48px] rounded-xl bg-gold text-white font-bold text-lg disabled:opacity-60">
+              המשך לתשלום
             </button>
             {msg && <p role="status" className="mt-3 font-medium text-[#b4462b]">{msg}</p>}
           </form>
         </section>
+        </div>
       </main>
     </div>
   );
