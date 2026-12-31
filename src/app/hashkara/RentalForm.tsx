@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   CENTER_CITIES,
   OTHER_CITIES,
+  GUEST_OPTIONS,
   MACHINE_FEE,
   MAX_MACHINES,
   COFFEE_PER_KG,
@@ -101,7 +102,7 @@ export default function RentalForm() {
   useEffect(() => {
     try {
       const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
-      if (d?.v) setV((s) => ({ ...s, ...d.v, idnum: "", machines: Number(d.v.machines) >= 1 && Number(d.v.machines) <= MAX_MACHINES ? String(Number(d.v.machines)) : "1" }));
+      if (d?.v) setV((s) => ({ ...s, ...d.v, idnum: "", guests: GUEST_OPTIONS.includes(Number(d.v.guests)) ? String(Number(d.v.guests)) : "", machines: Number(d.v.machines) >= 1 && Number(d.v.machines) <= MAX_MACHINES ? String(Number(d.v.machines)) : "1" }));
       if (d?.pickup) setPickup(true);
     } catch {
       /* no saved draft */
@@ -308,7 +309,10 @@ export default function RentalForm() {
                   </p>
                 </div>}
                 <div className="sm:col-span-2"><label className={label} htmlFor="address">כתובת מלאה של האירוע *</label><input className={input} id="address" placeholder="רחוב, מספר, שם המקום" value={v.address} onChange={set("address")} /></div>
-                <div><label className={label} htmlFor="guests">מספר אורחים *</label><input className={input} id="guests" type="number" min={1} inputMode="numeric" value={v.guests} onChange={set("guests")} />
+                <div><label className={label} htmlFor="guests">מספר אורחים *</label><select className={input} id="guests" value={v.guests} onChange={set("guests")}>
+                    <option value="">בחרו כמות</option>
+                    {GUEST_OPTIONS.map((n) => <option key={n}>{n}</option>)}
+                  </select>
                   <p className={hint}>
                     {guests > 0
                       ? `${Math.ceil(guests / GUESTS_PER_KG)} ק"ג קפה, ${f(Math.ceil(guests / GUESTS_PER_KG) * COFFEE_PER_KG)} ₪. `
