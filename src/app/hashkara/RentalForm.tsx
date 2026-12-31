@@ -14,6 +14,7 @@ import {
 import { getAttribution } from "@/lib/attribution";
 import { trackBeginCheckout, trackOrderPlaced } from "@/lib/gtag";
 
+import { AcceptedCards, WalletPromo } from "@/components/PaymentLogos";
 import CityField from "./CityField";
 
 const DRAFT_KEY = "gintz-rental-draft";
@@ -35,12 +36,6 @@ export default function RentalForm() {
   const [pickup, setPickup] = useState(false);
   const [step, setStep] = useState<"form" | "pay">("form");
   const [payChoice, setPayChoice] = useState<"card" | "bank">("card");
-  // Show the wallet this phone actually has; both on a computer.
-  const [wallet, setWallet] = useState<"apple" | "google" | "both">("both");
-  useEffect(() => {
-    const ua = navigator.userAgent;
-    setWallet(/iPhone|iPad|iPod/.test(ua) ? "apple" : /Android/.test(ua) ? "google" : "both");
-  }, []);
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [signature, setSignature] = useState("");
   const [agree, setAgree] = useState(false);
@@ -229,30 +224,14 @@ export default function RentalForm() {
                   <input type="radio" name="payChoice" className="mt-1" checked={payChoice === id} onChange={() => setPayChoice(id)} />
                   <span>
                     <span className="block font-semibold text-brown">{title}</span>
-                    {id === "card" && (
-                      <>
-                        <span className="flex flex-wrap gap-3 my-3">
-                          {wallet !== "google" && <img src="/pay/apple-pay.svg" alt="Apple Pay" className="h-14 w-auto" />}
-                          {wallet !== "apple" && <img src="/pay/google-pay.svg" alt="Google Pay" className="h-14 w-auto" />}
-                        </span>
-                        <span className="block font-bold text-brown mb-1">הכי מהיר: משלמים בלחיצה, בלי להקליד מספר כרטיס.</span>
-                      </>
-                    )}
+                    {id === "card" && <WalletPromo />}
                     <span className="block text-sm text-brown/65">{sub}</span>
                   </span>
                 </label>
               ))}
             </fieldset>
             {payChoice === "card" && (
-              <div className="mt-3">
-                <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-brown">
-                  <span className="rounded border border-cream-dark bg-white px-2.5 h-8 inline-flex items-center">ביט</span>
-                  <img src="/pay/visa.svg" alt="ויזה" className="h-8 w-auto" />
-                  <img src="/pay/mastercard.svg" alt="מאסטרקארד" className="h-8 w-auto" />
-                  <span className="rounded border border-cream-dark bg-white px-2.5 h-8 inline-flex items-center">ישראכרט</span>
-                </div>
-                <p className="text-sm text-[#6b5540] mt-2">אמריקן אקספרס ודיינרס לא מתקבלים, גם לא דרך הארנק בטלפון.</p>
-              </div>
+              <div className="mt-3"><AcceptedCards /></div>
             )}
             <label className="flex items-start gap-3 text-sm text-brown cursor-pointer mt-4">
               <input type="checkbox" checked={termsAgreed} onChange={(e) => setTermsAgreed(e.target.checked)} className="mt-1 h-4 w-4 flex-none" />

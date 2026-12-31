@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
+import { AcceptedCards, WalletPromo } from "@/components/PaymentLogos";
 import { getGclid } from "@/lib/gclid";
 import { getAttribution } from "@/lib/attribution";
 import { trackBeginCheckout, trackOrderPlaced } from "@/lib/gtag";
@@ -511,6 +512,7 @@ export default function CheckoutPage() {
                   <input type="radio" name="payChoice" className="mt-1" checked={payChoice === "card"} onChange={() => setPayChoice("card")} />
                   <span>
                     <span className="block font-semibold text-brown">💳 תשלום מאובטח בכרטיס אשראי או בביט עכשיו</span>
+                    <WalletPromo />
                     <span className="block text-sm text-brown/65">חיוב מיידי בדף מאובטח. תקבלו חשבונית מס במייל.</span>
                   </span>
                 </label>
@@ -525,17 +527,7 @@ export default function CheckoutPage() {
             )}
 
             {canPayOnline && payChoice === "card" && (
-              <div className="space-y-2 text-lg font-bold leading-snug">
-                <div className="rounded-xl bg-green-100 text-green-900 px-3.5 py-2.5 [text-wrap:balance]">
-                  <span className="text-green-700" aria-hidden="true">✓</span> ויזה, מאסטרקארד, ישראכרט וביט
-                </div>
-                <div className="rounded-xl bg-red-100 text-red-900 px-3.5 py-2.5 [text-wrap:balance]">
-                  <span className="text-red-600" aria-hidden="true">✗</span> אמריקן אקספרס ודיינרס לא מתקבלים
-                  <div className="text-[15px] font-normal">
-                    גם לא דרך <span className="whitespace-nowrap">Google Pay</span> או <span className="whitespace-nowrap">Apple Pay</span>
-                  </div>
-                </div>
-              </div>
+              <AcceptedCards />
             )}
 
             <div className="bg-cream rounded-lg p-4 text-sm text-brown/75">
