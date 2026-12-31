@@ -123,7 +123,6 @@ export default function RentalForm() {
   const guests = parseInt(v.guests) || 0;
   const machines = Math.max(1, parseInt(v.machines) || 1);
   const q = pickup || v.city ? quoteRental(Math.max(1, guests), machines, v.city, pickup) : undefined;
-  const km = pickup ? undefined : OTHER_CITIES[v.city];
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -305,7 +304,7 @@ export default function RentalForm() {
                   <p className={hint}>
                     {!v.city || !q
                       ? "בחרו עיר ותראו את מחיר ההובלה."
-                      : `הובלה, התקנה ואיסוף: ${f(q.delivery)} ₪ (${f(q.delivery / 2)} ₪ לכל כיוון)${km ? `, כ-${km} ק"מ מתל אביב` : ""}.`}
+                      : `הובלה, התקנה ואיסוף: ${f(q.delivery)} ₪ (${f(q.delivery / 2)} ₪ לכל כיוון).`}
                   </p>
                 </div>}
                 <div className="sm:col-span-2"><label className={label} htmlFor="address">כתובת מלאה של האירוע *</label><input className={input} id="address" placeholder="רחוב, מספר, שם המקום" value={v.address} onChange={set("address")} /></div>
@@ -332,7 +331,7 @@ export default function RentalForm() {
               <legend className="font-bold text-lg text-brown mb-3">תשלום מראש</legend>
               <ul>
                 {row(`מכונת X8 עם מקרר קטן צמוד × ${machines}`, `${f(MACHINE_FEE * machines)} ₪`)}
-                {pickup ? row("איסוף עצמי", "0 ₪") : row("הובלה, התקנה ואיסוף", v.city && q ? `${f(q.delivery)} ₪${km ? ` (כ-${km} ק"מ מתל אביב)` : ""}` : "בחרו עיר")}
+                {pickup ? row("איסוף עצמי", "0 ₪") : row("הובלה, התקנה ואיסוף", v.city && q ? `${f(q.delivery)} ₪` : "בחרו עיר")}
                 {row(`קפה: ${guests ? Math.ceil(guests / GUESTS_PER_KG) : 0} ק"ג (${f(guests)} אורחים)`, `${f((guests ? Math.ceil(guests / GUESTS_PER_KG) : 0) * COFFEE_PER_KG)} ₪`)}
                 {q && guests > 0 && (
                   <>
