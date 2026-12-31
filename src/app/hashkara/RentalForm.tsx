@@ -6,7 +6,7 @@ import {
   OTHER_CITIES,
   MACHINE_FEE,
   COFFEE_PER_KG,
-  CUPS_PER_KG,
+  GUESTS_PER_KG,
   CENTER_DELIVERY_EACH_WAY,
   RENTAL_TERMS,
   quoteRental,
@@ -199,9 +199,9 @@ export default function RentalForm() {
                 <div><label className={label} htmlFor="guests">מספר אורחים *</label><input className={input} id="guests" type="number" min={1} inputMode="numeric" value={v.guests} onChange={set("guests")} />
                   <p className={hint}>
                     {guests > 0
-                      ? `${Math.ceil(guests / CUPS_PER_KG)} ק"ג קפה, ${f(Math.ceil(guests / CUPS_PER_KG) * COFFEE_PER_KG)} ₪. `
+                      ? `${Math.ceil(guests / GUESTS_PER_KG)} ק"ג קפה, ${f(Math.ceil(guests / GUESTS_PER_KG) * COFFEE_PER_KG)} ₪. `
                       : ""}
-                    כוס אחת לאורח, {CUPS_PER_KG} כוסות לק&quot;ג, {COFFEE_PER_KG} ₪ לק&quot;ג. הקפה כשר למהדרין, פרווה, בהשגחת הרבנות חולון.
+                    ק&quot;ג קפה לכל {GUESTS_PER_KG} אורחים, {COFFEE_PER_KG} ₪ לק&quot;ג. הקפה כשר למהדרין, פרווה, בהשגחת הרבנות חולון.
                   </p>
                   <p className={hint}>חלב לא כלול ויש להביא אותו לאירוע. קרטון מספיק לכ-6 כוסות.</p></div>
                 <div><label className={label} htmlFor="machines">מספר מכונות *</label><input className={input} id="machines" type="number" min={1} inputMode="numeric" value={v.machines} onChange={set("machines")} />
@@ -215,7 +215,7 @@ export default function RentalForm() {
               <ul>
                 {row(`מכונת X8 עם מקרר קטן צמוד × ${machines}`, `${f(MACHINE_FEE * machines)} ₪`)}
                 {row("הובלה, התקנה ואיסוף", v.city && q ? `${f(q.delivery)} ₪${km ? ` (כ-${km} ק"מ מתל אביב)` : ""}` : "בחרו עיר")}
-                {row(`קפה: ${guests ? Math.ceil(guests / CUPS_PER_KG) : 0} ק"ג (${f(guests)} אורחים)`, `${f((guests ? Math.ceil(guests / CUPS_PER_KG) : 0) * COFFEE_PER_KG)} ₪`)}
+                {row(`קפה: ${guests ? Math.ceil(guests / GUESTS_PER_KG) : 0} ק"ג (${f(guests)} אורחים)`, `${f((guests ? Math.ceil(guests / GUESTS_PER_KG) : 0) * COFFEE_PER_KG)} ₪`)}
                 {q && guests > 0 && (
                   <>
                     {row('סה"כ לפני מע"מ', `${f(q.net)} ₪`)}

@@ -7,7 +7,7 @@
 export const RENTAL_VAT = 0.18;
 export const MACHINE_FEE = 600; // X8 with a small attached fridge, per machine, per event
 export const COFFEE_PER_KG = 100;
-export const CUPS_PER_KG = 70; // 1 kg per 70 cups, one cup per guest
+export const GUESTS_PER_KG = 60; // 1 kg per 60 guests
 export const CENTER_DELIVERY_EACH_WAY = 150;
 export const PER_100KM_EACH_WAY = 250;
 export const DAMAGE_VALUE = 12000;
@@ -64,7 +64,7 @@ export function quoteRental(guests: number, machines: number, city: string): Ren
   if (d === undefined || !Number.isInteger(guests) || guests < 1 || !Number.isInteger(machines) || machines < 1) {
     return undefined;
   }
-  const kg = Math.ceil(guests / CUPS_PER_KG);
+  const kg = Math.ceil(guests / GUESTS_PER_KG);
   const machineFee = MACHINE_FEE * machines;
   const coffeeFee = kg * COFFEE_PER_KG;
   const net = machineFee + d + coffeeFee;
@@ -74,7 +74,7 @@ export function quoteRental(guests: number, machines: number, city: string): Ren
 
 export const RENTAL_TERMS = [
   "הכול משולם מראש, לפני האירוע: המכונה, המקרר, ההובלה והקפה.",
-  `כמות הקפה: 1 ק"ג קפה לכל ${CUPS_PER_KG} כוסות. מחשבים כוס אחת לכל אורח, ומעגלים למעלה לק"ג שלם. למשל, 400 אורחים הם 6 ק"ג.`,
+  `כמות הקפה: 1 ק"ג קפה לכל ${GUESTS_PER_KG} אורחים, ומעגלים למעלה לק"ג שלם. למשל, 400 אורחים הם ${Math.ceil(400 / GUESTS_PER_KG)} ק"ג.`,
   "חלב לא כלול. יש להביא חלב לאירוע. קרטון חלב מספיק לכ-6 כוסות קפה.",
   "יש להכין נקודת חשמל ליד מקום המכונה.",
   `אחריות לנזק: המכונה באחריות הלקוח מרגע ההתקנה ועד האיסוף. אם המכונה נשרפת, מתקלקלת או נופלת, הלקוח משלם את שווי הציוד: ${DAMAGE_VALUE.toLocaleString("he-IL")} ₪ לכל מכונת X8 עם המקרר הקטן הצמוד לה.`,
