@@ -155,7 +155,7 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
               description={m.description}
               features={m.features}
               image={m.image}
-              badge={m.promoImage ? "מבצע סוף שנה" : undefined}
+              badge={m.promoImage ? "מבצע תחילת שנה" : undefined}
               priceRange={m.price}
               ctaHref={`/machines/${m.id}`}
               ctaLabel={m.colors?.length ? "בחירת צבע ←" : "פרטים מלאים ←"}

@@ -258,7 +258,7 @@ export default async function MachineDetailPage({ params }: PageProps) {
               )}
 
               {machine.promoImage && (
-                <PromoBanner src={machine.promoImage} alt={`מבצע סוף שנה – ${machine.name}`} />
+                <PromoBanner src={machine.promoImage} alt={`מבצע תחילת שנה – ${machine.name}`} />
               )}
 
               {/* Short description */}
