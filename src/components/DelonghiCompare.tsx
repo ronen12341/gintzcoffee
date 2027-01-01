@@ -273,6 +273,58 @@ function pickId(machines: Machine[], re: RegExp): string | undefined {
 const cell = "block px-4 pb-1.5 leading-relaxed md:table-cell md:p-3 md:align-top md:leading-normal";
 const label = "font-bold text-brown md:hidden";
 
+/** Short model name for the narrow phone tables: drops the series word the group heading already says. */
+const shortName = (name: string) => name.replace(/^La Specialista /, "");
+
+/** Phone view: one narrow table, group headings as rows, only the columns that matter most. */
+function PhoneTable({
+  groups: gs,
+  cols,
+  row,
+  showPrice = true,
+}: {
+  groups: { title: string; rows: Resolved[] }[];
+  showPrice?: boolean;
+  cols: string[];
+  row: (r: Resolved) => string[];
+}) {
+  return (
+    <div className="md:hidden overflow-hidden rounded-xl bg-white">
+      <table className="w-full table-fixed text-right text-sm">
+        <thead>
+          <tr className="border-b border-cream-dark text-brown">
+            {cols.map((c, i) => (
+              <th key={c} scope="col" className={`p-2 align-bottom font-bold ${i === 0 ? "w-[34%]" : ""}`}>{c}</th>
+            ))}
+          </tr>
+        </thead>
+        {gs.map((g) => (
+          <tbody key={g.title}>
+            <tr className="bg-cream-dark">
+              <th scope="rowgroup" colSpan={cols.length} className="p-2 text-right font-bold text-brown">
+                {g.title.split(":")[0]}
+              </th>
+            </tr>
+            {g.rows.map((r) => (
+              <tr key={r.name} className="border-b border-cream-dark align-top last:border-0">
+                <th scope="row" className="p-2 font-normal">
+                  <Link href={`/machines/${r.id}`} className="font-bold text-gold-dark underline break-words" dir="ltr">
+                    {shortName(r.name)}
+                  </Link>
+                  {showPrice && r.price ? <span className="mt-0.5 block whitespace-nowrap font-bold text-brown">מ-{nis(r.price)}</span> : null}
+                </th>
+                {row(r).map((v, i) => (
+                  <td key={i} className="p-2 leading-snug text-brown/80" dir={/^[\d.×]+$/.test(v) ? "ltr" : undefined}>{v}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  );
+}
+
 export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
   const resolved = groups
     .map((g) => ({ ...g, rows: g.rows.map((r) => resolve(machines, r)).filter(Boolean) as Resolved[] }))
@@ -286,8 +338,10 @@ export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
         </h2>
         <p className="text-brown/75 leading-relaxed mb-8">
           כל הדגמים שאנחנו מוכרים, לפי סוג המכונה ומהזול ליקר. הנתונים לקוחים ממפרט היבואן, ברימאג, והמחיר הוא המחיר
-          שלנו היום. לחצו על קבוצה כדי לפתוח אותה. בכל דגם יש לינק לדף המכונה עם כל הפרטים.
+          שלנו היום.<span className="hidden md:inline"> לחצו על קבוצה כדי לפתוח אותה.</span> בכל דגם יש לינק לדף המכונה עם כל הפרטים.
         </p>
+        <PhoneTable groups={resolved} cols={["דגם ומחיר", "יתרון", "חיסרון"]} row={(r) => [r.pro, r.con]} />
+        <div className="hidden md:block">
         {resolved.map((g) => (
           <details key={g.title} className="group mb-4 rounded-xl border border-cream-dark bg-white/60">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
@@ -332,6 +386,7 @@ export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
             </div>
           </details>
         ))}
+        </div>
       </div>
     </section>
   );
@@ -391,29 +446,8 @@ const cells = (spec: string[]) => {
   return [...spec.slice(0, 5), ...dims, ...spec.slice(6)];
 };
 
-/** Phone view: label + value with its unit. */
-const mobileUnits: [string, string][] = [
-  ["מכל מים", "ליטר"],
-  ["מכל פולים", "גרם"],
-  ["לחץ משאבה", "בר"],
-  ["דרגות טחינה", ""],
-  ["הספק", "וואט"],
-  ["מידות", ""],
-  ["משקל", 'ק"ג'],
-  ["גובה כוס מרבי", 'ס"מ'],
-];
-const mobileSpec = (spec: string[]) =>
-  spec.map((v, i): [string, string] => {
-    const [k, unit] = mobileUnits[i];
-    if (v === "—" || !unit || !/^[\d.]+$/.test(v)) {
-      if (k === "מידות" && v !== "—") return ['מידות (רוחב × עומק × גובה)', `${v.split(" × ").join(" × ")} ס"מ`];
-      if (k === "מכל פולים" && /^\d+ \(/.test(v)) return [k, v.replace(/^(\d+)/, "$1 גרם")];
-      return [k, v];
-    }
-    return [k, `${v} ${unit}`];
-  })
-  // Dimensions take a full row, so they go last.
-  .sort((a, b) => Number(a[0].startsWith("מידות")) - Number(b[0].startsWith("מידות")));
+/** Bean hopper for the narrow phone table. */
+const phoneBeans = (v: string) => (v === "אין מטחנה" ? "אין" : v.replace(/^(\d+) \(2 מכלים\)$/, (_, n) => `2×${Number(n) / 2}`));
 
 /** Second table: the technical specs of the same models, side by side. */
 export function DelonghiSpecs({ machines }: { machines: Machine[] }) {
@@ -429,38 +463,14 @@ export function DelonghiSpecs({ machines }: { machines: Machine[] }) {
         </h2>
         <p className="text-brown/75 leading-relaxed mb-4">
           המספרים של כל הדגמים זה מול זה. הנתונים ממפרט היבואן, ברימאג, ומאתר היצרן. מקף (—) אומר שהנתון לא מופיע
-          במפרט.<span className="md:hidden"> לחצו על קבוצה כדי לפתוח אותה.</span>
+          במפרט.<span className="md:hidden"> בטלפון מוצגים הנתונים העיקריים, ושאר הנתונים נמצאים בדף של כל מכונה.</span>
         </p>
-        <div className="md:hidden">
-          {resolved.map((g) => (
-            <details key={g.title} className="group mb-4 rounded-xl border border-cream-dark bg-white/60">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
-                <div>
-                  <h3 className="text-lg font-bold text-brown">{g.title.split(":")[0]}</h3>
-                  <p className="text-sm text-brown/60">{g.rows.length} דגמים</p>
-                </div>
-                <span aria-hidden className="text-2xl text-gold-dark transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <div className="space-y-3 px-2 pb-3">
-                {g.rows.map((r) => (
-                  <div key={r.name} className="rounded-xl border border-cream-dark bg-white p-4">
-                    <Link href={`/machines/${r.id}`} className="font-bold text-gold-dark underline" dir="ltr">
-                      {r.name}
-                    </Link>
-                    <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-base">
-                      {mobileSpec(r.spec).map(([k, v]) => (
-                        <div key={k} className={k.startsWith("מידות") ? "col-span-2" : undefined}>
-                          <dt className="text-sm text-brown/60">{k}</dt>
-                          <dd className="font-bold text-brown">{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ))}
-              </div>
-            </details>
-          ))}
-        </div>
+        <PhoneTable
+          groups={resolved}
+          cols={["דגם", "מכל מים (ליטר)", "מכל פולים (גרם)", "רוחב (ס\"מ)"]}
+          row={(r) => [r.spec[0], phoneBeans(r.spec[1]), r.spec[5] === "—" ? "—" : r.spec[5].split(" × ")[0]]}
+          showPrice={false}
+        />
         <div className="hidden overflow-x-auto rounded-xl bg-white md:block">
           <table className="w-full min-w-[980px] text-right text-sm">
             <thead>
