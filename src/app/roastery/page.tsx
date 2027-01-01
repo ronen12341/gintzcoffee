@@ -6,7 +6,7 @@ import { Flame, Leaf, SlidersVertical, Truck, Coffee, HeartHandshake } from "luc
 export const metadata: Metadata = {
   title: "בית קלייה לקפה בבני ברק: פולים טריים במשלוח לכל הארץ",
   description:
-    "קפה גינץ — בית קלייה לקפה מאז 2005, הירקון 39 בני ברק. קולים מדי יום, תערובות וחד-זני בהתאמה אישית. פולים טריים במשלוח עד הבית ולעסקים בכל הארץ.",
+    "קפה גינץ, בית קלייה לקפה בבני ברק מאז 2005. קולים מדי יום באצוות קטנות ושולחים עד 10 ימים מהקלייה. תערובות מ-120 ש\"ח לק\"ג, משלוח לכל הארץ.",
   keywords: [
     "בית קלייה לקפה",
     "בית קלייה",
@@ -51,6 +51,22 @@ const ROASTERY_FAQ = [
     q: "כמה עולה המשלוח?",
     a: "60 ש\"ח, וחינם בהזמנה מעל 400 ש\"ח. האספקה עד 7 ימי עסקים.",
   },
+  {
+    q: "כמה זמן אחרי הקלייה מקבלים את הפולים?",
+    a: "אנחנו קולים מדי יום, באצוות קטנות, ושולחים את הפולים עד 10 ימים מיום הקלייה.",
+  },
+  {
+    q: "אפשר לקבל פולים טחונים?",
+    a: "כן, באריזת 250 גרם אפשר לבחור פולים שלמים או טחונים. אריזת קילו נשלחת כפולים שלמים.",
+  },
+  {
+    q: "כמה עולה כוס קפה מהפולים שלכם?",
+    a: "לכוס אספרסו צריך כ-8 גרם פולים, כך שבתערובת של 120 ש\"ח לק\"ג כוס עולה בערך שקל.",
+  },
+  {
+    q: "למי אפשר לפנות עם שאלה?",
+    a: "אלינו ישירות, בטלפון 03-9600550, בימים א׳ עד ה׳ בין 9:00 ל-16:00. נשמח להמליץ לכם על פולים לפי המכונה והטעם שלכם.",
+  },
 ];
 
 const roasteryFaqSchema = {
@@ -82,7 +98,7 @@ const steps = [
   {
     icon: Truck,
     title: "אספקה טרייה עד הדלת",
-    text: "הקפה יוצא אליכם עד 7 ימי עסקים מהקלייה, ומגיע לעסק טרי. ההבדל מורגש בכל כוס.",
+    text: "הפולים יוצאים אליכם עד 10 ימים מיום הקלייה, והמשלוח מגיע עד 7 ימי עסקים. ההבדל מורגש בכל כוס.",
   },
 ];
 
@@ -106,8 +122,13 @@ export default function RoasteryPage() {
             בית קלייה לקפה
           </h1>
           <p className="text-cream/70 text-lg leading-relaxed">
-            מאז 2005 אנחנו קולים פולי קפה בבני ברק — באצוות קטנות, בהתאמה אישית,
-            ומספקים אותם טריים עד הבית ולעסקים בכל הארץ. לא מפיצים. יצרנים.
+            קפה גינץ הוא בית קלייה בבני ברק מאז 2005. אנחנו קולים מדי יום, באצוות
+            קטנות, ושולחים את הפולים עד 10 ימים מיום הקלייה, עד הבית ולעסקים בכל הארץ.
+          </p>
+          <p className="text-cream/70 text-lg leading-relaxed mt-3">
+            יש שאלה? עונים לכם אישית בטלפון{" "}
+            <a href="tel:039600550" className="text-gold font-bold whitespace-nowrap">03-9600550</a>,
+            בימים א׳ עד ה׳, 9:00 עד 16:00.
           </p>
         </div>
       </section>
@@ -151,16 +172,23 @@ export default function RoasteryPage() {
                 <h3 className="font-bold text-brown text-lg mb-3">
                   <bdi>{label}</bdi>: {beans[0]?.price} לק&quot;ג
                 </h3>
-                <ul className="flex flex-wrap gap-x-5 gap-y-3">
+                <ul className="space-y-2">
                   {beans.map((b) => (
-                    <li key={b.id}>
+                    <li key={b.id} className="text-brown/75 leading-relaxed">
                       <Link href={`/beans/${b.id}`} className="text-gold-dark font-bold underline"><bdi>{b.name}</bdi></Link>
+                      {b.features?.[0] ? <>: {b.features[0]}</> : null}
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
+          <p className="text-brown/70 leading-relaxed mt-6 text-center">
+            אריזות של 250 גרם או קילו. לכוס אספרסו צריך <span className="whitespace-nowrap">כ-8 גרם</span> פולים, כלומר בערך שקל לכוס.
+            לא בטוחים מה לבחור? קראו את{" "}
+            <Link href="/blog/coffee-beans-by-taste" className="text-gold-dark font-bold underline">המדריך לפולי קפה לפי טעם</Link>
+            , או התקשרו ונמליץ לכם אישית.
+          </p>
           <p className="text-center mt-6">
             <Link href="/beans" className="btn btn-primary">לכל הפולים ולהזמנה</Link>
           </p>
