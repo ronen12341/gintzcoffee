@@ -6,6 +6,11 @@ import { cities } from "@/data/cities";
 // "today" on every URL each deploy trains Google to ignore <lastmod> entirely.
 // Bump `lastContentUpdate` when catalogue / page content actually changes;
 // the legal pages get their own (rarely-changing) date.
+//
+// RULE (Google, Bing and the AI chats use <lastmod> to decide what to re-read):
+// every commit that changes what a page shows must also set that page's date
+// here to the day of the change. After each push to main, the IndexNow action
+// (.github/workflows/indexnow.yml) sends every URL dated today to Bing/ChatGPT.
 const lastContentUpdate = new Date("2026-10-12");
 const legalLastUpdate = new Date("2026-06-01");
 const blogLastUpdate = new Date("2026-10-12");
@@ -23,25 +28,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: base,
-      lastModified: now,
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${base}/machines`,
-      lastModified: new Date("2026-12-30"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...["jura", "delonghi", "automatic", "espresso"].map((b) => ({
+    ...[
+      ["jura", "2026-12-30"],
+      ["delonghi", "2027-01-01"],
+      ["automatic", "2027-01-01"],
+      ["espresso", "2027-01-01"],
+    ].map(([b, d]) => ({
       url: `${base}/machines/${b}`,
-      lastModified: new Date("2026-12-30"),
+      lastModified: new Date(d),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
     {
       url: `${base}/about`,
-      lastModified: new Date("2026-11-06"),
+      lastModified: new Date("2026-12-31"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -53,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/business-solutions`,
-      lastModified: new Date("2026-12-30"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -65,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/business-solutions/factories`,
-      lastModified: now,
+      lastModified: new Date("2026-12-29"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -77,7 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/business-solutions/rental`,
-      lastModified: now,
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "monthly",
       priority: 0.85,
     },
@@ -89,25 +99,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/business-solutions/small-office`,
-      lastModified: now,
+      lastModified: new Date("2026-12-28"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${base}/business-solutions/large-office`,
-      lastModified: now,
+      lastModified: new Date("2026-12-29"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     ...coffeeMachines.map((m) => ({
       url: `${base}/machines/${m.id}`,
-      lastModified: now,
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     ...coffeeBeans.map((b) => ({
       url: `${base}/beans/${b.id}`,
-      lastModified: now,
+      lastModified: new Date("2026-12-31"),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
@@ -119,7 +129,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: `${base}/faq`,
-      lastModified: now,
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "monthly",
       priority: 0.5,
     },
@@ -143,37 +153,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/beans`,
-      lastModified: new Date("2026-12-30"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${base}/bargains`,
-      lastModified: now,
+      lastModified: new Date("2026-12-29"),
       changeFrequency: "weekly",
       priority: 0.6,
     },
     {
       url: `${base}/contact`,
-      lastModified: now,
+      lastModified: new Date("2026-12-29"),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${base}/blog`,
-      lastModified: new Date("2026-12-01"),
+      lastModified: new Date("2026-12-29"),
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: `${base}/blog/coffee-beans-for-business`,
-      lastModified: new Date("2026-12-01"),
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${base}/blog/where-to-buy-fresh-coffee-beans`,
-      lastModified: new Date("2026-11-28"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -185,25 +195,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/blog/coffee-beans-by-taste`,
-      lastModified: new Date("2026-11-28"),
+      lastModified: new Date("2026-12-29"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${base}/blog/jura-e8-vs-z10`,
-      lastModified: new Date("2026-10-30"),
+      lastModified: new Date("2026-12-30"),
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${base}/blog/choosing-office-coffee-machine`,
-      lastModified: blogLastUpdate,
+      lastModified: new Date("2026-12-28"),
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${base}/blog/office-coffee-budget-guide`,
-      lastModified: blogLastUpdate,
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "monthly",
       priority: 0.6,
     },
@@ -215,7 +225,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/blog/how-much-coffee-does-an-office-need`,
-      lastModified: blogLastUpdate,
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "monthly",
       priority: 0.6,
     },
@@ -227,19 +237,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/blog/free-office-coffee-machine`,
-      lastModified: new Date("2026-09-28"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${base}/blog/automatic-vs-professional-coffee-machine`,
-      lastModified: new Date("2026-09-28"),
+      lastModified: new Date("2026-12-30"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${base}/blog/fresh-coffee-beans`,
-      lastModified: new Date("2026-09-28"),
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -257,7 +267,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/terms`,
-      lastModified: legalLastUpdate,
+      lastModified: new Date("2026-12-23"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
