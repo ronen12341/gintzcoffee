@@ -224,6 +224,13 @@ export default function BeansPage() {
             ))}
           </ul>
 
+          <p className="mt-4 text-brown/80">
+            כל הפולים בטבלה אחת, לפי טעם ושיטת הכנה:{" "}
+            <Link href="/blog/coffee-beans-by-taste" className="text-gold-dark font-bold underline">
+              פולי קפה מומלצים לפי טעם
+            </Link>
+          </p>
+
           <h3 className="text-xl font-bold text-brown mt-10 mb-4">איזו דרגת קלייה מתאימה לכם?</h3>
           <ul className="space-y-3 text-brown/80 leading-relaxed">
             <li><strong className="text-brown">קלייה בהירה:</strong> טעם פירותי עם חמיצות. מתאימה לפילטר ולקפה שחור.</li>

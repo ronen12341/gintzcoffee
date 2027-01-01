@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog/coffee-beans-by-taste" },
   title: "פולי קפה מומלצים לפי טעם — מדריך בחירה ומחירים",
   description:
-    "מדריך לבחירת פולי קפה לפי טעם: שוקולדי, אגוזי, פירותי או חזק. טבלה של כל הפולים מבית הקלייה גינץ עם רמת קלייה, טעמים ושיטת הכנה מומלצת — מ-120 ש״ח לק״ג.",
+    "פולי קפה מומלצים לפי טעם: שוקולדי, אגוזי, פירותי או חזק. טבלה של כל הפולים שאנחנו קולים בבני ברק, מ-120 ש״ח לק״ג, נשלחים עד 10 ימים מהקלייה, ועזרה אישית בבחירה בטלפון.",
   openGraph: {
     title: "פולי קפה מומלצים לפי טעם — מדריך בחירה ומחירים | קפה גינץ",
     description: "שוקולדי, אגוזי, פירותי או חזק — טבלת פולים לפי טעם.",
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   },
 };
 
-const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "פולי קפה מומלצים — איזה פולים לבחור לפי טעם?", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-11-28", "dateModified": "2026-12-29", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/coffee-beans-by-taste"}, "inLanguage": "he"};
+const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "פולי קפה מומלצים — איזה פולים לבחור לפי טעם?", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-11-28", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/coffee-beans-by-taste"}, "inLanguage": "he"};
 
-const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אילו פולי קפה מומלצים?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בטעם ובאופן ההכנה. מהפולים שאנחנו קולים בבני ברק: למכונה אוטומטית Gold+ או Platinium, לקפוצ׳ינו והפוך Silver או Gold, לאספרסו חזק House Blend, ולפילטר אתיופיה או קולומביה. תערובות עולות 120 ש״ח לק״ג, ופולים ממוצא יחיד ו-Premium עולים 140 ש״ח לק״ג."}}, {"@type": "Question", "name": "אילו פולי קפה בטעם שוקולדי?", "acceptedAnswer": {"@type": "Answer", "text": "מגינץ: Gold (שוקולד מריר וקרמל), Silver (שוקולד מריר וקקאו), Titanium ו-Premium+."}}, {"@type": "Question", "name": "אילו פולי קפה פחות מרים?", "acceptedAnswer": {"@type": "Answer", "text": "פולים בקלייה בינונית עם חמיצות נמוכה, כמו Silver+, Gold+ וברזיל."}}, {"@type": "Question", "name": "אילו פולי קפה פירותיים?", "acceptedAnswer": {"@type": "Answer", "text": "פולים ממוצא יחיד בקלייה בהירה-בינונית: אתיופיה, קוסטה ריקה וקולומביה."}}, {"@type": "Question", "name": "אילו פולי קפה הכי חזקים?", "acceptedAnswer": {"@type": "Answer", "text": "House Blend — קלייה כהה עם גוף כבד וסיומת ארוכה."}}]};
+const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אילו פולי קפה מומלצים?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בטעם ובאופן ההכנה. מהפולים שאנחנו קולים בבני ברק: למכונה אוטומטית Gold+ או Platinium, לקפוצ׳ינו והפוך Silver או Gold, לאספרסו חזק House Blend, ולפילטר אתיופיה או קולומביה. תערובות עולות 120 ש״ח לק״ג, ופולים ממוצא יחיד ו-Premium עולים 140 ש״ח לק״ג."}}, {"@type": "Question", "name": "אילו פולי קפה בטעם שוקולדי?", "acceptedAnswer": {"@type": "Answer", "text": "מגינץ: Gold (שוקולד מריר וקרמל), Silver (שוקולד מריר וקקאו), Titanium ו-Premium+."}}, {"@type": "Question", "name": "אילו פולי קפה פחות מרים?", "acceptedAnswer": {"@type": "Answer", "text": "פולים בקלייה בינונית עם חמיצות נמוכה, כמו Silver+, Gold+ וברזיל."}}, {"@type": "Question", "name": "אילו פולי קפה פירותיים?", "acceptedAnswer": {"@type": "Answer", "text": "פולים ממוצא יחיד בקלייה בהירה-בינונית: אתיופיה, קוסטה ריקה וקולומביה."}}, {"@type": "Question", "name": "אילו פולי קפה הכי חזקים?", "acceptedAnswer": {"@type": "Answer", "text": "House Blend — קלייה כהה עם גוף כבד וסיומת ארוכה."}}, {"@type": "Question", "name": "כמה זמן מהקלייה הפולים מגיעים?", "acceptedAnswer": {"@type": "Answer", "text": "אנחנו קולים מדי יום, באצוות קטנות, בבית הקלייה בבני ברק. הפולים נשלחים עד 10 ימים מיום הקלייה, והמשלוח מגיע עד 7 ימי עסקים."}}, {"@type": "Question", "name": "אפשר לקנות פולים טחונים?", "acceptedAnswer": {"@type": "Answer", "text": "כן, באריזת 250 גרם אפשר לבחור פולים שלמים או טחונים. אריזת קילו נשלחת כפולים שלמים. לטעם הכי טרי עדיף לטחון רגע לפני ההכנה."}}, {"@type": "Question", "name": "איך שומרים פולי קפה?", "acceptedAnswer": {"@type": "Answer", "text": "בכלי אטום או בשקית המקורית, במקום קריר, חשוך ויבש. לא במקרר, כי הלחות והריחות פוגעים בפולים."}}, {"@type": "Question", "name": "כמה עולה המשלוח?", "acceptedAnswer": {"@type": "Answer", "text": "המשלוח חינם בהזמנה מעל 400 ש״ח, ואחרת 60 ש״ח. אפשר גם לאסוף בעצמכם מבני ברק, בתיאום מראש."}}]};
 
 export default function CoffeeBeansByTastePost() {
   return (
@@ -46,6 +46,8 @@ export default function CoffeeBeansByTastePost() {
 
           <p>זה תלוי בטעם ובאופן ההכנה. מהפולים שאנחנו קולים בבני ברק: למכונה אוטומטית Gold+ או Platinium, לקפוצ׳ינו והפוך Silver או Gold, לאספרסו חזק House Blend, ולפילטר אתיופיה או קולומביה. תערובות עולות 120 ש״ח לק״ג, ופולים ממוצא יחיד ו-Premium עולים 140 ש״ח לק״ג.</p>
 
+          <p>אנחנו בית קלייה: קולים מדי יום, באצוות קטנות, ושולחים את הפולים עד 10 ימים מיום הקלייה. לא בטוחים מה מתאים לכם? ספרו לנו בטלפון <a href="tel:039600550" className="text-gold-dark font-bold underline whitespace-nowrap" dir="ltr">03-9600550</a> באיזו מכונה אתם מכינים ואיזה קפה אתם אוהבים, ונמליץ לכם אישית. ימים א׳ עד ה׳, 9:00 עד 16:00.</p>
+
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">כל הפולים של גינץ לפי טעם</h2>
 
           <div className="overflow-x-auto my-6">
@@ -68,7 +70,17 @@ export default function CoffeeBeansByTastePost() {
             <li><strong>אוהבים אספרסו חזק?</strong> House Blend או Premium.</li>
             <li><strong>יש לכם מכונה אוטומטית?</strong> <Link href="/blog/coffee-beans-for-automatic-machine" className="text-gold-dark font-bold underline">המדריך לפולים למכונה אוטומטית</Link>.</li>
           </ul>
-          <p>המחירים: תערובות 120 ש״ח לק״ג, פולים ממוצא יחיד ו-Premium 140 ש״ח לק״ג. משלוח חינם מעל 400 ש״ח. <Link href="/beans" className="text-gold-dark font-bold underline">לכל הפולים ולהזמנה</Link></p>
+          <p>המחירים: תערובות 120 ש״ח לק״ג, פולים ממוצא יחיד ו-Premium 140 ש״ח לק״ג. כוס צריכה כ-8 גרם פולים, כך שבתערובת כוס יוצאת בערך שקל. משלוח חינם מעל 400 ש״ח. <Link href="/beans" className="text-gold-dark font-bold underline">לכל הפולים ולהזמנה</Link></p>
+
+          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">פולים טובים הם קודם כל פולים טריים</h2>
+
+          <ul className="list-disc list-inside space-y-2">
+            <li><strong>בדקו מתי הפולים נקלו.</strong> הטעם במיטבו בשבועות הראשונים אחרי הקלייה, ופולים שעמדו חודשים על מדף מאבדים את רוב הארומה.</li>
+            <li><strong>קנו פולים שלמים.</strong> קפה טחון מאבד ארומה מהר יותר. לטעם הכי טרי טוחנים רגע לפני ההכנה.</li>
+            <li><strong>שמרו נכון.</strong> בכלי אטום או בשקית המקורית, במקום קריר, חשוך ויבש, ולא במקרר.</li>
+            <li><strong>קנו כמות שתגמרו.</strong> עדיף להזמין לכמה שבועות מאשר מלאי לחצי שנה.</li>
+          </ul>
+          <p>עוד על זה במדריך <Link href="/blog/fresh-coffee-beans" className="text-gold-dark font-bold underline">איך יודעים שפולי הקפה באמת טריים</Link>.</p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">שאלות נפוצות</h2>
 
@@ -91,6 +103,22 @@ export default function CoffeeBeansByTastePost() {
           <h3 className="text-xl font-bold text-brown mt-6 mb-2">אילו פולי קפה הכי חזקים?</h3>
 
           <p>House Blend — קלייה כהה עם גוף כבד וסיומת ארוכה.</p>
+
+          <h3 className="text-xl font-bold text-brown mt-6 mb-2">כמה זמן מהקלייה הפולים מגיעים?</h3>
+
+          <p>אנחנו קולים מדי יום, באצוות קטנות, בבית הקלייה בבני ברק. הפולים נשלחים עד 10 ימים מיום הקלייה, והמשלוח מגיע עד 7 ימי עסקים.</p>
+
+          <h3 className="text-xl font-bold text-brown mt-6 mb-2">אפשר לקנות פולים טחונים?</h3>
+
+          <p>כן, באריזת 250 גרם אפשר לבחור פולים שלמים או טחונים. אריזת קילו נשלחת כפולים שלמים. לטעם הכי טרי עדיף לטחון רגע לפני ההכנה.</p>
+
+          <h3 className="text-xl font-bold text-brown mt-6 mb-2">איך שומרים פולי קפה?</h3>
+
+          <p>בכלי אטום או בשקית המקורית, במקום קריר, חשוך ויבש. לא במקרר, כי הלחות והריחות פוגעים בפולים.</p>
+
+          <h3 className="text-xl font-bold text-brown mt-6 mb-2">כמה עולה המשלוח?</h3>
+
+          <p>המשלוח חינם בהזמנה מעל 400 ש״ח, ואחרת 60 ש״ח. אפשר גם לאסוף בעצמכם מבני ברק, בתיאום מראש.</p>
 
           <div className="bg-white rounded-2xl shadow-sm p-6 text-center mt-10">
             <h3 className="text-xl font-bold text-brown mb-2">מצאתם את הטעם שלכם?</h3>
