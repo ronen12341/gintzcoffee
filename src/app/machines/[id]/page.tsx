@@ -160,7 +160,7 @@ export default async function MachineDetailPage({ params }: PageProps) {
             // cancellation window per Israeli consumer-protection law.
             shippingDetails: {
               "@type": "OfferShippingDetails",
-              shippingRate: { "@type": "MonetaryAmount", value: 60, currency: "ILS" },
+              shippingRate: { "@type": "MonetaryAmount", value: machine.priceNumeric >= 400 ? 0 : 60, currency: "ILS" },
               shippingDestination: { "@type": "DefinedRegion", addressCountry: "IL" },
               deliveryTime: {
                 "@type": "ShippingDeliveryTime",
