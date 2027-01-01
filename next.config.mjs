@@ -2,6 +2,8 @@
 const nextConfig = {
   async redirects() {
     return [
+      // מכונות פיליפס הוסרו מהאתר לבקשת רונן (1.1.27) — לעולם לא להעלות אותן שוב
+      { source: "/machines/kedma-philips-:model", destination: "/machines/automatic", permanent: true },
       // אוחד לדף העסקי הראשי (28.12.26) — התחרה איתו על "מכונת קפה למשרד"
       { source: "/business-solutions/medium-office", destination: "/business-solutions", permanent: true },
       { source: "/review", destination: "https://search.google.com/local/writereview?placeid=ChIJf9wewde0AhURFRrLScMmlmQ", permanent: false },

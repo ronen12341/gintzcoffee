@@ -120,14 +120,13 @@ export default async function MachineDetailPage({ params }: PageProps) {
   // Brand is Google's fallback "global identifier" when no GTIN exists.
   // Matched on Latin AND Hebrew spellings — e.g. "יורה ENA 8" carries no
   // Latin "JURA", so the old regex shipped it (and every WMF / Gaggia /
-  // Philips / De'Longhi / La Pavoni / Pascale page) with no brand at all.
+  // De'Longhi / La Pavoni / Pascale page) with no brand at all.
   const BRANDS: [RegExp, string][] = [
     [/jura|יורה/i, "JURA"],
     [/melitta|מליטה/i, "Melitta"],
     [/lelit|ללית/i, "LeLit"],
     [/profitec|פרופיטק/i, "Profitec"],
     [/wmf/i, "WMF"],
-    [/philips|פיליפס/i, "Philips"],
     [/gaggia|גאג/i, "Gaggia"],
     [/de'?\s?longhi|דלונגי/i, "De'Longhi"],
     [/la\s?pavoni|לה פבוני/i, "La Pavoni"],

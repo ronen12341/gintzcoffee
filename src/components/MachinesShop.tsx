@@ -31,7 +31,6 @@ const BRANDS: { label: string; re: RegExp }[] = [
   { label: "JURA", re: /jura|יורה/i },
   { label: "Gaggia", re: /gaggia|גאגיה/i },
   { label: "De'Longhi", re: /de'?longhi|דלונגי/i },
-  { label: "Philips", re: /philips|פיליפס/i },
   { label: "Melitta", re: /melitta|מליטה/i },
   { label: "Pascale", re: /pascale|פסקל/i },
   { label: "La Pavoni", re: /la pavoni/i },

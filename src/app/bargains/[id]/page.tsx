@@ -89,7 +89,6 @@ export default async function UsedMachineDetailPage({ params }: PageProps) {
     [/melitta|מליטה/i, "Melitta"],
     [/nivona|ניבונה/i, "Nivona"],
     [/wmf/i, "WMF"],
-    [/philips|פיליפס/i, "Philips"],
     [/gaggia|גאג/i, "Gaggia"],
     [/de'?\s?longhi|דלונגי/i, "De'Longhi"],
   ];

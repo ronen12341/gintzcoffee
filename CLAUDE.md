@@ -203,12 +203,14 @@ npm run dev
 
 ## Supplier sync rules (standing, set by the owner)
 
+**NO PHILIPS — EVER (owner, Jan 1 2027):** "תסיר את כל מכונות הקפה של פליפס מהאתר שלי. אל תעלה אותן אף פעם יותר". All Philips machines were removed (EP1200, EP2220, EP2334 LatteGo). Never add a Philips product, brand filter, brand page, link or mention again, and never add one to `supplier-map.json`. Old `/machines/kedma-philips-*` URLs 301 to `/machines/automatic` (next.config.mjs).
+
 Weekly GitHub Action (`.github/workflows/supplier-sync.yml`, Sundays ~09:00 Israel) runs `scripts/supplier-sync.py` over every product in `scripts/supplier-map.json`:
 
 | Supplier | Products | Site price | Out of stock |
 |----------|----------|------------|--------------|
 | JURA Israel (jura.co.il) | all JURA machines | supplier price − 200 ₪ | `hidden: true` |
-| Kedma Coffee (espresso-center.co.il) | Gaggia, La Pavoni, Philips, Melitta, La Marzocco… (no De'Longhi) | supplier price − 50 ₪ | `hidden: true` |
+| Kedma Coffee (espresso-center.co.il) | Gaggia, La Pavoni, Melitta, La Marzocco… (no De'Longhi, no Philips) | supplier price − 50 ₪ | `hidden: true` |
 | ~~Coffeeman~~ | (no longer used) | | |
 | **De'Longhi — PDF price list** ("מחירון מכונות קפה חנויות מתמחות 2026") | **all De'Longhi machines + grinders** | consumer price (מחיר) from the PDF − 49 ₪; dealer price (מחיר סוחר) is never shown | manual — NOT synced |
 

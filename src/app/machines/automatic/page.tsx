@@ -7,7 +7,7 @@ const machines = coffeeMachines
   .filter((m) => (m.machineType ?? "automatic") === "automatic")
   .sort((a, b) => (a.priceNumeric ?? Infinity) - (b.priceNumeric ?? Infinity));
 const { min, max } = priceRange(machines);
-const philips = minPrice(machines, /Philips/i);
+const besana = minPrice(machines, /Gaggia Besana/i);
 const magnifica = minPrice(machines, /Magnifica Start/i);
 const cadorna = minPrice(machines, /Cadorna Milk/i);
 const riveliaStart = minPrice(machines, /Rivelia Start/i);
@@ -21,7 +21,7 @@ const intro =
   `לא בטוחים איזו מכונה מתאימה לכם? אנחנו עונים בעצמנו בטלפון, ואת הפולים למכונה אנחנו קולים בבית הקלייה שלנו בבני ברק.`;
 
 const description =
-  `מכונת קפה טוחנת אוטומטית מ-${nis(min.priceNumeric as number)}: JURA, דלונגי, פיליפס, גאג'יה, מליטה ועוד. ` +
+  `מכונת קפה טוחנת אוטומטית מ-${nis(min.priceNumeric as number)}: JURA, דלונגי, גאג'יה, מליטה ועוד. ` +
   `משלוח חינם, תשלומים, עזרה אישית בבחירה ופולים טריים מבית הקלייה שלנו.`;
 
 const title = "מכונת קפה טוחנת אוטומטית — כל הדגמים והמחירים";
@@ -73,11 +73,11 @@ const guide = {
   heading: "איזו מכונת קפה טוחנת מתאימה לכם?",
   items: [
     { name: "טוחנת, אוטומטית או ידנית?", text: "מכונת קפה טוחנת ומכונת קפה אוטומטית הן אותה מכונה: שמים פולים, והיא טוחנת, דוחסת ומכינה לבד. במכונת אספרסו ידנית ממלאים ידית ודוחסים בעצמכם." },
-    { name: "שותים בעיקר קפה שחור", text: `מספיקה מכונה פשוטה בלי מערכת חלב אוטומטית, למשל פיליפס${from(philips)}.` },
+    { name: "שותים בעיקר קפה שחור", text: `מספיקה מכונה פשוטה בלי מערכת חלב אוטומטית, למשל גאג'יה Besana${from(besana)}.` },
     { name: "אוהבים קפוצ'ינו ורוצים להקציף לבד", text: `מכונה עם מקציף ידני, למשל דלונגי מגניפיקה Start${from(magnifica)}.` },
     { name: "רוצים קפוצ'ינו בלחיצת כפתור", text: `חפשו הקצפת חלב אוטומטית, למשל ${cadorna ? `Gaggia Cadorna Milk${from(cadorna)} או ` : ""}דלונגי ריבליה Start${from(riveliaStart)}.` },
     { name: "רוצים מגוון גדול של משקאות", text: `מכונות JURA מתחילות${from(jura)}. ב-JURA E8 דור 4 יש 27 משקאות${juraE8 ? `, במחיר ${nis(juraE8)}` : ""}.` },
-    { name: "מה עוד כדאי לבדוק", text: "כמה דרגות טחינה יש, כדי לכוון את הטעם לפולים שלכם. ואיך מנקים: בפיליפס, בדלונגי ובגאג'יה יחידת החליטה נשלפת ושוטפים אותה במים. ב-JURA היא לא נשלפת, והמכונה מנקה אותה לבד בתוכנית ניקוי עם טבליות." },
+    { name: "מה עוד כדאי לבדוק", text: "כמה דרגות טחינה יש, כדי לכוון את הטעם לפולים שלכם. ואיך מנקים: בדלונגי ובגאג'יה יחידת החליטה נשלפת ושוטפים אותה במים. ב-JURA היא לא נשלפת, והמכונה מנקה אותה לבד בתוכנית ניקוי עם טבליות." },
   ],
 };
 

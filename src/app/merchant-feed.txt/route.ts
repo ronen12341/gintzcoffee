@@ -17,7 +17,6 @@ const BRANDS: [RegExp, string][] = [
   [/lelit|ללית/i, "LeLit"],
   [/profitec|פרופיטק/i, "Profitec"],
   [/wmf/i, "WMF"],
-  [/philips|פיליפס/i, "Philips"],
   [/gaggia|גאג/i, "Gaggia"],
   [/de'?\s?longhi|דלונגי/i, "De'Longhi"],
   [/la\s?pavoni|לה פבוני/i, "La Pavoni"],

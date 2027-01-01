@@ -6,9 +6,9 @@ import { coffeeMachines } from "@/data/products";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/machines" },
-  title: "מכונות קפה לבית: דלונגי, JURA, פיליפס ועוד, עם מחירים",
+  title: "מכונות קפה לבית: דלונגי, JURA, גאג'יה ועוד, עם מחירים",
   description:
-    "מכונת קפה לבית של דלונגי, JURA, פיליפס, גאג'יה ועוד. משלוח חינם לכל הארץ, תשלומים, אחריות לפי הדגם וייעוץ אישי בטלפון. כל המחירים באתר.",
+    "מכונת קפה לבית של דלונגי, JURA, גאג'יה, מליטה ועוד. משלוח חינם לכל הארץ, תשלומים, אחריות לפי הדגם וייעוץ אישי בטלפון. כל המחירים באתר.",
   keywords: [
     "מכונות קפה למכירה",
     "מכונת קפה JURA",
@@ -33,9 +33,8 @@ const autoFrom = minPrice(coffeeMachines.filter((m) => (m.machineType ?? "automa
 // Models for the "which machine suits you" table. Looked up by id so names and
 // prices follow the catalogue; a model that is out of stock drops out by itself.
 const PICKS: { need: string; id: string; label: string; why: string }[] = [
-  { need: "קפה שחור בלחיצת כפתור", id: "kedma-philips-ep1200", label: "פיליפס 1200", why: "פשוטה, טוחנת פולים לכל כוס" },
+  { need: "קפה שחור בלחיצת כפתור", id: "kedma-gaggia-besana", label: "גאג'יה Besana", why: "פשוטה, טוחנת פולים לכל כוס" },
   { need: "קפוצ'ינו, ומקציפים לבד", id: "delonghi-ecam22-117-b", label: "דלונגי מגניפיקה Start", why: "אוטומטית עם מקציף ידני" },
-  { need: "קפוצ'ינו בלי מאמץ", id: "kedma-philips-ep2334", label: "פיליפס 2300 LatteGo", why: "מקציפה את החלב לבד" },
   { need: "כל אחד בבית אוהב פולים אחרים", id: "delonghi-exam420-55-bxl", label: "דלונגי ריבליה Start", why: "שני מכלי פולים והקצפה אוטומטית" },
   { need: "מגוון גדול של משקאות", id: "jura-e8", label: "JURA E8 דור 4", why: "27 משקאות" },
   { need: "מטבח קטן, ואוהבים להכין לבד", id: "coffeeman-delonghi-dedica-duo-white", label: "דלונגי דדיקה Duo", why: 'ידנית, ברוחב 14.9 ס"מ' },
