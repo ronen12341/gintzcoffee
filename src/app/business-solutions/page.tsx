@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/business-solutions" },
   title: "מכונת קפה לעסקים ולמשרד בהשאלה — פתרונות קפה לעסקים",
   description:
-    "פתרונות קפה לעסקים: מכונת קפה לעסק ולמשרד — מכונה מקצועית בהשאלה, בדמי טיפול ואחזקה חודשיים ותשלום על הקפה — כולל התקנה, הדרכה ותחזוקה, בלי השקעה בציוד. טיפול מהיר בתקלות ופולים טריים מבית הקלייה שלנו.",
+    "מכונות קפה לעסקים ולמשרד בהשאלה, מ-250 ש\"ח לחודש לפני מע\"מ, וקפה ב-100 ש\"ח לק\"ג. שירות אישי, תקלות ברוב המקרים באותו יום, ופולים טריים מבית הקלייה שלנו מאז 2005.",
   openGraph: {
     url: "https://www.gintz.co.il/business-solutions",
     title: "מכונת קפה לעסקים ולמשרד בהשאלה | קפה גינץ",
@@ -97,7 +97,7 @@ const FAQ = [
   },
   {
     q: "כמה עולה פתרון קפה למשרד?",
-    a: "לחברות מ-50 עובדים המחיר מתחיל מ-350 ש\"ח לחודש למכונה, לפני מע\"מ. אלה דמי טיפול ואחזקה: לא קונים את המכונה, ועל הפולים משלמים לפי צריכה בפועל, בלי מינימום. ההתקנה, ההדרכה, השירות והתחזוקה כלולים. המחיר המדויק נקבע לפי דגם המכונה ומספר העמדות.",
+    a: "דמי הטיפול והאחזקה לחודש, לפני מע\"מ: Melitta Solo (עד 20 עובדים) 250 ש\"ח, JURA E8 (עד 70 עובדים) 350 ש\"ח, JURA X8 (עד 150 עובדים) 550 ש\"ח ו-JURA X10 (עד 150 עובדים) 650 ש\"ח. הקפה עולה 100 ש\"ח לק\"ג לפני מע\"מ, ואפשר לבחור מכל סוגי הקפה שלנו. אלה דמי טיפול ואחזקה: לא קונים את המכונה, ועל הפולים משלמים לפי צריכה בפועל, בלי מינימום. ההתקנה, ההדרכה, השירות והתחזוקה כלולים. המחיר המדויק נקבע לפי דגם המכונה ומספר העמדות.",
   },
   {
     q: "צריך לקנות את המכונה?",
@@ -106,6 +106,10 @@ const FAQ = [
   {
     q: "מה קורה אם המכונה מתקלקלת?",
     a: "אתם מרימים טלפון ואנחנו מטפלים. השירות והתחזוקה כלולים — אין חשבון נפרד על ביקור טכנאי. אנחנו מטפלים בתקלה ברוב המקרים באותו יום, ולכל היותר בתוך 48 שעות בימים א׳–ה׳. אם אי אפשר לתקן במקום, מביאים מכונה חלופית כדי שהמשרד לא יישאר בלי קפה.",
+  },
+  {
+    q: "לכמה זמן ההתקשרות?",
+    a: "ההסכם הוא ל-36 חודשים במכונה חדשה, או ל-12 חודשים במכונה משומשת. בתקופה הזו דמי הטיפול והאחזקה לא משתנים. אחריה ההסכם ממשיך באותם תנאים, וכל צד יכול לסיים אותו בהודעה של 60 יום מראש.",
   },
   {
     q: "כמה זמן לוקח להתקין?",
@@ -121,7 +125,7 @@ const FAQ = [
   },
   {
     q: "כמה כוסות קפה ביום מכונה מקצועית לעסק מייצרת?",
-    a: "תלוי בדגם: מכונה מקצועית בינונית מייצרת עד כ-130 כוסות ביום, ומכונה לעומס גבוה 100+ כוסות ברצף לאורך יום עבודה מלא. אנחנו מתאימים את הדגם למספר העובדים ולשעות השיא בפועל.",
+    a: "תלוי בדגם, ולכן אנחנו בוחרים את המכונה לפי מספר העובדים: Melitta Solo עד 20 עובדים, JURA E8 עד 70, JURA X8 או X10 עד 150, ובחברה גדולה יותר כמה עמדות. אם צריך, מתאימים את הדגם גם לשעות השיא בפועל.",
   },
   {
     q: "אפשר לטעום לפני שמחליטים?",
@@ -168,6 +172,22 @@ const serviceSchema = {
     },
   },
   audience: { "@type": "BusinessAudience", name: "משרדים, חברות וארגונים" },
+  offers: [
+    ["Melitta Solo, עד 20 עובדים", 250],
+    ["JURA E8, עד 70 עובדים", 350],
+    ["JURA X8, עד 150 עובדים", 550],
+    ["JURA X10, עד 150 עובדים", 650],
+  ].map(([name, price]) => ({
+    "@type": "Offer",
+    name: `דמי טיפול ואחזקה חודשיים: ${name}`,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "ILS",
+      unitText: "לחודש",
+      valueAddedTaxIncluded: false,
+    },
+  })),
 };
 
 const breadcrumbSchema = {
@@ -209,8 +229,13 @@ export default function BusinessSolutionsPage() {
           </h1>
           <p className="text-cream/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
             מכונת קפה מקצועית לעסק בהשאלה, עם שירות אישי ומהיר: מדברים עם אדם שמכיר אתכם, לא עם מוקד,
-            ותקלות מטופלות ברוב המקרים באותו יום. הפולים נקלים מדי יום בבית הקלייה שלנו בבני ברק
+            ותקלות מטופלות ברוב המקרים באותו יום. הפולים נקלים מדי יום בבית הקלייה שלנו בבני ברק, מאז 2005,
             ומגיעים אליכם טריים. התקנה, הדרכה ותחזוקה כלולות.
+          </p>
+          <p className="text-cream/80 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mt-4">
+            אפשר לטעום את הקפה לפני שמחליטים. התקשרו{" "}
+            <a href="tel:039600550" className="text-gold font-bold whitespace-nowrap">03-9600550</a>,
+            בימים א׳ עד ה׳, 9:00 עד 16:00.
           </p>
         </div>
       </section>
@@ -353,6 +378,7 @@ export default function BusinessSolutionsPage() {
                     <th scope="col" className="p-3">גודל העסק</th>
                     <th scope="col" className="p-3">המכונה</th>
                     <th scope="col" className="p-3">מגיעה עם</th>
+                    <th scope="col" className="p-3">לחודש</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -360,25 +386,33 @@ export default function BusinessSolutionsPage() {
                     <th scope="row" className="p-3 font-bold text-brown">עד 20 עובדים</th>
                     <td className="p-3">Melitta Solo</td>
                     <td className="p-3">מקציף חלב</td>
+                    <td className="p-3 whitespace-nowrap">250 ש&quot;ח</td>
                   </tr>
                   <tr className="border-b border-cream">
                     <th scope="row" className="p-3 font-bold text-brown">עד 70 עובדים</th>
                     <td className="p-3">JURA E8</td>
                     <td className="p-3">מקרר חלב</td>
+                    <td className="p-3 whitespace-nowrap">350 ש&quot;ח</td>
                   </tr>
                   <tr className="border-b border-cream">
                     <th scope="row" className="p-3 font-bold text-brown">עד 150 עובדים</th>
                     <td className="p-3">JURA X8 או JURA X10</td>
                     <td className="p-3">מקרר חלב</td>
+                    <td className="p-3 whitespace-nowrap">550 או 650 ש&quot;ח</td>
                   </tr>
                   <tr>
                     <th scope="row" className="p-3 font-bold"><Link href="/business-solutions/large-office" className="text-gold-dark underline">מאות ואלפי עובדים</Link></th>
                     <td className="p-3">כמה עמדות, מכונה מתאימה לכל מטבחון</td>
                     <td className="p-3">תכנון פריסה בבניין</td>
+                    <td className="p-3">לפי מספר העמדות</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+            <p className="text-sm">
+              המחירים הם דמי טיפול ואחזקה לחודש, לפני מע&quot;מ. הקפה עולה 100 ש&quot;ח לק&quot;ג לפני מע&quot;מ,
+              לפי מה שמזמינים בפועל ובלי מינימום. ההתקנה, ההדרכה, השירות והתחזוקה כלולים.
+            </p>
             <p>
               המכונות עובדות עם מיכל מים ולא חייבות חיבור לברז, כך שאפשר להציב אותן כמעט בכל מקום.
               אפשר לבחור גם
@@ -413,7 +447,7 @@ export default function BusinessSolutionsPage() {
       <section className="py-14 bg-cream-dark border-t border-cream" aria-labelledby="types-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 id="types-heading" className="text-2xl md:text-3xl font-bold text-brown mb-3 text-center">
-            שלושת סוגי מכונות הקפה לעסק
+            מכונות קפה לעסקים: שלושת הסוגים
           </h2>
           <p className="text-brown/70 text-center max-w-2xl mx-auto mb-8 leading-relaxed">
             הבחירה תלויה בשלושה דברים: כמה עובדים יש, כמה כוסות נצרכות בשעות השיא, ומה חשוב לכם יותר, טעם
@@ -487,7 +521,7 @@ export default function BusinessSolutionsPage() {
       <section className="py-16 bg-cream" aria-labelledby="segments-heading">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 id="segments-heading" className="text-3xl font-bold text-brown mb-8 text-center">
-            פתרון קפה לפי סוג העסק שלכם
+            מכונות קפה למשרד לפי סוג העסק
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
