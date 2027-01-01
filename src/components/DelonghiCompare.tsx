@@ -270,7 +270,7 @@ function pickId(machines: Machine[], re: RegExp): string | undefined {
   return found[0]?.id;
 }
 
-const cell = "block px-4 pb-1 md:table-cell md:p-3 md:align-top";
+const cell = "block px-4 pb-1.5 leading-relaxed md:table-cell md:p-3 md:align-top md:leading-normal";
 const label = "font-bold text-brown md:hidden";
 
 export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
@@ -297,9 +297,9 @@ export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
               </div>
               <span aria-hidden className="text-2xl text-gold-dark transition-transform group-open:rotate-45">+</span>
             </summary>
-            <div className="px-3 pb-4 md:px-4">
+            <div className="px-2 pb-3 md:px-4 md:pb-4">
             <p className="text-brown/70 mb-4">{g.note}</p>
-            <table className="block w-full text-right text-sm md:table md:overflow-hidden md:rounded-xl md:bg-white md:text-base">
+            <table className="block w-full text-right text-base md:table md:overflow-hidden md:rounded-xl md:bg-white">
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-cream-dark text-brown">
                   <th scope="col" className="p-3">דגם ומחיר</th>
@@ -313,18 +313,18 @@ export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
                 {g.rows.map((r) => (
                   <tr
                     key={r.name}
-                    className="block rounded-xl bg-white pb-3 md:table-row md:rounded-none md:border-b md:border-cream-dark md:pb-0 md:last:border-0"
+                    className="block rounded-xl border border-cream-dark bg-white pb-3 md:table-row md:border-x-0 md:border-t-0 md:rounded-none md:border-b md:border-cream-dark md:pb-0 md:last:border-0"
                   >
-                    <th scope="row" className="block px-4 pt-3 pb-2 font-normal md:table-cell md:p-3 md:align-top">
+                    <th scope="row" className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-cream-dark px-4 pt-3 pb-2.5 font-normal md:mb-0 md:table-cell md:border-b-0 md:p-3 md:align-top">
                       <Link href={`/machines/${r.id}`} className="font-bold text-gold-dark underline" dir="ltr">
                         {r.name}
                       </Link>
-                      {r.price ? <span className="mt-0.5 block font-bold text-brown">מ-{nis(r.price)}</span> : null}
+                      {r.price ? <span className="whitespace-nowrap rounded-full bg-cream-dark px-3 py-0.5 text-sm font-bold text-brown md:mt-0.5 md:block md:bg-transparent md:p-0 md:text-base">מ-{nis(r.price)}</span> : null}
                     </th>
                     <td className={cell}><span className={label}>הקצפת חלב: </span><span className="text-brown/80">{r.milk}</span></td>
                     <td className={cell}><span className={label}>מה מיוחד: </span><span className="text-brown/80">{r.special}</span></td>
-                    <td className={cell}><span className={label}>יתרון: </span><span className="text-brown/80">{r.pro}</span></td>
-                    <td className={cell}><span className={label}>חיסרון: </span><span className="text-brown/80">{r.con}</span></td>
+                    <td className={cell}><span className="font-bold text-green-700 md:hidden">✓ יתרון: </span><span className="text-brown/80">{r.pro}</span></td>
+                    <td className={cell}><span className="font-bold text-red-700 md:hidden">✗ חיסרון: </span><span className="text-brown/80">{r.con}</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -391,6 +391,30 @@ const cells = (spec: string[]) => {
   return [...spec.slice(0, 5), ...dims, ...spec.slice(6)];
 };
 
+/** Phone view: label + value with its unit. */
+const mobileUnits: [string, string][] = [
+  ["מכל מים", "ליטר"],
+  ["מכל פולים", "גרם"],
+  ["לחץ משאבה", "בר"],
+  ["דרגות טחינה", ""],
+  ["הספק", "וואט"],
+  ["מידות", ""],
+  ["משקל", 'ק"ג'],
+  ["גובה כוס מרבי", 'ס"מ'],
+];
+const mobileSpec = (spec: string[]) =>
+  spec.map((v, i): [string, string] => {
+    const [k, unit] = mobileUnits[i];
+    if (v === "—" || !unit || !/^[\d.]+$/.test(v)) {
+      if (k === "מידות" && v !== "—") return ['מידות (רוחב × עומק × גובה)', `${v.split(" × ").join(" × ")} ס"מ`];
+      if (k === "מכל פולים" && /^\d+ \(/.test(v)) return [k, v.replace(/^(\d+)/, "$1 גרם")];
+      return [k, v];
+    }
+    return [k, `${v} ${unit}`];
+  })
+  // Dimensions take a full row, so they go last.
+  .sort((a, b) => Number(a[0].startsWith("מידות")) - Number(b[0].startsWith("מידות")));
+
 /** Second table: the technical specs of the same models, side by side. */
 export function DelonghiSpecs({ machines }: { machines: Machine[] }) {
   const resolved = groups
@@ -405,9 +429,39 @@ export function DelonghiSpecs({ machines }: { machines: Machine[] }) {
         </h2>
         <p className="text-brown/75 leading-relaxed mb-4">
           המספרים של כל הדגמים זה מול זה. הנתונים ממפרט היבואן, ברימאג, ומאתר היצרן. מקף (—) אומר שהנתון לא מופיע
-          במפרט. בטלפון אפשר לגלול את הטבלה הצידה.
+          במפרט.<span className="md:hidden"> לחצו על קבוצה כדי לפתוח אותה.</span>
         </p>
-        <div className="overflow-x-auto rounded-xl bg-white">
+        <div className="md:hidden">
+          {resolved.map((g) => (
+            <details key={g.title} className="group mb-4 rounded-xl border border-cream-dark bg-white/60">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+                <div>
+                  <h3 className="text-lg font-bold text-brown">{g.title.split(":")[0]}</h3>
+                  <p className="text-sm text-brown/60">{g.rows.length} דגמים</p>
+                </div>
+                <span aria-hidden className="text-2xl text-gold-dark transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <div className="space-y-3 px-2 pb-3">
+                {g.rows.map((r) => (
+                  <div key={r.name} className="rounded-xl border border-cream-dark bg-white p-4">
+                    <Link href={`/machines/${r.id}`} className="font-bold text-gold-dark underline" dir="ltr">
+                      {r.name}
+                    </Link>
+                    <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-base">
+                      {mobileSpec(r.spec).map(([k, v]) => (
+                        <div key={k} className={k.startsWith("מידות") ? "col-span-2" : undefined}>
+                          <dt className="text-sm text-brown/60">{k}</dt>
+                          <dd className="font-bold text-brown">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto rounded-xl bg-white md:block">
           <table className="w-full min-w-[980px] text-right text-sm">
             <thead>
               <tr className="border-b border-cream-dark text-brown">
