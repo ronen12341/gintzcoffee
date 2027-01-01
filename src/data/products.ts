@@ -43,6 +43,8 @@ export interface Machine {
   hidden?: boolean;
   /** Promo banner image shown on the detail page; click opens it enlarged. */
   promoImage?: string;
+  /** Model spec sheet image shown on the detail page; click opens it enlarged. */
+  infoImage?: string;
   /** When set, the detail page shows a colour picker; cart id = `<id>::<colorId>`. */
   colors?: MachineColor[];
 }

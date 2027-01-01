@@ -6,13 +6,14 @@ import { X, ZoomIn } from "lucide-react";
 interface PromoBannerProps {
   src: string;
   alt: string;
+  zoomLabel?: string;
 }
 
 /**
  * Promo banner thumbnail on a product page. Clicking it opens the full-size
  * image in a lightbox (click outside / X / Esc closes it).
  */
-export default function PromoBanner({ src, alt }: PromoBannerProps) {
+export default function PromoBanner({ src, alt, zoomLabel = "הגדלת תמונת המבצע" }: PromoBannerProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export default function PromoBanner({ src, alt }: PromoBannerProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="הגדלת תמונת המבצע"
+        aria-label={zoomLabel}
         className="group relative mb-5 block w-full max-w-[12rem] overflow-hidden rounded-xl border-2 border-gold shadow-md"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}

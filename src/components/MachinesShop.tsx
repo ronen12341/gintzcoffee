@@ -200,7 +200,7 @@ export default function MachinesShop({
               description={m.description}
               features={m.features}
               image={m.image}
-              badge={m.promoImage ? "מבצע תחילת שנה" : undefined}
+              badge={m.promoImage || m.features?.[0]?.startsWith("מבצע תחילת שנה") ? "מבצע תחילת שנה" : undefined}
               priceRange={m.price}
               ctaHref={`/machines/${m.id}`}
               ctaLabel={m.colors?.length ? "בחירת צבע ←" : "פרטים מלאים ←"}

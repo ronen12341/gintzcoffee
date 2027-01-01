@@ -260,6 +260,9 @@ export default async function MachineDetailPage({ params }: PageProps) {
               {machine.promoImage && (
                 <PromoBanner src={machine.promoImage} alt={`מבצע תחילת שנה – ${machine.name}`} />
               )}
+              {machine.infoImage && (
+                <PromoBanner src={machine.infoImage} alt={`מפרט ויתרונות – ${machine.name}`} zoomLabel="הגדלת תמונת המפרט" />
+              )}
 
               {/* Short description */}
               <p className="text-brown/75 text-base leading-relaxed mb-5">
