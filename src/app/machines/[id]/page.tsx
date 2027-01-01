@@ -182,16 +182,23 @@ export default async function MachineDetailPage({ params }: PageProps) {
   };
   // De'Longhi machines link up to their brand page (same test as src/app/machines/delonghi/page.tsx).
   const isDelonghi = /de'?\s?longhi|דלונגי/i.test(machine.name) && !/מטחנ/.test(machine.name);
+  // Other automatic (bean-to-cup) machines link up to /machines/automatic (same filter as that page).
+  const isAutomatic = !isDelonghi && (machine.machineType ?? "automatic") === "automatic";
+  const category = isDelonghi
+    ? { name: "מכונות קפה דלונגי", href: "/machines/delonghi", link: "כל מכונות הקפה דלונגי" }
+    : isAutomatic
+      ? { name: "מכונות קפה טוחנות ואוטומטיות", href: "/machines/automatic", link: "כל מכונות הקפה הטוחנות" }
+      : undefined;
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "דף הבית", item: site },
       { "@type": "ListItem", position: 2, name: "מכונות קפה", item: `${site}/machines` },
-      ...(isDelonghi
-        ? [{ "@type": "ListItem", position: 3, name: "מכונות קפה דלונגי", item: `${site}/machines/delonghi` }]
+      ...(category
+        ? [{ "@type": "ListItem", position: 3, name: category.name, item: `${site}${category.href}` }]
         : []),
-      { "@type": "ListItem", position: isDelonghi ? 4 : 3, name: machine.name, item: `${site}/machines/${machine.id}` },
+      { "@type": "ListItem", position: category ? 4 : 3, name: machine.name, item: `${site}/machines/${machine.id}` },
     ],
   };
 
@@ -215,12 +222,12 @@ export default async function MachineDetailPage({ params }: PageProps) {
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             חזרה לכל המכונות
           </Link>
-          {isDelonghi && (
+          {category && (
             <Link
-              href="/machines/delonghi"
+              href={category.href}
               className="ms-4 inline-flex items-center gap-1 text-sm text-brown/70 underline hover:text-brown transition-colors"
             >
-              כל מכונות הקפה דלונגי
+              {category.link}
             </Link>
           )}
         </div>
