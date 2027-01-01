@@ -179,7 +179,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/blog/coffee-beans-for-automatic-machine`,
-      lastModified: new Date("2026-11-28"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
