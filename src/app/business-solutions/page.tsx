@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Truck, Flame, ClipboardCheck, PhoneCall } from "lucide-react";
 import BusinessSolutionCard from "@/components/BusinessSolutionCard";
 import LeadForm from "@/components/LeadForm";
+import CoffeeCalculator from "@/components/CoffeeCalculator";
 import { businessSolutions } from "@/data/products";
 
 export const metadata: Metadata = {
@@ -72,7 +73,7 @@ const MACHINE_TYPES = [
   {
     name: "מכונה מקצועית לעומס גבוה",
     good: "עומדת בעשרות עד מאות כוסות ביום ברצף. מתאימה לחברות, למפעלים ולחדרי אוכל",
-    less: "דורשת חיבור מים קבוע ותכנון מקום מראש",
+    less: "דורשת תכנון מקום מראש",
   },
   {
     name: "מכונת קפסולות",
@@ -83,8 +84,20 @@ const MACHINE_TYPES = [
 
 const FAQ = [
   {
+    q: "מה ההבדל בינכם לבין ספק קפה גדול?",
+    a: "אנחנו בית קלייה — הפולים נקלים אצלנו, לא נקנים ממישהו אחר. זה אומר שאנחנו שולטים באיכות מקצה לקצה, שהקפה מגיע אליכם ימים ספורים אחרי הקלייה במקום שבועות, ושאפשר להתאים תערובת לטעם של המשרד שלכם. בנוסף, אתם מדברים עם אדם שמכיר אתכם, לא עם מוקד.",
+  },
+  {
+    q: "יש מינימום הזמנה של קפה?",
+    a: "לא. מזמינים רק כמה שצריך, ואין התחייבות לכמות.",
+  },
+  {
+    q: "כל כמה זמן אתם מגיעים אלינו?",
+    a: "פעם בחודש או בחודשיים. בביקור אנחנו מטפלים במכונה ומביאים קפה, בלי דמי משלוח. אם יש תקלה בין הביקורים, מתקשרים ואנחנו מגיעים.",
+  },
+  {
     q: "כמה עולה פתרון קפה למשרד?",
-    a: "המחיר נקבע לפי גודל המכונה וכמות הפולים שהעסק צורך. לא קונים את המכונה: משלמים דמי טיפול ואחזקה חודשיים לפי דגם המכונה, ועל הפולים לפי צריכה בפועל. ההתקנה, ההדרכה, השירות והתחזוקה כלולים, בלי השקעה ראשונית בציוד. אחרי שיחת אפיון קצרה נחזור אליכם עם מספר אחד ומדויק.",
+    a: "לחברות מ-50 עובדים המחיר מתחיל מ-350 ש\"ח לחודש למכונה, לפני מע\"מ. אלה דמי טיפול ואחזקה: לא קונים את המכונה, ועל הפולים משלמים לפי צריכה בפועל, בלי מינימום. ההתקנה, ההדרכה, השירות והתחזוקה כלולים. המחיר המדויק נקבע לפי דגם המכונה ומספר העמדות.",
   },
   {
     q: "צריך לקנות את המכונה?",
@@ -95,16 +108,12 @@ const FAQ = [
     a: "אתם מרימים טלפון ואנחנו מטפלים. השירות והתחזוקה כלולים — אין חשבון נפרד על ביקור טכנאי. אנחנו מטפלים בתקלה ברוב המקרים באותו יום, ולכל היותר בתוך 48 שעות בימים א׳–ה׳. אם אי אפשר לתקן במקום, מביאים מכונה חלופית כדי שהמשרד לא יישאר בלי קפה.",
   },
   {
-    q: "מה ההבדל בינכם לבין ספק קפה גדול?",
-    a: "אנחנו בית קלייה — הפולים נקלים אצלנו, לא נקנים ממישהו אחר. זה אומר שאנחנו שולטים באיכות מקצה לקצה, שהקפה מגיע אליכם ימים ספורים אחרי הקלייה במקום שבועות, ושאפשר להתאים תערובת לטעם של המשרד שלכם. בנוסף, אתם מדברים עם אדם שמכיר אתכם, לא עם מוקד.",
-  },
-  {
     q: "כמה זמן לוקח להתקין?",
     a: "מרגע סגירת ההצעה, התקנה סטנדרטית מתבצעת בדרך כלל תוך מספר ימי עסקים. ההתקנה עצמה אורכת כשעה, כולל כיול המכונה והדרכת הצוות.",
   },
   {
     q: "צריך חיבור למים?",
-    a: "תלוי בדגם. למשרדים קטנים יש מכונות עם מיכל מים פנימי שלא דורשות תשתית. למשרדים גדולים יותר, שבהם המכונה עובדת בעומס, חיבור מים קבוע עדיף — זה חוסך מילוי ידני. בשיחת האפיון נבדוק מה קיים אצלכם ונתאים.",
+    a: "לא. המכונות שלנו עובדות עם מיכל מים, ולא חייבים לחבר אותן לברז. מי שמעדיף חיבור ישיר כדי לא למלא מים יכול לבקש אותו בתוספת תשלום חד פעמית.",
   },
   {
     q: "מה ההבדל בין מכונת קפסולות למכונת קפה מפולים לעסק?",
@@ -199,8 +208,9 @@ export default function BusinessSolutionsPage() {
             מכונת קפה <span className="text-gold">לעסקים ולמשרד</span>
           </h1>
           <p className="text-cream/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-            פתרונות קפה לעסקים מקצה לקצה — מכונת קפה מקצועית לעסק בהשאלה, פולים טריים מבית
-            הקלייה שלנו, התקנה, הדרכה ותמיכה שוטפת. מותאם לגודל העסק ולתקציב.
+            מכונת קפה מקצועית לעסק בהשאלה, עם שירות אישי ומהיר: מדברים עם אדם שמכיר אתכם, לא עם מוקד,
+            ותקלות מטופלות ברוב המקרים באותו יום. הפולים נקלים מדי יום בבית הקלייה שלנו בבני ברק
+            ומגיעים אליכם טריים. התקנה, הדרכה ותחזוקה כלולות.
           </p>
         </div>
       </section>
@@ -226,22 +236,30 @@ export default function BusinessSolutionsPage() {
           <h2 id="service-facts-heading" className="text-xl font-bold text-brown text-center mb-5">
             מה כלול בשירות
           </h2>
-          <ul className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-brown">
+          <ul className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-6 text-center text-brown">
+            <li>
+              <p className="font-bold">שירות אישי</p>
+              <p className="text-sm text-brown/65">מדברים עם אדם שמכיר אתכם, לא עם מוקד</p>
+            </li>
             <li>
               <p className="font-bold">טיפול מהיר בתקלות</p>
               <p className="text-sm text-brown/65">ברוב המקרים באותו יום, ולכל היותר 48 שעות בימים א׳–ה׳</p>
             </li>
             <li>
               <p className="font-bold">מכונה חלופית</p>
-              <p className="text-sm text-brown/65">כשהתיקון לוקח זמן — המשרד לא נשאר בלי קפה</p>
+              <p className="text-sm text-brown/65">אם אי אפשר לתקן במקום, המשרד לא נשאר בלי קפה</p>
             </li>
             <li>
-              <p className="font-bold">מקרר חלב ותחזוקה שוטפת</p>
-              <p className="text-sm text-brown/65">התקנה, הדרכה וביקורי טכנאי כלולים</p>
+              <p className="font-bold">ביקור קבוע אצלכם</p>
+              <p className="text-sm text-brown/65">פעם בחודש או בחודשיים, לטיפול במכונה ולאספקת קפה, בלי דמי משלוח</p>
             </li>
             <li>
               <p className="font-bold">פולים טריים מבית הקלייה</p>
               <p className="text-sm text-brown/65">קולים מדי יום בבני ברק, מאז 2005</p>
+            </li>
+            <li>
+              <p className="font-bold">בלי מינימום קפה</p>
+              <p className="text-sm text-brown/65">מזמינים רק כמה שצריך. התקנה, הדרכה וחומרי ניקוי כלולים</p>
             </li>
           </ul>
           <p className="text-center text-sm text-brown/70 mt-5">
@@ -325,50 +343,52 @@ export default function BusinessSolutionsPage() {
             </p>
             <h3 className="text-xl font-bold text-brown pt-2">איזו מכונת קפה מתאימה למשרד שלכם?</h3>
             <p>
-              הבחירה תלויה בעיקר במספר העובדים ובמשקאות שאוהבים אצלכם. למשרד קטן מתאימה מכונה אוטומטית
-              קומפקטית; למשרד בינוני או גדול — מכונה מקצועית שעומדת בעומס גבוה, עם מקרר חלב.
+              הבחירה תלויה בעיקר במספר העובדים ובמשקאות שאוהבים אצלכם. אלה המכונות שאנחנו מציבים:
             </p>
             <div className="overflow-x-auto">
               <table className="w-full bg-white rounded-xl text-sm text-right">
-                <caption className="sr-only">מכונת קפה למשרד לפי מספר עובדים</caption>
+                <caption className="sr-only">איזו מכונת קפה מתאימה לעסק לפי מספר עובדים</caption>
                 <thead>
                   <tr className="border-b border-cream text-brown">
-                    <th scope="col" className="p-3">גודל המשרד</th>
-                    <th scope="col" className="p-3">כוסות ביום</th>
-                    <th scope="col" className="p-3">פולים בחודש</th>
-                    <th scope="col" className="p-3">המכונה המתאימה</th>
+                    <th scope="col" className="p-3">גודל העסק</th>
+                    <th scope="col" className="p-3">המכונה</th>
+                    <th scope="col" className="p-3">מגיעה עם</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-cream">
-                    <th scope="row" className="p-3 font-bold"><Link href="/business-solutions/small-office" className="text-gold-dark underline">עד 10 עובדים</Link></th>
-                    <td className="p-3">20–50</td>
-                    <td className="p-3">5–10 ק&quot;ג</td>
-                    <td className="p-3">אוטומטית קומפקטית עם מיכל מים פנימי</td>
+                    <th scope="row" className="p-3 font-bold text-brown">עד 20 עובדים</th>
+                    <td className="p-3">Melitta Solo</td>
+                    <td className="p-3">מקציף חלב</td>
                   </tr>
                   <tr className="border-b border-cream">
-                    <th scope="row" className="p-3 font-bold text-brown">10–20 עובדים</th>
-                    <td className="p-3">50–130</td>
-                    <td className="p-3">10–15 ק&quot;ג</td>
-                    <td className="p-3">אוטומטית מקצועית עם הקצפת חלב וחיבור מים קבוע</td>
+                    <th scope="row" className="p-3 font-bold text-brown">עד 70 עובדים</th>
+                    <td className="p-3">JURA E8</td>
+                    <td className="p-3">מקרר חלב</td>
+                  </tr>
+                  <tr className="border-b border-cream">
+                    <th scope="row" className="p-3 font-bold text-brown">עד 150 עובדים</th>
+                    <td className="p-3">JURA X8 או JURA X10</td>
+                    <td className="p-3">מקרר חלב</td>
                   </tr>
                   <tr>
-                    <th scope="row" className="p-3 font-bold"><Link href="/business-solutions/large-office" className="text-gold-dark underline">מעל 20 עובדים</Link></th>
-                    <td className="p-3">100 ומעלה</td>
-                    <td className="p-3">15 ק&quot;ג ומעלה</td>
-                    <td className="p-3">מקצועית לעומס גבוה, לעיתים יותר מעמדה אחת</td>
+                    <th scope="row" className="p-3 font-bold"><Link href="/business-solutions/large-office" className="text-gold-dark underline">מאות ואלפי עובדים</Link></th>
+                    <td className="p-3">כמה עמדות, מכונה מתאימה לכל מטבחון</td>
+                    <td className="p-3">תכנון פריסה בבניין</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p>
-              במשרד של 10–20 עובדים הנקודה הקריטית היא שעת השיא בבוקר, סביב 8:30–9:30. חיבור מים קבוע
-              מבטל את המילוי הידני, והקצפת חלב מובנית נותנת קפוצ׳ינו ולאטה בלחיצת כפתור. אפשר לבחור גם
+              המכונות עובדות עם מיכל מים ולא חייבות חיבור לברז, כך שאפשר להציב אותן כמעט בכל מקום.
+              אפשר לבחור גם
               לפי סוג העסק:{" "}
               <Link href="/business-solutions/hightech" className="text-gold-dark hover:underline">חברות הייטק</Link>,{" "}
               <Link href="/business-solutions/factories" className="text-gold-dark hover:underline">מפעלים</Link>{" "}
               ו<Link href="/business-solutions/clinics" className="text-gold-dark hover:underline">מרפאות</Link>.
             </p>
+            <h3 className="text-xl font-bold text-brown pt-2">כמה קפה העסק שלכם צריך?</h3>
+            <CoffeeCalculator />
             <h3 className="text-xl font-bold text-brown pt-2">פולי קפה לעסקים — ישירות מבית הקלייה</h3>
             <p>
               אנחנו לא מפיצים, אנחנו קולים. ה<strong className="text-brown">פולי קפה לעסקים</strong> נקלים אצלנו
@@ -475,7 +495,7 @@ export default function BusinessSolutionsPage() {
               { href: "/business-solutions/factories", title: "קפה למפעלים", desc: "מכונה עמידה לעבודה מרובת משמרות" },
               { href: "/business-solutions/clinics", title: "קפה למרפאות", desc: "מכונה קומפקטית ושקטה לחדר המתנה" },
               { href: "/business-solutions/small-office", title: "משרד קטן (עד 10)", desc: "מכונה קומפקטית עם מיכל מים פנימי" },
-              { href: "/business-solutions/large-office", title: "משרד גדול (מעל 20)", desc: "מכונה בעומס גבוה, אפשר יותר מעמדה אחת" },
+              { href: "/business-solutions/large-office", title: "חברות גדולות (מעל 50)", desc: "מכונה בעומס גבוה, אפשר יותר מעמדה אחת" },
               { href: "/hashkara", title: "השכרה לאירועים", desc: "מכונה אוטומטית עם מקרר חלב לתקופה קצרה" },
             ].map(({ href, title, desc }) => (
               <Link
@@ -503,7 +523,7 @@ export default function BusinessSolutionsPage() {
               קבלו הצעת מחיר מותאמת לעסק שלכם
             </h2>
             <p className="text-brown/65">
-              מלאו פרטים ונחזור אליכם תוך יום עסקים עם הצעה מקצועית.
+              מלאו פרטים ונחזור אליכם תוך יום עסקים עם הצעה מקצועית. אפשר גם לטעום את הקפה לפני שמחליטים.
             </p>
           </div>
           <div className="bg-white rounded-2xl shadow-lg p-8">
