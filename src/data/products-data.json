@@ -1748,7 +1748,8 @@
       "featured": true,
       "image": "/coffee-bag.jpg",
       "price": "120 ש\"ח",
-      "priceNumeric": 120
+      "priceNumeric": 120,
+      "arabica": 70
     },
     {
       "id": "single-origin-ethiopia",
@@ -1764,7 +1765,8 @@
       "featured": true,
       "image": "/coffee-bag.jpg",
       "price": "120 ש\"ח",
-      "priceNumeric": 120
+      "priceNumeric": 120,
+      "arabica": 70
     },
     {
       "id": "office-blend",
@@ -1781,7 +1783,8 @@
       "price": "120 ש\"ח",
       "priceNumeric": 120,
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "arabica": 80
     },
     {
       "id": "brazil-cerrado",
@@ -1820,7 +1823,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "140 ש\"ח",
-      "priceNumeric": 140
+      "priceNumeric": 140,
+      "arabica": 100
     },
     {
       "id": "colombia-supremo",
@@ -1864,7 +1868,8 @@
       "price": "140 ש\"ח",
       "priceNumeric": 140,
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "arabica": 100
     },
     {
       "id": "costa-rica",
@@ -1903,7 +1908,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "140 ש\"ח",
-      "priceNumeric": 140
+      "priceNumeric": 140,
+      "arabica": 100
     },
     {
       "id": "guatemala",
@@ -1955,7 +1961,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "120 ש\"ח",
-      "priceNumeric": 120
+      "priceNumeric": 120,
+      "arabica": 100
     },
     {
       "id": "decaf",
@@ -1983,7 +1990,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "120 ש\"ח",
-      "priceNumeric": 120
+      "priceNumeric": 120,
+      "arabica": 60
     },
     {
       "id": "premium-blend",
@@ -1999,7 +2007,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "140 ש\"ח",
-      "priceNumeric": 140
+      "priceNumeric": 140,
+      "arabica": 100
     },
     {
       "id": "premium-plus-blend",
@@ -2015,7 +2024,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "140 ש\"ח",
-      "priceNumeric": 140
+      "priceNumeric": 140,
+      "arabica": 90
     },
     {
       "id": "silver-plus-blend",
@@ -2031,7 +2041,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "120 ש\"ח",
-      "priceNumeric": 120
+      "priceNumeric": 120,
+      "arabica": 60
     },
     {
       "id": "titanium-blend",
@@ -2047,7 +2058,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "120 ש\"ח",
-      "priceNumeric": 120
+      "priceNumeric": 120,
+      "arabica": 80
     },
     {
       "id": "ethiopia",
@@ -2086,7 +2098,8 @@
       "featured": false,
       "image": "/coffee-bag.jpg",
       "price": "140 ש\"ח",
-      "priceNumeric": 140
+      "priceNumeric": 140,
+      "arabica": 100
     }
   ],
   "cupCategories": [

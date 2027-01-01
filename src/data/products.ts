@@ -68,6 +68,8 @@ export interface Bean {
   images?: string[];
   /** Optional spec table shown on the detail page. */
   specs?: { label: string; value: string }[];
+  /** Share of arabica in the beans, in percent (from the roastery, Jan 2027). */
+  arabica?: number;
   hidden?: boolean;
 }
 

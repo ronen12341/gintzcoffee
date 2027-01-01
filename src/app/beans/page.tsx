@@ -79,6 +79,14 @@ const itemListSchema = {
 
 const BEANS_FAQ = [
   {
+    q: "מה ההבדל בין קפה ערביקה לרובוסטה?",
+    a: "ערביקה נותנת טעם מתוק ועשיר יותר, עם חמיצות עדינה וארומה. רובוסטה נותנת גוף מלא, יותר קרמה ומרירות, ויש בה בערך פי שניים קפאין.",
+  },
+  {
+    q: "אילו פולי קפה אצלכם הם 100% ערביקה?",
+    a: "כל הפולים ממוצא יחיד: ברזיל, קולומביה, קוסטה ריקה ואתיופיה, וגם התערובות Platinium ו-Premium. כמה ערביקה יש בכל שאר התערובות, רואים בטבלה בעמוד הזה.",
+  },
+  {
     q: "איפה קונים פולי קפה טריים?",
     a: "בבית קלייה שקולה בעצמו ושולח מיד אחרי הקלייה. בקפה גינץ הפולים נקלים בבית הקלייה בבני ברק ונשלחים עד 10 ימים מהקלייה, במשלוח עד הבית או לעסק בכל הארץ.",
   },
@@ -115,7 +123,7 @@ const BEANS_GUIDE: { need: string; beans: [id: string, label: string][]; join: s
   { need: "לאספרסו חזק", beans: [["single-origin-ethiopia", "House Blend"]], join: "", after: ", בקלייה כהה ובגוף כבד." },
   { need: "לטעם רך, עם חמיצות נמוכה", beans: [["silver-plus-blend", "Silver+"], ["brazil-cerrado", "ברזיל"]], join: " או ", after: "." },
   { need: "לפילטר ולטעם פירותי", beans: [["ethiopia", "אתיופיה"], ["colombia-supremo", "קולומביה"], ["costa-rica", "קוסטה ריקה"]], join: " או ", after: "." },
-  { need: "100% ערביקה", beans: [["platinum-blend", "Platinium"]], join: "", after: "." },
+  { need: "100% ערביקה", beans: [["platinum-blend", "Platinium"], ["premium-blend", "Premium"]], join: " או ", after: ", וכל הפולים ממוצא יחיד." },
   { need: "קפה טחון", beans: [], join: "", after: "באריזת 250 גרם אפשר לבחור פולים שלמים או טחונים." },
 ];
 
@@ -223,6 +231,31 @@ export default function BeansPage() {
               </li>
             ))}
           </ul>
+
+          <h2 id="arabica-heading" className="text-2xl font-bold text-brown mt-10 mb-4">קפה ערביקה: כמה ערביקה יש בכל פול?</h2>
+          <p className="text-brown/80 leading-relaxed">
+            ערביקה נותנת טעם מתוק ועשיר יותר, עם חמיצות עדינה וארומה. רובוסטה נותנת גוף מלא, יותר קרמה ומרירות, ויש בה בערך פי שניים קפאין.
+            כל הפולים ממוצא יחיד שלנו הם 100% ערביקה, וזה מה שיש בכל אחד מהפולים:
+          </p>
+          <div className="overflow-x-auto my-5">
+            <table className="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden">
+              <thead>
+                <tr className="bg-brown text-cream"><th className="p-3 text-right">פולים</th><th className="p-3 text-right">ערביקה</th><th className="p-3 text-right">לק&quot;ג</th></tr>
+              </thead>
+              <tbody>
+                {[...coffeeBeans]
+                  .filter((b) => typeof b.arabica === "number")
+                  .sort((a, b) => (b.arabica ?? 0) - (a.arabica ?? 0))
+                  .map((b) => (
+                    <tr key={b.id} className="border-b border-brown/10">
+                      <td className="p-3"><Link href={`/beans/${b.id}`} className="text-gold-dark font-bold underline"><bdi>{b.name}</bdi></Link></td>
+                      <td className="p-3 whitespace-nowrap">{b.arabica}%</td>
+                      <td className="p-3 whitespace-nowrap">{b.price}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
 
           <p className="mt-4 text-brown/80">
             כל הפולים בטבלה אחת, לפי טעם ושיטת הכנה:{" "}

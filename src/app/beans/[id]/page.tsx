@@ -104,6 +104,7 @@ export default async function BeanDetailPage({ params }: PageProps) {
     additionalProperty: [
       { "@type": "PropertyValue", name: "רמת קלייה", value: bean.roast },
       ...(bean.origin ? [{ "@type": "PropertyValue", name: "מקור", value: bean.origin }] : []),
+      ...(typeof bean.arabica === "number" ? [{ "@type": "PropertyValue", name: "ערביקה", value: `${bean.arabica}%` }] : []),
       ...(bean.features?.[0] ? [{ "@type": "PropertyValue", name: "טעמים", value: bean.features[0] }] : []),
       ...(bean.features?.[2] ? [{ "@type": "PropertyValue", name: "מומלץ ל", value: bean.features[2].replace(/^מומלץ\s*/, "") }] : []),
       ...(bean.specs ?? []).map((sp) => ({ "@type": "PropertyValue", name: sp.label, value: sp.value })),
@@ -198,6 +199,11 @@ export default async function BeanDetailPage({ params }: PageProps) {
                 {bean.origin && (
                   <span className="text-xs bg-brown/10 text-brown font-medium px-2.5 py-1 rounded-full">
                     {bean.origin}
+                  </span>
+                )}
+                {typeof bean.arabica === "number" && (
+                  <span className="text-xs bg-brown/10 text-brown font-medium px-2.5 py-1 rounded-full">
+                    {bean.arabica}% ערביקה
                   </span>
                 )}
               </div>
