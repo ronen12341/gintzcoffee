@@ -14,6 +14,17 @@ const typeChips: { key: TypeFilter; label: string }[] = [
   { key: "office", label: "למשרד" },
 ];
 
+type PriceFilter = "all" | "low" | "mid" | "high";
+const priceChips: { key: PriceFilter; label: string; test: (n: number) => boolean }[] = [
+  { key: "all", label: "כל המחירים", test: () => true },
+  { key: "low", label: 'עד 2,000 ש"ח', test: (n) => n <= 2000 },
+  { key: "mid", label: '2,000–4,000 ש"ח', test: (n) => n > 2000 && n <= 4000 },
+  { key: "high", label: 'מעל 4,000 ש"ח', test: (n) => n > 4000 },
+];
+
+/** Cards shown before "show more". The rest stay in the HTML, only hidden. */
+const PAGE_SIZE = 24;
+
 /** Brand is derived from the product name, so new catalog entries are picked
  *  up without extra data. Order here is the order the chips appear in. */
 const BRANDS: { label: string; re: RegExp }[] = [
@@ -38,10 +49,19 @@ function brandOf(m: Machine): string | undefined {
   return m.name.match(/[A-Za-z][A-Za-z'’]{2,}/)?.[0];
 }
 
-export default function MachinesShop({ machines }: { machines: Machine[] }) {
+export default function MachinesShop({
+  machines,
+  recommended = [],
+}: {
+  machines: Machine[];
+  /** Ids shown first in the "recommended" order. */
+  recommended?: string[];
+}) {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
   const [brand, setBrand] = useState<string>("all");
+  const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
   const [sort, setSort] = useState<SortKey>("featured");
+  const [expanded, setExpanded] = useState(false);
 
   // Category pages hold a single type; the type row is pointless there.
   const types = useMemo(() => new Set(machines.map((m) => m.machineType ?? "automatic")), [machines]);
@@ -62,15 +82,22 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
     const filtered = machines.filter((m) => {
       if (typeFilter !== "all" && (m.machineType ?? "automatic") !== typeFilter) return false;
       if (brand !== "all" && brandOf(m) !== brand) return false;
+      if (priceFilter !== "all" && !priceChips.find((c) => c.key === priceFilter)!.test(m.priceNumeric ?? Infinity)) return false;
       return true;
     });
     const price = (m: Machine) => m.priceNumeric ?? Number.MAX_SAFE_INTEGER;
     return [...filtered].sort((a, b) => {
       if (sort === "price-asc") return price(a) - price(b);
       if (sort === "price-desc") return price(b) - price(a);
-      return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+      // Office machines go last: this is the home shop.
+      const rank = (m: Machine) => {
+        if (m.machineType === "office") return -1;
+        const i = recommended.indexOf(m.id);
+        return i >= 0 ? 100 - i : Number(Boolean(m.featured));
+      };
+      return rank(b) - rank(a);
     });
-  }, [machines, typeFilter, brand, sort]);
+  }, [machines, typeFilter, brand, priceFilter, sort, recommended]);
 
   const chipBase =
     "flex-shrink-0 text-sm font-semibold px-4 py-1.5 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-gold";
@@ -125,6 +152,23 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
           ))}
         </div>
 
+        {machines.length > PAGE_SIZE && (
+          <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 scrollbar-hide sm:mx-0 sm:flex-wrap sm:px-0">
+            <span className="flex-shrink-0 text-brown/50 text-xs font-semibold ms-1">מחיר:</span>
+            {priceChips.map((c) => (
+              <button
+                key={c.key}
+                type="button"
+                onClick={() => setPriceFilter(c.key)}
+                aria-pressed={priceFilter === c.key}
+                className={chipClass(priceFilter === c.key)}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="flex items-center justify-between gap-4 border-t border-cream-dark pt-4">
           <p className="text-brown/60 text-sm">{visible.length} מכונות</p>
           <label className="flex items-center gap-2 text-sm text-brown/70">
@@ -147,10 +191,11 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
           לא נמצאו מכונות בסינון הזה. נסו לשנות את הבחירה.
         </p>
       ) : (
+        <>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-          {visible.map((m) => (
+          {visible.map((m, i) => (
+            <div key={m.id} className={!expanded && i >= PAGE_SIZE ? "hidden" : "grid"}>
             <ProductCard
-              key={m.id}
               name={m.name}
               description={m.description}
               features={m.features}
@@ -174,8 +219,17 @@ export default function MachinesShop({ machines }: { machines: Machine[] }) {
                     }
               }
             />
+            </div>
           ))}
         </div>
+        {!expanded && visible.length > PAGE_SIZE && (
+          <div className="mt-8 text-center">
+            <button type="button" onClick={() => setExpanded(true)} className="btn btn-primary">
+              הצגת עוד {visible.length - PAGE_SIZE} מכונות
+            </button>
+          </div>
+        )}
+        </>
       )}
     </div>
   );
