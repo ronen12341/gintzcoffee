@@ -178,7 +178,7 @@ export default function BeansPage() {
             <h2 className="text-xl font-bold mb-3 text-center">מה מקבלים ב-120 ש&quot;ח לק&quot;ג?</h2>
             <ul className="space-y-2 text-brown/80 leading-relaxed max-w-2xl mx-auto">
               <li><strong className="text-brown">קפה טרי:</strong> נקלה אצלנו בבית הקלייה בבני ברק ונשלח עד 10 ימים מיום הקלייה.</li>
-              <li><strong className="text-brown">קלייה לפי ההזמנה:</strong> קולים לפי ההזמנות שלכם, ולא שולחים שקית ששכבה על מדף.</li>
+              <li><strong className="text-brown">קלייה יומית:</strong> קולים מדי יום, באצוות קטנות, ולא שולחים שקית ששכבה על מדף.</li>
               <li><strong className="text-brown">כוס בערך שקל:</strong> כוס אספרסו היא כ-8 גרם, וקילו מספיק לכ-125 כוסות.</li>
               <li><strong className="text-brown">שירות אישי:</strong> מתקשרים ומדברים ישר עם בית הקלייה, שממליץ לכם על הפולים המתאימים.</li>
             </ul>
@@ -251,7 +251,7 @@ export default function BeansPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             {[
               { step: "01", title: "בוחרים את הפולים", desc: "ממקורות איכות ברחבי העולם" },
-              { step: "02", title: "קולים טרי", desc: "בהזמנה אישית לפי הצרכים שלכם" },
+              { step: "02", title: "קולים טרי", desc: "מדי יום, באצוות קטנות" },
               { step: "03", title: "מספקים מהר", desc: "אספקה עד 7 ימי עסקים עד הדלת" },
             ].map(({ step, title, desc }) => (
               <div key={step}>

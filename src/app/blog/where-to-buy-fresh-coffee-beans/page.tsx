@@ -37,6 +37,15 @@ export default function WhereToBuyFreshCoffeeBeansPost() {
             פולי קפה: כמה עולה ק״ג ואיפה כדאי לקנות?
           </h1>
           <p className="text-cream/60 text-sm">6 דקות קריאה · 28 בנובמבר 2026</p>
+          <div className="mt-6 rounded-2xl bg-cream/10 border border-gold/40 p-5 text-center">
+            <p className="text-cream font-bold mb-3">פולי קפה טריים מבית הקלייה גינץ, החל מ-120 ש״ח לק״ג</p>
+            <Link
+              href="/beans"
+              className="inline-flex items-center justify-center bg-gold text-brown font-bold px-6 py-3 rounded-full hover:bg-gold/90 transition-colors"
+            >
+              לכל פולי הקפה ולהזמנה
+            </Link>
+          </div>
         </div>
       </section>
 
