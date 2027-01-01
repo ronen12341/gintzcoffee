@@ -52,12 +52,15 @@ export default function MachinesShop({
   machines,
   recommended = [],
   hideBrands = false,
+  pageSize = PAGE_SIZE,
 }: {
   machines: Machine[];
   /** Ids shown first in the "recommended" order. */
   recommended?: string[];
   /** Hide the brand chips row (single-brand pages such as /machines/delonghi). */
   hideBrands?: boolean;
+  /** Cards shown before "show more" (default 24). */
+  pageSize?: number;
 }) {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
   const [brand, setBrand] = useState<string>("all");
@@ -198,7 +201,7 @@ export default function MachinesShop({
         <>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {visible.map((m, i) => (
-            <div key={m.id} className={!expanded && i >= PAGE_SIZE ? "hidden" : "grid"}>
+            <div key={m.id} className={!expanded && i >= pageSize ? "hidden" : "grid"}>
             <ProductCard
               name={m.name}
               description={m.description}
@@ -226,10 +229,10 @@ export default function MachinesShop({
             </div>
           ))}
         </div>
-        {!expanded && visible.length > PAGE_SIZE && (
+        {!expanded && visible.length > pageSize && (
           <div className="mt-8 text-center">
             <button type="button" onClick={() => setExpanded(true)} className="btn btn-primary">
-              הצגת עוד {visible.length - PAGE_SIZE} מכונות
+              הצגת עוד {visible.length - pageSize} מכונות
             </button>
           </div>
         )}

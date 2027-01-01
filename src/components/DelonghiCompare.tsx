@@ -26,8 +26,8 @@ type Group = { title: string; note: string; rows: Row[] };
 
 const groups: Group[] = [
   {
-    title: "מכונות אוטומטיות: טוחנות פולים ומכינות בלחיצת כפתור",
-    note: "שמים פולים ומים, והמכונה טוחנת, דוחסת ומוזגת לבד.",
+    title: "מכונות אוטומטיות: מגניפיקה, דינמיקה, ריבליה, אלטה, פרימדונה ומאסטוזה",
+    note: "טוחנות פולים ומכינות בלחיצת כפתור: שמים פולים ומים, והמכונה טוחנת, דוחסת ומוזגת לבד.",
     rows: [
       {
         match: /Magnifica Start (ECAM22\.117|ECAM220\.22)/,
@@ -149,7 +149,7 @@ const groups: Group[] = [
     ],
   },
   {
-    title: "La Specialista: ידניות עם מטחנה מובנית",
+    title: "לה ספציאליסטה (La Specialista): ידניות עם מטחנה מובנית",
     note: "המכונה טוחנת, ואתם מכינים כמו בבית קפה: ידית, דחיסה והקצפה.",
     rows: [
       {
@@ -191,8 +191,8 @@ const groups: Group[] = [
     ],
   },
   {
-    title: "ידניות בלי מטחנה: עובדות עם קפה טחון",
-    note: "קונים קפה טחון לאספרסו, ממלאים ידית ומכינים.",
+    title: "ידניות בלי מטחנה: דדיקה ו-EC260",
+    note: "עובדות עם קפה טחון: קונים קפה טחון לאספרסו, ממלאים ידית ומכינים.",
     rows: [
       {
         match: /EC260/,
@@ -286,11 +286,18 @@ export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
         </h2>
         <p className="text-brown/75 leading-relaxed mb-8">
           כל הדגמים שאנחנו מוכרים, לפי סוג המכונה ומהזול ליקר. הנתונים לקוחים ממפרט היבואן, ברימאג, והמחיר הוא המחיר
-          שלנו היום. בכל דגם יש לינק לדף המכונה עם כל הפרטים.
+          שלנו היום. לחצו על קבוצה כדי לפתוח אותה. בכל דגם יש לינק לדף המכונה עם כל הפרטים.
         </p>
         {resolved.map((g) => (
-          <div key={g.title} className="mb-10">
-            <h3 className="text-xl font-bold text-brown mb-1">{g.title}</h3>
+          <details key={g.title} className="group mb-4 rounded-xl border border-cream-dark bg-white/60">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+              <div>
+                <h3 className="text-lg md:text-xl font-bold text-brown">{g.title}</h3>
+                <p className="text-sm text-brown/60">{g.rows.length} דגמים</p>
+              </div>
+              <span aria-hidden className="text-2xl text-gold-dark transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="px-3 pb-4 md:px-4">
             <p className="text-brown/70 mb-4">{g.note}</p>
             <table className="block w-full text-right text-sm md:table md:overflow-hidden md:rounded-xl md:bg-white md:text-base">
               <thead className="hidden md:table-header-group">
@@ -322,10 +329,21 @@ export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </details>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/** Short "which one suits me" box with links, shown above the machine grid. */
+export function DelonghiPicks({ machines }: { machines: Machine[] }) {
+  return (
+    <section className="bg-cream pt-8" aria-label="איזו מכונה מתאימה לי">
+      <div className="max-w-3xl mx-auto px-4">
         <div className="rounded-xl bg-cream-dark p-5">
-          <h3 className="text-xl font-bold text-brown mb-3">בקצרה: איזו מכונה מתאימה לי?</h3>
+          <h2 className="text-xl md:text-2xl font-bold text-brown mb-3">בקצרה: איזו מכונה מתאימה לי?</h2>
           <ul className="space-y-2">
             {picks.map((p) => (
               <li key={p.need} className="leading-relaxed text-brown/80">

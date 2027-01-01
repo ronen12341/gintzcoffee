@@ -26,6 +26,12 @@ export interface MachineBrandPageProps {
   top?: ReactNode;
   /** Hide the brand chips row in the grid (single-brand pages). */
   hideBrands?: boolean;
+  /** Block shown right above the grid (e.g. a short "which one suits me" box). */
+  beforeGrid?: ReactNode;
+  /** Cards shown in the grid before "show more". */
+  pageSize?: number;
+  /** Show FAQ answers closed, opening on tap (the text stays in the HTML). */
+  faqCollapsed?: boolean;
 }
 
 /** Lowest catalogue price among the brand's machines whose name matches. */
@@ -47,6 +53,7 @@ export const nis = (n: number) => `${n.toLocaleString("en-US")} ש"ח`;
 
 export default function MachineBrandPage({
   slug, h1, intro, machines, siblings, guide, faq, benefits, guideFirst, extra, top, hideBrands,
+  beforeGrid, pageSize, faqCollapsed,
 }: MachineBrandPageProps) {
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -119,10 +126,11 @@ export default function MachineBrandPage({
         </section>
       )}
       {guide && guideFirst && guideSection}
+      {beforeGrid}
       <section className="pt-8 pb-12 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="sr-only">כל הדגמים</h2>
-          <MachinesShop machines={machines} hideBrands={hideBrands} />
+          <MachinesShop machines={machines} hideBrands={hideBrands} pageSize={pageSize} />
           <nav aria-label="מכונות נוספות" className="pt-10 flex flex-wrap justify-center gap-x-6 gap-y-3">
             {siblings.map((l) => (
               <Link key={l.href} href={l.href} className="underline text-brown font-medium">{l.label}</Link>
@@ -137,14 +145,28 @@ export default function MachineBrandPage({
         <section className="py-12 bg-cream" aria-labelledby="faq-heading">
           <div className="max-w-3xl mx-auto px-4">
             <h2 id="faq-heading" className="text-2xl md:text-3xl font-bold text-brown mb-6">שאלות נפוצות</h2>
-            <div className="space-y-5">
-              {faq.map(({ q, a }) => (
-                <div key={q}>
-                  <h3 className="text-lg font-bold text-brown mb-1">{q}</h3>
-                  <p className="text-brown/75 leading-relaxed">{a}</p>
-                </div>
-              ))}
-            </div>
+            {faqCollapsed ? (
+              <div className="divide-y divide-cream-dark rounded-xl bg-white">
+                {faq.map(({ q, a }) => (
+                  <details key={q} className="group px-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
+                      <h3 className="text-base font-bold text-brown md:text-lg">{q}</h3>
+                      <span aria-hidden className="text-xl text-gold-dark transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p className="pb-4 text-brown/75 leading-relaxed">{a}</p>
+                  </details>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-5">
+                {faq.map(({ q, a }) => (
+                  <div key={q}>
+                    <h3 className="text-lg font-bold text-brown mb-1">{q}</h3>
+                    <p className="text-brown/75 leading-relaxed">{a}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}

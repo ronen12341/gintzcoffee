@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import MachineBrandPage, { minPrice, nis, priceRange } from "@/components/MachineBrandPage";
 import { coffeeMachines } from "@/data/products";
-import DelonghiCompare, { DelonghiSpecs } from "@/components/DelonghiCompare";
+import DelonghiCompare, { DelonghiPicks, DelonghiSpecs } from "@/components/DelonghiCompare";
 
 const machines = coffeeMachines.filter((m) => /de'?\s?longhi|דלונגי/i.test(m.name) && !/מטחנ/.test(m.name));
 const { min, max } = priceRange(machines);
@@ -32,24 +31,6 @@ const promoActive =
   Date.now() < new Date("2027-02-01T00:00:00+02:00").getTime() &&
   machines.some((m) => m.features?.[0]?.startsWith("מבצע תחילת שנה: 3 שנות אחריות"));
 
-const evo = minPrice(machines, /Magnifica Evo/i);
-const riveliaStart = minPrice(machines, /Rivelia Start/i);
-const riveliaTouch = minPrice(machines, /Rivelia EXAM44/i);
-const dedica = minPrice(machines, /Dedica Duo/i);
-const from = (n?: number) => (n ? ` מחיר: מ-${nis(n)}.` : "");
-
-const guide = {
-  heading: "איזו מכונת קפה דלונגי מתאימה לכם?",
-  items: [
-    { name: "אוטומטית או ידנית?", text: "מכונה אוטומטית טוחנת פולים ומכינה קפה בלחיצת כפתור. במכונה ידנית ממלאים ידית, דוחסים ומקציפים חלב בעצמכם, כמו בבית קפה." },
-    { name: "שותים קפה עם חלב?", text: "בדגמים עם LatteCrema המכונה מקציפה את החלב לבד, בקנקן שאפשר לשמור במקרר. יש את זה ברוב דגמי ריבליה, בפרימדונה, במאסטוזה ובחלק מדגמי מגניפיקה. בדגמים עם צינור קיטור מקציפים חלב ידנית, כמו בבית קפה." },
-    { name: "דלונגי מגניפיקה (Magnifica) — אוטומטית, לכל יום", text: `טוחנת פולים ומכינה אספרסו קצר או ארוך בלחיצת כפתור. בדגמי Start הבסיסיים מקציפים חלב ידנית. בדגם Evo ECAM292.81 יש קנקן חלב שאפשר לשמור במקרר.${from(start)}${evo ? ` Magnifica Evo מ-${nis(evo)}.` : ""}` },
-    { name: "דלונגי ריבליה (Rivelia) — למי שאוהב להחליף פולים", text: `אוטומטית, עם הקצפת חלב אוטומטית ברוב הדגמים. ב-Rivelia Start יש שני מכלי פולים של 250 גרם, כך שקל לעבור בין שני סוגי קפה.${from(riveliaStart)}${riveliaTouch ? ` דגמי Rivelia המלאים מ-${nis(riveliaTouch)}.` : ""}` },
-    { name: "דלונגי דדיקה (Dedica) — למטבח קטן", text: `מכונה ידנית ברוחב 14.9 ס"מ בלבד. עובדת עם קפה טחון, עם מקציף חלב ידני ואפשרות לקפה קר.${from(dedica)}` },
-    { name: "דלונגי לה ספציאליסטה (La Specialista) — למי שאוהב להכין לבד", text: `מכונה ידנית עם מטחנה מובנית: טוחנים, דוחסים ומקציפים כמו בבית קפה.${from(specialista)}` },
-  ],
-};
-
 const benefits = [
   { title: "משלוח חינם", text: "לכל מכונה, עד הבית, בכל הארץ. עד 7 ימי עסקים" },
   { title: "תשלומים", text: 'עד 3 מ-1,500 ש"ח, עד 6 מעל 5,000 ש"ח' },
@@ -70,22 +51,6 @@ const promo = promoActive ? (
     </div>
   </section>
 ) : undefined;
-
-const beans = (
-  <section className="py-12 bg-cream" aria-labelledby="beans-heading">
-    <div className="max-w-3xl mx-auto px-4">
-      <h2 id="beans-heading" className="text-2xl md:text-3xl font-bold text-brown mb-4">מכונה טובה צריכה פולים טריים</h2>
-      <p className="text-brown/75 leading-relaxed mb-4">
-        מכונה אוטומטית של דלונגי טוחנת את הפולים רגע לפני כל כוס, ולכן הטעם תלוי קודם כל בפולים. אנחנו בית קלייה,
-        וקולים את הפולים שלנו בעצמנו בבני ברק. כוס צריכה כ-8 גרם פולים, כך שבתערובת שלנו ב-120 ש&quot;ח לק&quot;ג כוס
-        יוצאת בערך שקל.
-      </p>
-      <Link href="/beans" className="inline-block rounded-full bg-brown px-6 py-3 font-bold text-cream">
-        לפולי הקפה שלנו
-      </Link>
-    </div>
-  </section>
-);
 
 const faq = [
   { q: "כמה עולה מכונת קפה דלונגי?", a: `מכונת קפה דלונגי חדשה עולה בקפה גינץ מ-${nis(min.priceNumeric as number)} ועד ${nis(max.priceNumeric as number)}.${start ? ` מכונה אוטומטית שטוחנת פולים מתחילה ב-${nis(start)}.` : ""}` },
@@ -128,16 +93,16 @@ export default function Page() {
       intro={intro}
       machines={machines}
       siblings={[{ href: "/machines/jura", label: "מכונות קפה JURA (יורה)" }, { href: "/machines/automatic", label: "מכונות קפה טוחנות ואוטומטיות" }, { href: "/machines/espresso", label: "מכונות אספרסו ידניות" }]}
-      guide={guide}
-      guideFirst
       benefits={benefits}
       top={promo}
       hideBrands
+      beforeGrid={<DelonghiPicks machines={machines} />}
+      pageSize={8}
       extra={<>
         <DelonghiCompare machines={machines} />
         <DelonghiSpecs machines={machines} />
-        {beans}
       </>}
+      faqCollapsed
       faq={faq}
     />
   );
