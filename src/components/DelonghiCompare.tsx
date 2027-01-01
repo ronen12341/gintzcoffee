@@ -235,15 +235,40 @@ function resolve(machines: Machine[], row: Row): Resolved | undefined {
   return { ...row, id: first.id, price: first.priceNumeric ?? undefined };
 }
 
-const picks: { need: string; answer: string }[] = [
-  { need: "רוצים מכונה שטוחנת פולים במחיר נמוך", answer: "Magnifica Start ECAM22.117" },
-  { need: "רוצים קפוצ'ינו בלחיצה בלי לשלם הרבה", answer: "Magnifica Evo ECAM292.81 או Rivelia Start" },
-  { need: "שותים שני סוגי קפה בבית", answer: "Rivelia Start, עם שני מכלי פולים" },
-  { need: "אוהבים קפה קר ומגוון משקאות", answer: "Eletta Explore" },
-  { need: "משפחה גדולה שותה הרבה", answer: "PrimaDonna Soul או Maestosa" },
-  { need: "רוצים להכין לבד, כמו בבית קפה", answer: "La Specialista Arte, או Opera עם דוחסן מובנה" },
-  { need: "מטבח קטן ותקציב נמוך", answer: "Dedica Duo" },
+/** A piece of a pick's answer: plain text, or a model name linked to its product page. */
+type Part = string | { label: string; match: RegExp };
+
+const picks: { need: string; answer: Part[] }[] = [
+  { need: "רוצים מכונה שטוחנת פולים במחיר נמוך", answer: [{ label: "Magnifica Start ECAM22.117", match: /ECAM22\.117/ }] },
+  {
+    need: "רוצים קפוצ'ינו בלחיצה בלי לשלם הרבה",
+    answer: [{ label: "Magnifica Evo ECAM292.81", match: /ECAM292\.81/ }, " או ", { label: "Rivelia Start", match: /Rivelia Start/ }],
+  },
+  { need: "שותים שני סוגי קפה בבית", answer: [{ label: "Rivelia Start", match: /Rivelia Start/ }, ", עם שני מכלי פולים"] },
+  { need: "אוהבים קפה קר ומגוון משקאות", answer: [{ label: "Eletta Explore", match: /Eletta Explore/ }] },
+  {
+    need: "משפחה גדולה שותה הרבה",
+    answer: [{ label: "PrimaDonna Soul", match: /PrimaDonna Soul/ }, " או ", { label: "Maestosa", match: /Maestosa/ }],
+  },
+  {
+    need: "רוצים להכין לבד, כמו בבית קפה",
+    answer: [
+      { label: "La Specialista Arte", match: /La Specialista Arte/ },
+      ", או ",
+      { label: "Opera", match: /La Specialista Opera/ },
+      " עם דוחסן מובנה",
+    ],
+  },
+  { need: "מטבח קטן ותקציב נמוך", answer: [{ label: "Dedica Duo", match: /Dedica Duo/ }] },
 ];
+
+/** Cheapest visible product whose name matches, for the pick links. */
+function pickId(machines: Machine[], re: RegExp): string | undefined {
+  const found = machines
+    .filter((m) => re.test(m.name))
+    .sort((a, b) => (a.priceNumeric ?? Infinity) - (b.priceNumeric ?? Infinity));
+  return found[0]?.id;
+}
 
 const cell = "block px-4 pb-1 md:table-cell md:p-3 md:align-top";
 const label = "font-bold text-brown md:hidden";
@@ -304,7 +329,18 @@ export default function DelonghiCompare({ machines }: { machines: Machine[] }) {
           <ul className="space-y-2">
             {picks.map((p) => (
               <li key={p.need} className="leading-relaxed text-brown/80">
-                <span className="font-bold text-brown">{p.need}:</span> {p.answer}
+                <span className="font-bold text-brown">{p.need}:</span>{" "}
+                {p.answer.map((part, i) => {
+                  if (typeof part === "string") return <span key={i}>{part}</span>;
+                  const id = pickId(machines, part.match);
+                  return id ? (
+                    <Link key={i} href={`/machines/${id}`} className="font-bold text-gold-dark underline">
+                      {part.label}
+                    </Link>
+                  ) : (
+                    <span key={i}>{part.label}</span>
+                  );
+                })}
               </li>
             ))}
           </ul>
