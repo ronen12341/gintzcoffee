@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/beans" },
   title: "פולי קפה מבית הקלייה: מ-120 ש\"ח לק\"ג, משלוח לכל הארץ",
   description:
-    "פולי קפה טריים מבית הקלייה גינץ במשלוח עד הבית ולעסק. החל מ-120 ש\"ח לק\"ג, תערובות וחד-זני בקלייה עצמית. משלוח חינם מעל 400 ש\"ח, אספקה עד 7 ימי עסקים.",
+    "פולי קפה טריים שאנחנו קולים בבית הקלייה גינץ ושולחים עד 10 ימים מהקלייה. מ-120 ש\"ח לק\"ג, תערובות וחד-זני, מדריך בחירה לפי מכונה וטעם, ומענה אישי בטלפון. משלוח חינם מעל 400 ש\"ח.",
   keywords: [
     "פולי קפה טריים",
     "פולי קפה משלוח עד הבית",
@@ -92,7 +92,19 @@ const BEANS_FAQ = [
   },
   {
     q: "אפשר לקבל פולים טחונים?",
-    a: "כן. בכל מוצר בוחרים פולים שלמים או טחינה לפי סוג המכונה. לטריות מקסימלית מומלץ לטחון רגע לפני ההכנה.",
+    a: "כן. באריזת 250 גרם בוחרים פולים שלמים או טחונים, ואריזת קילו נשלחת כפולים שלמים. לטריות מקסימלית מומלץ לטחון רגע לפני ההכנה.",
+  },
+  {
+    q: "כמה פולי קפה צריך לחודש?",
+    a: "כוס אספרסו היא כ-8 גרם פולים, ולכן קילו מספיק לכ-125 כוסות, בערך שקל לכוס בתערובת של 120 ש\"ח לק\"ג. מי ששותה שתי כוסות ביום צריך כחצי קילו בחודש.",
+  },
+  {
+    q: "איך שומרים על פולי קפה טריים?",
+    a: "בשקית הסגורה או בכלי אטום, במקום חשוך ויבש בטמפרטורת החדר, לא במקרר. שקית פתוחה כדאי לגמור תוך 3 עד 4 שבועות, ולכן עדיף להזמין כמות שתיגמר בזמן הזה.",
+  },
+  {
+    q: "למה לקנות פולי קפה מבית קלייה ולא מהמדף?",
+    a: "פולים מהמדף יכולים לחכות חודשים מהקלייה. אצלנו הפולים נקלים בבית הקלייה בבני ברק ונשלחים עד 10 ימים מהקלייה, ואם יש שאלה עונים לכם אישית בטלפון 03-9600550, בימים א׳ עד ה׳ בין 9:00 ל-16:00.",
   },
 ];
 
@@ -124,8 +136,8 @@ export default function BeansPage() {
             פולי קפה טריים מבית הקלייה
           </h1>
           <p className="text-cream/70 text-lg leading-relaxed">
-            קפה שאנחנו קולים בעצמנו בבית הקלייה גינץ בבני ברק, ונשלח טרי עד הבית או לעסק.
-            תערובות מאוזנות וקפה ממוצא יחיד, מ-250 גרם ועד הזמנות גדולות.
+            פולי קפה שאנחנו קולים בעצמנו בבית הקלייה גינץ בבני ברק, ושולחים עד הבית או לעסק עד 10 ימים מיום הקלייה.
+            תערובות מאוזנות וקפה ממוצא יחיד, מ-250 גרם ועד הזמנות גדולות. מתלבטים איזה פולים לקחת? מתקשרים, ואנחנו ממליצים לכם אישית.
           </p>
         </div>
       </section>
@@ -151,10 +163,26 @@ export default function BeansPage() {
               <p className="text-sm text-brown/65">או איסוף עצמי בבני ברק בתיאום</p>
             </li>
             <li>
-              <p className="font-bold">קלייה עצמית</p>
-              <p className="text-sm text-brown/65">ב-250 גרם: פולים שלמים או טחונים</p>
+              <p className="font-bold">טרי מהקלייה</p>
+              <p className="text-sm text-brown/65">נשלח עד 10 ימים מיום הקלייה</p>
             </li>
           </ul>
+          <div className="mt-5 rounded-xl bg-cream-dark p-4 text-center">
+            <p className="font-bold text-brown">מתלבטים? נעזור לכם לבחור פולים</p>
+            <p className="mt-1 text-sm leading-relaxed text-brown/75">
+              ספרו לנו באיזו מכונה אתם מכינים ואיזה קפה אתם אוהבים, ונמליץ לכם אישית. ימים א׳ עד ה׳, <span dir="ltr">09:00–16:00</span>:{" "}
+              <a href="tel:03-9600550" className="font-bold text-gold-dark underline" dir="ltr">03-9600550</a>
+            </p>
+          </div>
+          <div className="mt-6 text-brown">
+            <h2 className="text-xl font-bold mb-3 text-center">מה מקבלים ב-120 ש&quot;ח לק&quot;ג?</h2>
+            <ul className="space-y-2 text-brown/80 leading-relaxed max-w-2xl mx-auto">
+              <li><strong className="text-brown">קפה טרי:</strong> נקלה אצלנו בבית הקלייה בבני ברק ונשלח עד 10 ימים מיום הקלייה.</li>
+              <li><strong className="text-brown">קלייה לפי ההזמנה:</strong> קולים לפי ההזמנות שלכם, ולא שולחים שקית ששכבה על מדף.</li>
+              <li><strong className="text-brown">כוס בערך שקל:</strong> כוס אספרסו היא כ-8 גרם, וקילו מספיק לכ-125 כוסות.</li>
+              <li><strong className="text-brown">שירות אישי:</strong> מתקשרים ומדברים ישר עם בית הקלייה, שממליץ לכם על הפולים המתאימים.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -195,6 +223,22 @@ export default function BeansPage() {
               </li>
             ))}
           </ul>
+
+          <h3 className="text-xl font-bold text-brown mt-10 mb-4">איזו דרגת קלייה מתאימה לכם?</h3>
+          <ul className="space-y-3 text-brown/80 leading-relaxed">
+            <li><strong className="text-brown">קלייה בהירה:</strong> טעם פירותי עם חמיצות. מתאימה לפילטר ולקפה שחור.</li>
+            <li><strong className="text-brown">קלייה בינונית:</strong> איזון בין מתיקות, גוף וחמיצות. מתאימה לרוב המכונות, גם לאוטומטיות.</li>
+            <li><strong className="text-brown">קלייה כהה:</strong> גוף מלא ומרירות נעימה. מתאימה לאספרסו חזק, לקפוצ&apos;ינו ולהפוך.</li>
+          </ul>
+
+          <h3 className="text-xl font-bold text-brown mt-10 mb-4">איך לטחון לפי שיטת ההכנה?</h3>
+          <ul className="space-y-3 text-brown/80 leading-relaxed">
+            <li><strong className="text-brown">מכונת אספרסו:</strong> טחינה דקה.</li>
+            <li><strong className="text-brown">מקינטה:</strong> טחינה דקה עד בינונית.</li>
+            <li><strong className="text-brown">פילטר:</strong> טחינה בינונית.</li>
+            <li><strong className="text-brown">פרנץ&apos; פרס:</strong> טחינה גסה.</li>
+          </ul>
+          <p className="mt-3 text-brown/80 leading-relaxed">במכונה טוחנת המטחנה כבר בפנים, ולכן מזמינים פולים שלמים.</p>
         </div>
       </section>
 
