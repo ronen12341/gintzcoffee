@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog/where-to-buy-fresh-coffee-beans" },
   title: "פולי קפה מחיר — כמה עולה ק״ג ואיפה לקנות?",
   description:
-    "איפה לקנות פולי קפה טריים בישראל: סופר, רשתות או בית קלייה? מה לבדוק על השקית, כמה זה עולה, ופולים טריים מבית הקלייה גינץ מ-120 ש״ח לק״ג עם משלוח לכל הארץ.",
+    "פולי קפה מחיר: קילו תערובת 120 ש״ח, ממוצא יחיד 140 ש״ח ו-250 גרם ב-45 ש״ח, בערך שקל לכוס אספרסו. מה משפיע על המחיר, כמה צריך לחודש ואיפה לקנות, עם משלוח חינם מעל 400 ש״ח.",
   openGraph: {
     title: "פולי קפה מחיר — כמה עולה ק״ג ואיפה לקנות? | קפה גינץ",
     description: "סופר, רשתות או בית קלייה — איפה קונים פולי קפה טריים ומה לבדוק.",
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   },
 };
 
-const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "פולי קפה: כמה עולה ק״ג ואיפה כדאי לקנות?", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-11-28", "dateModified": "2026-12-29", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/where-to-buy-fresh-coffee-beans"}, "inLanguage": "he"};
+const ARTICLE_LD = {"@context": "https://schema.org", "@type": "Article", "headline": "פולי קפה: כמה עולה ק״ג ואיפה כדאי לקנות?", "author": {"@type": "Organization", "name": "קפה גינץ"}, "publisher": {"@type": "Organization", "name": "קפה גינץ"}, "datePublished": "2026-11-28", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.gintz.co.il/blog/where-to-buy-fresh-coffee-beans"}, "inLanguage": "he"};
 
-const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "איפה הכי כדאי לקנות פולי קפה טריים?", "acceptedAnswer": {"@type": "Answer", "text": "בבית קלייה שמציין תאריך קלייה ושולח זמן קצר אחרי הקלייה. בסופרמרקט בדרך כלל יש רק תאריך תפוגה, בלי תאריך קלייה."}}, {"@type": "Question", "name": "כמה עולים פולי קפה טריים בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "בבית הקלייה גינץ ק״ג פולי קפה עולה 120 ש״ח לתערובת, ו-140 ש״ח לפולים ממוצא יחיד ול-Premium. שקית של 250 גרם עולה 45 ש״ח. המשלוח לכל הארץ עולה 60 ש״ח, וחינם בהזמנה מעל 400 ש״ח."}}, {"@type": "Question", "name": "האם אפשר להזמין פולי קפה טריים עם משלוח עד הבית?", "acceptedAnswer": {"@type": "Answer", "text": "כן. קפה גינץ שולח פולים טריים לכל הארץ תוך עד 7 ימי עסקים — 60 ש״ח משלוח, וחינם בהזמנה מעל 400 ש״ח."}}, {"@type": "Question", "name": "כמה זמן פולי קפה נשארים טריים?", "acceptedAnswer": {"@type": "Answer", "text": "חלון הטעם הטוב ביותר הוא בשבועות הראשונים אחרי הקלייה. אחסנו בכלי אטום, במקום קריר וחשוך — לא במקרר."}}]};
+const FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "איפה הכי כדאי לקנות פולי קפה טריים?", "acceptedAnswer": {"@type": "Answer", "text": "בבית קלייה שמציין תאריך קלייה ושולח זמן קצר אחרי הקלייה. בסופרמרקט בדרך כלל יש רק תאריך תפוגה, בלי תאריך קלייה."}}, {"@type": "Question", "name": "כמה עולים פולי קפה טריים בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "בבית הקלייה גינץ ק״ג פולי קפה עולה 120 ש״ח לתערובת, ו-140 ש״ח לפולים ממוצא יחיד ול-Premium. שקית של 250 גרם עולה 45 ש״ח. המשלוח לכל הארץ עולה 60 ש״ח, וחינם בהזמנה מעל 400 ש״ח."}}, {"@type": "Question", "name": "האם אפשר להזמין פולי קפה טריים עם משלוח עד הבית?", "acceptedAnswer": {"@type": "Answer", "text": "כן. קפה גינץ שולח פולים טריים לכל הארץ תוך עד 7 ימי עסקים — 60 ש״ח משלוח, וחינם בהזמנה מעל 400 ש״ח."}}, {"@type": "Question", "name": "כמה זמן פולי קפה נשארים טריים?", "acceptedAnswer": {"@type": "Answer", "text": "חלון הטעם הטוב ביותר הוא בשבועות הראשונים אחרי הקלייה. אחסנו בכלי אטום, במקום קריר וחשוך — לא במקרר."}}, {"@type": "Question", "name": "כמה עולה כוס קפה מפולים?", "acceptedAnswer": {"@type": "Answer", "text": "לכוס אספרסו צריך כ-8 גרם פולים. בקילו תערובת של 120 ש״ח כוס עולה בערך שקל, בקילו של 140 ש״ח בערך 1.10 ש״ח, ובשקית של 250 גרם ב-45 ש״ח בערך 1.45 ש״ח."}}, {"@type": "Question", "name": "משתלם יותר לקנות קילו או 250 גרם?", "acceptedAnswer": {"@type": "Answer", "text": "קילו משתלם יותר: קילו תערובת עולה 120 ש״ח, וארבע שקיות של 250 גרם עולות 180 ש״ח. שקית של 250 גרם מתאימה כדי לטעום סוג חדש, או למי ששותה מעט ורוצה לגמור את השקית כשהיא עוד טרייה."}}]};
 
 export default function WhereToBuyFreshCoffeeBeansPost() {
   return (
@@ -54,6 +54,35 @@ export default function WhereToBuyFreshCoffeeBeansPost() {
           <h2 className="text-2xl font-bold text-brown mb-3">כמה עולים פולי קפה?</h2>
 
           <p>בבית הקלייה גינץ ק״ג פולי קפה עולה 120 ש״ח לתערובת, ו-140 ש״ח לפולים ממוצא יחיד ול-Premium. שקית של 250 גרם עולה 45 ש״ח. המשלוח לכל הארץ עולה 60 ש״ח, וחינם בהזמנה מעל 400 ש״ח.</p>
+
+          <div className="overflow-x-auto my-6">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-brown text-cream"><th className="p-3 text-right">אריזה</th><th className="p-3 text-right">מחיר</th><th className="p-3 text-right">לק״ג</th><th className="p-3 text-right">לכוס אספרסו</th></tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-brown/10"><td className="p-3">קילו תערובת</td><td className="p-3 whitespace-nowrap">120 ש״ח</td><td className="p-3 whitespace-nowrap">120 ש״ח</td><td className="p-3 whitespace-nowrap">בערך שקל</td></tr>
+                <tr className="border-b border-brown/10 bg-white/50"><td className="p-3">קילו ממוצא יחיד או Premium</td><td className="p-3 whitespace-nowrap">140 ש״ח</td><td className="p-3 whitespace-nowrap">140 ש״ח</td><td className="p-3 whitespace-nowrap">בערך 1.10 ש״ח</td></tr>
+                <tr className="border-b border-brown/10"><td className="p-3">שקית 250 גרם</td><td className="p-3 whitespace-nowrap">45 ש״ח</td><td className="p-3 whitespace-nowrap">180 ש״ח</td><td className="p-3 whitespace-nowrap">בערך 1.45 ש״ח</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-brown/70">המחיר לכוס מחושב לפי <span className="whitespace-nowrap">כ-8 גרם</span> פולים לכוס אספרסו. המחירים סופיים, לפני משלוח.</p>
+
+          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">כמה פולי קפה צריך לחודש?</h2>
+
+          <p>מי ששותה שתי כוסות אספרסו ביום צריך כחצי קילו פולים בחודש. קילו תערובת ב-120 ש״ח מספיק לו לכחודשיים, כלומר בערך 60 ש״ח לחודש. אם קונים שתי שקיות של 250 גרם כל חודש, יוצא 90 ש״ח לחודש.</p>
+
+          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">מה משפיע על המחיר של פולי קפה?</h2>
+
+          <ul className="list-disc list-inside space-y-2">
+            <li><strong>גודל האריזה:</strong> בקילו המחיר לק״ג נמוך בשליש מאשר בשקיות של 250 גרם.</li>
+            <li><strong>סוג הפולים:</strong> תערובת עולה 120 ש״ח לק״ג, ופולים ממוצא יחיד ו-Premium עולים 140 ש״ח.</li>
+            <li><strong>המשלוח:</strong> 60 ש״ח, וחינם מעל 400 ש״ח. כלומר <span className="whitespace-nowrap">מ-4 קילו</span> תערובת המשלוח כבר חינם.</li>
+            <li><strong>הטריות:</strong> פולים זולים שחיכו חודשים על המדף איבדו חלק מהטעם, ולכן כדאי לבדוק תאריך קלייה ולא רק מחיר.</li>
+          </ul>
+
+          <p>לא בטוחים כמה להזמין או איזה סוג? התקשרו ונעזור לכם אישית: <a href="tel:039600550" className="text-gold-dark font-bold whitespace-nowrap">03-9600550</a>, בימים א׳ עד ה׳, 9:00 עד 16:00.</p>
 
           <p><Link href="/beans" className="text-gold-dark text-lg font-bold underline">פולי קפה מבית הקלייה — לכל הסוגים ולהזמנה</Link></p>
 
@@ -114,6 +143,14 @@ export default function WhereToBuyFreshCoffeeBeansPost() {
           <h3 className="text-xl font-bold text-brown mt-6 mb-2">כמה זמן פולי קפה נשארים טריים?</h3>
 
           <p>חלון הטעם הטוב ביותר הוא בשבועות הראשונים אחרי הקלייה. אחסנו בכלי אטום, במקום קריר וחשוך — לא במקרר.</p>
+
+          <h3 className="text-xl font-bold text-brown mt-6 mb-2">כמה עולה כוס קפה מפולים?</h3>
+
+          <p>לכוס אספרסו צריך <span className="whitespace-nowrap">כ-8 גרם</span> פולים. בקילו תערובת של 120 ש״ח כוס עולה בערך שקל, בקילו של 140 ש״ח בערך 1.10 ש״ח, ובשקית של 250 גרם ב-45 ש״ח בערך 1.45 ש״ח.</p>
+
+          <h3 className="text-xl font-bold text-brown mt-6 mb-2">משתלם יותר לקנות קילו או 250 גרם?</h3>
+
+          <p>קילו משתלם יותר: קילו תערובת עולה 120 ש״ח, וארבע שקיות של 250 גרם עולות 180 ש״ח. שקית של 250 גרם מתאימה כדי לטעום סוג חדש, או למי ששותה מעט ורוצה לגמור את השקית כשהיא עוד טרייה.</p>
 
           <div className="bg-white rounded-2xl shadow-sm p-6 text-center mt-10">
             <h3 className="text-xl font-bold text-brown mb-2">פולים טריים, ישר מבית הקלייה</h3>
