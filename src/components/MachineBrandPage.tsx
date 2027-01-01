@@ -22,6 +22,8 @@ export interface MachineBrandPageProps {
   guideFirst?: boolean;
   /** Extra section shown after the guide and before the FAQ. */
   extra?: ReactNode;
+  /** Optional block shown right under the hero, above the benefits strip (e.g. a current promo). */
+  top?: ReactNode;
 }
 
 /** Lowest catalogue price among the brand's machines whose name matches. */
@@ -42,7 +44,7 @@ export function priceRange(machines: Machine[]): { min: Machine; max: Machine } 
 export const nis = (n: number) => `${n.toLocaleString("en-US")} ש"ח`;
 
 export default function MachineBrandPage({
-  slug, h1, intro, machines, siblings, guide, faq, benefits, guideFirst, extra,
+  slug, h1, intro, machines, siblings, guide, faq, benefits, guideFirst, extra, top,
 }: MachineBrandPageProps) {
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -101,6 +103,7 @@ export default function MachineBrandPage({
           <p className="text-cream/80 text-lg leading-relaxed">{intro}</p>
         </div>
       </section>
+      {top}
       {benefits && (
         <section className="bg-cream pt-8" aria-label="למה לקנות אצלנו">
           <ul className="mx-auto grid max-w-3xl grid-cols-2 gap-3 px-4">
