@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/business-solutions" },
   title: "מכונת קפה לעסקים ולמשרד בהשאלה — פתרונות קפה לעסקים",
   description:
-    "מכונות קפה לעסקים ולמשרד בהשאלה, מ-350 ש\"ח לחודש לפני מע\"מ. שירות אישי, תקלות ברוב המקרים באותו יום, ופולים טריים מבית הקלייה שלנו מאז 2005.",
+    "מכונות קפה לעסקים ולמשרד בהשאלה, מ-250 ש\"ח לחודש לפני מע\"מ, וקפה ב-100 ש\"ח לק\"ג. שירות אישי, תקלות ברוב המקרים באותו יום, ופולים טריים מבית הקלייה שלנו מאז 2005.",
   openGraph: {
     url: "https://www.gintz.co.il/business-solutions",
     title: "מכונת קפה לעסקים ולמשרד בהשאלה | קפה גינץ",
@@ -97,7 +97,7 @@ const FAQ = [
   },
   {
     q: "כמה עולה פתרון קפה למשרד?",
-    a: "לחברות מ-50 עובדים המחיר מתחיל מ-350 ש\"ח לחודש למכונה, לפני מע\"מ. אלה דמי טיפול ואחזקה: לא קונים את המכונה, ועל הפולים משלמים לפי צריכה בפועל, בלי מינימום. ההתקנה, ההדרכה, השירות והתחזוקה כלולים. המחיר המדויק נקבע לפי דגם המכונה ומספר העמדות.",
+    a: "דמי הטיפול והאחזקה לחודש, לפני מע\"מ: Melitta Solo (עד 20 עובדים) 250 ש\"ח, JURA E8 (עד 70 עובדים) 350 ש\"ח, JURA X8 (עד 150 עובדים) 550 ש\"ח ו-JURA X10 (עד 150 עובדים) 650 ש\"ח. הקפה עולה 100 ש\"ח לק\"ג לפני מע\"מ, ואפשר לבחור מכל סוגי הקפה שלנו. אלה דמי טיפול ואחזקה: לא קונים את המכונה, ועל הפולים משלמים לפי צריכה בפועל, בלי מינימום. ההתקנה, ההדרכה, השירות והתחזוקה כלולים. המחיר המדויק נקבע לפי דגם המכונה ומספר העמדות.",
   },
   {
     q: "צריך לקנות את המכונה?",
@@ -172,6 +172,22 @@ const serviceSchema = {
     },
   },
   audience: { "@type": "BusinessAudience", name: "משרדים, חברות וארגונים" },
+  offers: [
+    ["Melitta Solo, עד 20 עובדים", 250],
+    ["JURA E8, עד 70 עובדים", 350],
+    ["JURA X8, עד 150 עובדים", 550],
+    ["JURA X10, עד 150 עובדים", 650],
+  ].map(([name, price]) => ({
+    "@type": "Offer",
+    name: `דמי טיפול ואחזקה חודשיים: ${name}`,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "ILS",
+      unitText: "לחודש",
+      valueAddedTaxIncluded: false,
+    },
+  })),
 };
 
 const breadcrumbSchema = {
@@ -362,6 +378,7 @@ export default function BusinessSolutionsPage() {
                     <th scope="col" className="p-3">גודל העסק</th>
                     <th scope="col" className="p-3">המכונה</th>
                     <th scope="col" className="p-3">מגיעה עם</th>
+                    <th scope="col" className="p-3">לחודש</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -369,25 +386,33 @@ export default function BusinessSolutionsPage() {
                     <th scope="row" className="p-3 font-bold text-brown">עד 20 עובדים</th>
                     <td className="p-3">Melitta Solo</td>
                     <td className="p-3">מקציף חלב</td>
+                    <td className="p-3 whitespace-nowrap">250 ש&quot;ח</td>
                   </tr>
                   <tr className="border-b border-cream">
                     <th scope="row" className="p-3 font-bold text-brown">עד 70 עובדים</th>
                     <td className="p-3">JURA E8</td>
                     <td className="p-3">מקרר חלב</td>
+                    <td className="p-3 whitespace-nowrap">350 ש&quot;ח</td>
                   </tr>
                   <tr className="border-b border-cream">
                     <th scope="row" className="p-3 font-bold text-brown">עד 150 עובדים</th>
                     <td className="p-3">JURA X8 או JURA X10</td>
                     <td className="p-3">מקרר חלב</td>
+                    <td className="p-3 whitespace-nowrap">550 או 650 ש&quot;ח</td>
                   </tr>
                   <tr>
                     <th scope="row" className="p-3 font-bold"><Link href="/business-solutions/large-office" className="text-gold-dark underline">מאות ואלפי עובדים</Link></th>
                     <td className="p-3">כמה עמדות, מכונה מתאימה לכל מטבחון</td>
                     <td className="p-3">תכנון פריסה בבניין</td>
+                    <td className="p-3">לפי מספר העמדות</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+            <p className="text-sm">
+              המחירים הם דמי טיפול ואחזקה לחודש, לפני מע&quot;מ. הקפה עולה 100 ש&quot;ח לק&quot;ג לפני מע&quot;מ,
+              לפי מה שמזמינים בפועל ובלי מינימום. ההתקנה, ההדרכה, השירות והתחזוקה כלולים.
+            </p>
             <p>
               המכונות עובדות עם מיכל מים ולא חייבות חיבור לברז, כך שאפשר להציב אותן כמעט בכל מקום.
               אפשר לבחור גם
