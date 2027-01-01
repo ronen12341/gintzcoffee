@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MachineBrandPage, { minPrice, nis, priceRange } from "@/components/MachineBrandPage";
 import { coffeeMachines } from "@/data/products";
+import DelonghiCompare from "@/components/DelonghiCompare";
 
 const machines = coffeeMachines.filter((m) => /de'?\s?longhi|דלונגי/i.test(m.name) && !/מטחנ/.test(m.name));
 const { min, max } = priceRange(machines);
@@ -132,7 +133,10 @@ export default function Page() {
       benefits={benefits}
       top={promo}
       hideBrands
-      extra={beans}
+      extra={<>
+        <DelonghiCompare machines={machines} />
+        {beans}
+      </>}
       faq={faq}
     />
   );
