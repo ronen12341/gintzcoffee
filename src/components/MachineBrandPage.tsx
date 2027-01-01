@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import MachinesShop from "@/components/MachinesShop";
 import type { Machine } from "@/data/products";
 
@@ -15,6 +16,12 @@ export interface MachineBrandPageProps {
   /** Short "which one suits you" blocks, shown under the grid. */
   guide?: { heading: string; items: { name: string; text: string }[] };
   faq?: { q: string; a: string }[];
+  /** Short facts shown as a strip right under the hero (shipping, payments...). */
+  benefits?: { title: string; text: string }[];
+  /** Show the "which one suits you" guide above the grid instead of under it. */
+  guideFirst?: boolean;
+  /** Extra section shown after the guide and before the FAQ. */
+  extra?: ReactNode;
 }
 
 /** Lowest catalogue price among the brand's machines whose name matches. */
@@ -34,7 +41,9 @@ export function priceRange(machines: Machine[]): { min: Machine; max: Machine } 
 
 export const nis = (n: number) => `${n.toLocaleString("en-US")} ש"ח`;
 
-export default function MachineBrandPage({ slug, h1, intro, machines, siblings, guide, faq }: MachineBrandPageProps) {
+export default function MachineBrandPage({
+  slug, h1, intro, machines, siblings, guide, faq, benefits, guideFirst, extra,
+}: MachineBrandPageProps) {
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -64,6 +73,21 @@ export default function MachineBrandPage({ slug, h1, intro, machines, siblings, 
       acceptedAnswer: { "@type": "Answer", text: a },
     })),
   };
+  const guideSection = guide && (
+    <section className="py-12 bg-cream-dark" aria-labelledby="guide-heading">
+          <div className="max-w-3xl mx-auto px-4">
+            <h2 id="guide-heading" className="text-2xl md:text-3xl font-bold text-brown mb-6">{guide.heading}</h2>
+            <div className="space-y-5">
+              {guide.items.map((g) => (
+                <div key={g.name}>
+                  <h3 className="text-lg font-bold text-brown mb-1">{g.name}</h3>
+                  <p className="text-brown/75 leading-relaxed">{g.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+  );
   return (
     <>
       {faqSchema && (
@@ -77,6 +101,19 @@ export default function MachineBrandPage({ slug, h1, intro, machines, siblings, 
           <p className="text-cream/80 text-lg leading-relaxed">{intro}</p>
         </div>
       </section>
+      {benefits && (
+        <section className="bg-cream pt-8" aria-label="למה לקנות אצלנו">
+          <ul className="mx-auto grid max-w-3xl grid-cols-2 gap-3 px-4">
+            {benefits.map((b) => (
+              <li key={b.title} className="rounded-xl border border-brown/[0.06] bg-white p-4">
+                <p className="font-bold text-brown">{b.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-brown/70">{b.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {guide && guideFirst && guideSection}
       <section className="pt-8 pb-12 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="sr-only">כל הדגמים</h2>
@@ -89,21 +126,8 @@ export default function MachineBrandPage({ slug, h1, intro, machines, siblings, 
           </nav>
         </div>
       </section>
-      {guide && (
-        <section className="py-12 bg-cream-dark" aria-labelledby="guide-heading">
-          <div className="max-w-3xl mx-auto px-4">
-            <h2 id="guide-heading" className="text-2xl md:text-3xl font-bold text-brown mb-6">{guide.heading}</h2>
-            <div className="space-y-5">
-              {guide.items.map((g) => (
-                <div key={g.name}>
-                  <h3 className="text-lg font-bold text-brown mb-1">{g.name}</h3>
-                  <p className="text-brown/75 leading-relaxed">{g.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {guide && !guideFirst && guideSection}
+      {extra}
       {faq && (
         <section className="py-12 bg-cream" aria-labelledby="faq-heading">
           <div className="max-w-3xl mx-auto px-4">
