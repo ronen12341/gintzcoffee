@@ -131,6 +131,7 @@ export default function Page() {
       guideFirst
       benefits={benefits}
       top={promo}
+      hideBrands
       extra={beans}
       faq={faq}
     />

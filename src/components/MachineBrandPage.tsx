@@ -24,6 +24,8 @@ export interface MachineBrandPageProps {
   extra?: ReactNode;
   /** Optional block shown right under the hero, above the benefits strip (e.g. a current promo). */
   top?: ReactNode;
+  /** Hide the brand chips row in the grid (single-brand pages). */
+  hideBrands?: boolean;
 }
 
 /** Lowest catalogue price among the brand's machines whose name matches. */
@@ -44,7 +46,7 @@ export function priceRange(machines: Machine[]): { min: Machine; max: Machine } 
 export const nis = (n: number) => `${n.toLocaleString("en-US")} ש"ח`;
 
 export default function MachineBrandPage({
-  slug, h1, intro, machines, siblings, guide, faq, benefits, guideFirst, extra, top,
+  slug, h1, intro, machines, siblings, guide, faq, benefits, guideFirst, extra, top, hideBrands,
 }: MachineBrandPageProps) {
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -120,7 +122,7 @@ export default function MachineBrandPage({
       <section className="pt-8 pb-12 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="sr-only">כל הדגמים</h2>
-          <MachinesShop machines={machines} />
+          <MachinesShop machines={machines} hideBrands={hideBrands} />
           <nav aria-label="מכונות נוספות" className="pt-10 flex flex-wrap justify-center gap-x-6 gap-y-3">
             {siblings.map((l) => (
               <Link key={l.href} href={l.href} className="underline text-brown font-medium">{l.label}</Link>

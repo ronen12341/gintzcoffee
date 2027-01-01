@@ -52,10 +52,13 @@ function brandOf(m: Machine): string | undefined {
 export default function MachinesShop({
   machines,
   recommended = [],
+  hideBrands = false,
 }: {
   machines: Machine[];
   /** Ids shown first in the "recommended" order. */
   recommended?: string[];
+  /** Hide the brand chips row (single-brand pages such as /machines/delonghi). */
+  hideBrands?: boolean;
 }) {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
   const [brand, setBrand] = useState<string>("all");
@@ -128,6 +131,7 @@ export default function MachinesShop({
         )}
 
         {/* Brand chips scroll sideways on phones instead of wrapping into rows */}
+        {!hideBrands && (
         <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 scrollbar-hide sm:mx-0 sm:flex-wrap sm:px-0">
           <span className="flex-shrink-0 text-brown/50 text-xs font-semibold ms-1">מותג:</span>
           <button
@@ -151,6 +155,7 @@ export default function MachinesShop({
             </button>
           ))}
         </div>
+        )}
 
         {machines.length > PAGE_SIZE && (
           <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 scrollbar-hide sm:mx-0 sm:flex-wrap sm:px-0">
