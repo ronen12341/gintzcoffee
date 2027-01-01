@@ -139,7 +139,7 @@ export default function HomePage() {
               <Link href="/business-solutions" className="font-semibold text-gold-dark underline-offset-2 hover:underline">
                 מכונת קפה למשרד בהשאלה
               </Link>
-              , פולים שנקלים אצלנו ושירות מלא.{" "}
+              , בלי לקנות אותה. משלמים דמי טיפול ואחזקה חודשיים, החל מ-350 ש&quot;ח למכונה לפני מע&quot;מ, ועל פולי הקפה לפי צריכה. השירות כלול.{" "}
               <Link href="/business-solutions/large-office" className="font-semibold text-gold-dark underline-offset-2 hover:underline">
                 פתרונות קפה לחברות גדולות
               </Link>
