@@ -87,7 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/business-solutions/rental`,
-      lastModified: new Date("2027-01-01"),
+      lastModified: new Date("2027-01-02"),
       changeFrequency: "monthly",
       priority: 0.85,
     },
@@ -237,7 +237,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/blog/free-office-coffee-machine`,
-      lastModified: new Date("2027-01-01"),
+      lastModified: new Date("2027-01-02"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
