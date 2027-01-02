@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: base,
-      lastModified: new Date("2027-01-01"),
+      lastModified: new Date("2027-01-02"),
       changeFrequency: "weekly",
       priority: 1,
     },
