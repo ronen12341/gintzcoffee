@@ -41,6 +41,18 @@ const MACHINES: [string, string, string, string][] = [
   ["עד 150 עובדים", "JURA X10", "כולל מקרר חלב", "650 ש\"ח"],
 ];
 
+const CLIENT_LOGOS = [
+  { src: "/lp/logos/electra.png", alt: "Electra" },
+  { src: "/lp/logos/electra-group.png", alt: "Electra Group" },
+  { src: "/lp/logos/electra-fm.svg", alt: "Electra FM" },
+  { src: "/lp/logos/electra-construction.png", alt: "Electra Construction" },
+  { src: "/lp/logos/electra-me.png", alt: "Electra M&E" },
+  { src: "/lp/logos/electra-power.png", alt: "Electra Power" },
+  { src: "/lp/logos/amazon.svg", alt: "Amazon" },
+  { src: "/lp/logos/aws.svg", alt: "AWS" },
+  { src: "/lp/logos/meitar.png", alt: "Meitar Law Offices" },
+];
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -83,9 +95,10 @@ export default function FactoriesCoffeePage() {
       <section className="py-10 bg-cream-dark">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-sm font-semibold text-brown/50 mb-4">בין הלקוחות שלנו</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 opacity-80">
-            <Image src="/lp/logos/electra-construction.png" alt="Electra Construction" width={160} height={54} className="h-10 w-auto object-contain" />
-            <Image src="/lp/logos/electra.png" alt="Electra" width={140} height={48} className="h-10 w-auto object-contain" />
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 opacity-80">
+            {CLIENT_LOGOS.map((logo) => (
+              <Image key={logo.src} src={logo.src} alt={logo.alt} width={140} height={48} className="h-8 w-auto object-contain" />
+            ))}
           </div>
         </div>
       </section>
