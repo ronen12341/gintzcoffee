@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/business-solutions/factories" },
   title: "מכונת קפה תעשייתית למפעלים ולחברות",
   description:
-    "פתרון קפה למפעלים ולמתקני ייצור - מכונות עמידות לעבודה מרובת משמרות, פולים טריים ושירות טכני זמין. פתרון קפה שמחזיק מעמד.",
+    "מכונת קפה תעשייתית למפעל בהשאלה: Melitta Solo ו-JURA E8, X8 ו-X10, מ-250 ש\"ח לחודש לפני מע\"מ, וקפה ב-100 ש\"ח לק\"ג בלי מינימום. תקלות ברוב המקרים באותו יום, מכונה חלופית, ופולים טריים מבית הקלייה שלנו מאז 2005.",
   openGraph: {
     title: "מכונת קפה תעשייתית למפעלים ולחברות | קפה גינץ",
     description: "פתרון קפה למפעלים ולמתקני ייצור - מכונות עמידות ושירות טכני זמין.",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const ANSWER =
-  "מכונת קפה תעשייתית בנויה לעבודה רצופה ולכמות גדולה של כוסות ביום. קפה גינץ מציבה מכונות כאלה בהשאלה במפעלים ובחברות מ-50 עובדים, מחיפה עד יבנה ומתל אביב עד ירושלים. המחיר מתחיל מ-350 ש\"ח לחודש למכונה, לפני מע\"מ, ועל פולי הקפה משלמים לפי צריכה.";
+  "מכונת קפה תעשייתית בנויה לעבודה רצופה ולכמות גדולה של כוסות ביום. קפה גינץ מציבה מכונות כאלה בהשאלה במפעלים ובחברות, מחיפה עד יבנה ומתל אביב עד ירושלים. דמי הטיפול והאחזקה מתחילים מ-250 ש\"ח לחודש למכונה, לפני מע\"מ, והקפה עולה 100 ש\"ח לק\"ג לפי מה שמספקים בפועל.";
 
 const NEW_FAQ = [
   {
@@ -26,8 +26,19 @@ const NEW_FAQ = [
   },
   {
     q: "תוך כמה זמן מגיעים כשיש תקלה?",
-    a: "ברוב המקרים באותו יום, ולכל היותר תוך 48 שעות, בימים ראשון עד חמישי.",
+    a: "ברוב המקרים באותו יום, ולכל היותר תוך 48 שעות מהקריאה. השעות נספרות בימים ראשון עד חמישי, בלי חגים. אם אי אפשר לתקן במקום, מביאים מכונה חלופית.",
   },
+  {
+    q: "כמה עולה הקפה עצמו?",
+    a: "100 ש\"ח לק\"ג לפני מע\"מ, מכל סוגי הקפה שלנו, לפי מה שמספקים בפועל ובלי מינימום.",
+  },
+];
+
+const MACHINES: [string, string, string, string][] = [
+  ["עד 20 עובדים", "Melitta Solo", "כולל מקציף חלב", "250 ש\"ח"],
+  ["עד 70 עובדים", "JURA E8", "כולל מקרר חלב", "350 ש\"ח"],
+  ["עד 150 עובדים", "JURA X8", "כולל מקרר חלב", "550 ש\"ח"],
+  ["עד 150 עובדים", "JURA X10", "כולל מקרר חלב", "650 ש\"ח"],
 ];
 
 const faqSchema = {
@@ -84,6 +95,30 @@ export default function FactoriesCoffeePage() {
           <h2 className="text-2xl font-bold text-brown mb-3">מה זו מכונת קפה תעשייתית, וכמה היא עולה?</h2>
           <p>{ANSWER}</p>
 
+          <h2 className="text-2xl font-bold text-brown mt-8 mb-3">איזו מכונה מתאימה למפעל שלכם?</h2>
+          <p>אנחנו בוחרים את המכונה לפי מספר העובדים, מתוך הצעת המחיר שלנו:</p>
+          <div className="overflow-x-auto not-prose">
+            <table className="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden">
+              <thead>
+                <tr className="bg-brown text-cream"><th className="p-3 text-right">עובדים</th><th className="p-3 text-right">מכונה</th><th className="p-3 text-right">לחודש</th></tr>
+              </thead>
+              <tbody>
+                {MACHINES.map(([who, machine, milk, price]) => (
+                  <tr key={machine} className="border-b border-brown/10">
+                    <td className="p-3 font-bold">{who}</td>
+                    <td className="p-3"><bdi>{machine}</bdi><br /><span className="text-xs text-brown/60">{milk}</span></td>
+                    <td className="p-3 whitespace-nowrap">{price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-brown/70">
+            המחירים הם דמי טיפול ואחזקה לחודש, לפני מע&quot;מ. הקפה עולה 100 ש&quot;ח לק&quot;ג לפני מע&quot;מ, מכל סוגי הקפה שלנו ובלי מינימום.
+            ההתחייבות היא ל-3 שנים במכונה חדשה, או לשנה במכונה משומשת. במפעל עם כמה מטבחים משלבים כמה מכונות, ומתאימים לכל מטבח את המכונה שלו.
+            עוד פרטים ב<Link href="/business-solutions" className="text-gold-dark font-bold underline">עמוד מכונות הקפה לעסקים</Link>.
+          </p>
+
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">קפה שעומד בקצב של מתקן ייצור</h2>
           <p>
             במפעל אין זמן לחכות למכונה שנתקעת, ואין מקום לפינוקים מסובכים.
@@ -94,10 +129,15 @@ export default function FactoriesCoffeePage() {
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">מה זה כולל</h2>
           <ul className="list-disc list-inside space-y-2">
             <li>מכונה אוטומטית עמידה, מותאמת לעבודה רציפה ומרובת עובדים</li>
-            <li>פולים טריים באספקה חודשית קבועה - בלי לזכור להזמין</li>
-            <li>התקנה והדרכה לצוות</li>
-            <li>שירות טכני מהיר - כי מכונה תקולה עוצרת הפסקה שלמה</li>
+            <li>פולים טריים שאנחנו קולים מדי יום בבית הקלייה שלנו בבני ברק, מאז 2005</li>
+            <li>ביקור קבוע פעם בחודש או בחודשיים, לטיפול במכונה ולאספקת קפה, בלי דמי משלוח</li>
+            <li>התקנה, הדרכה לצוות, תמיכה בטלפון וחומרי ניקוי בלי תשלום</li>
+            <li>טיפול בתקלות ברוב המקרים באותו יום, ולכל היותר 48 שעות מהקריאה בימים א׳ עד ה׳, ומכונה חלופית אם אי אפשר לתקן במקום</li>
           </ul>
+          <p>
+            יש שאלה? עונים לכם אישית בטלפון{" "}
+            <a href="tel:039600550" className="text-gold-dark font-bold whitespace-nowrap">03-9600550</a>, בימים א׳ עד ה׳, 9:00 עד 16:00.
+          </p>
 
           <h2 className="text-2xl font-bold text-brown mt-8 mb-3">שאלות נפוצות</h2>
           <div className="space-y-3 not-prose">

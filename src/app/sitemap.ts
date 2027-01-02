@@ -75,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/business-solutions/factories`,
-      lastModified: new Date("2026-12-29"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
