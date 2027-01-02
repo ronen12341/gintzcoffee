@@ -9,15 +9,29 @@ import { coffeeBeans, allCoffeeBeans } from "@/data/products";
 
 // Search wording for the detail page only. The product name stays untouched, so
 // cart, orders and Merchant Center keep the same names.
-const BEAN_SEO: Record<string, { title: string; h1: string; intro: string; question: string; answer: string }> = {
+const BEAN_SEO: Record<string, { title: string; h1: string; intro: string; question: string; answer: string; faqs?: { q: string; a: string }[] }> = {
   ethiopia: {
     title: "קפה אתיופי – פולי קפה טריים מאתיופיה (סידמו)",
     h1: "קפה אתיופי – פולי קפה מאתיופיה",
     intro:
-      "פולי קפה אתיופי ממוצא יחיד, מאזור סידמו, בקלייה בינונית מבית הקלייה שלנו. כוס ארומטית ופרחונית עם חמיצות פירותית בהירה וסיומת נקייה. 140 ש\"ח לק\"ג או 45 ש\"ח ל-250 גרם, במשלוח לכל הארץ.",
+      "פולי קפה אתיופי ממוצא יחיד מאזור סידמו, בעיבוד טבעי ובקלייה בינונית. כוס פרחונית ופירותית עם חמיצות עדינה. נקלים בבני ברק ונשלחים עד 10 ימים מהקלייה. 140 ש\"ח לק\"ג או 45 ש\"ח ל-250 גרם.",
     question: "מה הטעם של קפה אתיופי ולמה הוא מתאים?",
     answer:
       "קפה אתיופי מאזור סידמו הוא פרחוני ופירותי, עם נגיעות של פרי יער והדרים, חמיצות עדינה וגוף קליל. הוא מתאים במיוחד לקפה פילטר ולכוס בוקר קלילה. מי שמעדיף אספרסו חזק עם גוף כבד ייהנה יותר מתערובת House Blend.",
+    faqs: [
+      {
+        q: "מה זה עיבוד טבעי בקפה אתיופי?",
+        a: "בעיבוד טבעי מייבשים את פרי הקפה בשמש כשהפול עדיין בתוכו, ורק אחר כך מוציאים אותו. הפול סופג מהפרי מתיקות, ולכן הכוס פירותית ומתוקה יותר מקפה בעיבוד שטוף. פולי אתיופיה שלנו הם בעיבוד טבעי.",
+      },
+      {
+        q: "איך כדאי להכין קפה אתיופי?",
+        a: "הכי טוב בפילטר, בכלי V60 או בקמקס, וגם בפרנץ' פרס. אפשר להכין ממנו גם אספרסו, והוא ייצא בהיר ופירותי יותר מאספרסו רגיל. טוחנים רגע לפני ההכנה, כ-8 גרם לכוס.",
+      },
+      {
+        q: "כמה זמן אחרי הקלייה מגיע הקפה?",
+        a: "אנחנו קולים מדי יום באצוות קטנות בבית הקלייה שלנו בבני ברק, ושולחים את הפולים עד 10 ימים מיום הקלייה. משלוח חינם מעל 400 ש\"ח.",
+      },
+    ],
   },
 };
 
@@ -165,6 +179,7 @@ export default async function BeanDetailPage({ params }: PageProps) {
               "@type": "FAQPage",
               mainEntity: [
                 { "@type": "Question", name: seo.question, acceptedAnswer: { "@type": "Answer", text: seo.answer } },
+                ...(seo.faqs ?? []).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
               ],
             }),
           }}
@@ -294,6 +309,12 @@ export default async function BeanDetailPage({ params }: PageProps) {
                   <>
                     <h3 className="text-lg font-bold text-brown">{seo.question}</h3>
                     <p>{seo.answer}</p>
+                    {(seo.faqs ?? []).map((f) => (
+                      <div key={f.q}>
+                        <h3 className="text-lg font-bold text-brown">{f.q}</h3>
+                        <p>{f.a}</p>
+                      </div>
+                    ))}
                   </>
                 )}
               </div>

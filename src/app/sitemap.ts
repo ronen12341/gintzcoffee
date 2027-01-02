@@ -117,7 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...coffeeBeans.map((b) => ({
       url: `${base}/beans/${b.id}`,
-      lastModified: new Date("2027-01-01"),
+      lastModified: new Date(b.id === "ethiopia" ? "2027-01-02" : "2027-01-01"),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
